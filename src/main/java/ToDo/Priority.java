@@ -1,2 +1,8 @@
-package ToDo;public enum Priority {
+package ToDo;
+
+public enum Priority {
+
+    LOW, MEDIUM, HIGH, NEUTRAL;
+
+
 }
