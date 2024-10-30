@@ -1,4 +1,4 @@
 package ToDo;
 
-public class SubToDo {
+public class SubTask {
 }

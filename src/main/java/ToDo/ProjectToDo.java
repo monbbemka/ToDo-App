@@ -1,2 +1,4 @@
-public class MultiStepToDo {
+package ToDo;
+
+public class ProjectToDo {
 }

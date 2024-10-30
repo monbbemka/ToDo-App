@@ -1,2 +1,4 @@
-package ToDo;public class RecurringToDo {
+package ToDo;
+
+public class RecurringToDo {
 }

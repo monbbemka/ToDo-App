@@ -1,2 +1,4 @@
-public class SingleStepToDo {
+package ToDo;
+
+public class SimpleToDo {
 }
