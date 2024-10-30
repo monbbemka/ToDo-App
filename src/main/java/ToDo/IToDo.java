@@ -8,7 +8,7 @@ public interface IToDo {
     void markAsCompleted();
     void editName(String name);
     void editRepetitions(int repetitions);
-    void getPriority();
+    Priority getPriority();
     void editPriority(Priority priority);
     void delete();
 
