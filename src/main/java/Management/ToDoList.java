@@ -9,10 +9,23 @@ import java.util.List;
 
 /*
 In dieser Klasse befinden sich Verwaltungsmethoden für alle verschieden ToDos,
-wie z.B. löschen, hinzufügen oder bearbeiten
+wie, z.B. löschen, hinzufügen oder bearbeiten. Außerdem werden hier verschiedene Listen erstellt,
+auf denen sich die ToDos befinden.
  */
-public class ToDoManager {
-    private List<IToDo> todos = new ArrayList<>();
+
+public class ToDoList {
+
+    private String name;
+    private List<IToDo> todos;
+
+    public ToDoList(String name) {
+        this.name = name;
+        this.todos = new ArrayList<>();
+    }
+
+    public String getName() {
+        return name;
+    }
 
     public void addTodo(IToDo todo) {
         todos.add(todo);
