@@ -3,13 +3,21 @@ package ToDo;
 public interface IToDo {
 
     String getName();
+
     int getRepetitions();
+
     boolean isCompleted();
+
+    void complete();
+
     void markAsCompleted();
-    void editName(String name);
-    void editRepetitions(int repetitions);
+
+    void setName(String name);
+
+    void setRepetitions(int repetitions);
+
     Priority getPriority();
-    void editPriority(Priority priority);
-    void delete();
+
+    void setPriority(Priority priority);
 
 }
