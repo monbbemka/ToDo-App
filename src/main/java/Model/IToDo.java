@@ -14,8 +14,6 @@ public interface IToDo {
 
     void setName(String name);
 
-    void setRepetitions(int repetitions);
-
     Priority getPriority();
 
     void setPriority(Priority priority);

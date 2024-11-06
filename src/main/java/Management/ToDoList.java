@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-/*
+/**
 In dieser Klasse befinden sich Verwaltungsmethoden für alle verschieden ToDos,
 wie, z.B. löschen, hinzufügen oder bearbeiten. Außerdem werden hier verschiedene Listen erstellt,
 auf denen sich die ToDos befinden.
@@ -51,8 +51,8 @@ public class ToDoList {
         todo.setPriority(priority);
     }
 
-    public void updateToDoRepetitions(IToDo todo, int repetitions){
+    /*public void updateToDoRepetitions(IToDo todo, int repetitions){
         todo.setRepetitions(repetitions);
     }
-
+    */
 }
