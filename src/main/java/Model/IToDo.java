@@ -1,4 +1,4 @@
-package ToDo;
+package Model;
 
 public interface IToDo {
 

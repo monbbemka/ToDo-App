@@ -1,7 +1,7 @@
 package Management;
 
-import ToDo.IToDo;
-import ToDo.Priority;
+import Model.IToDo;
+import Model.Priority;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,8 +1,8 @@
-package ToDo;
+package Model;
 
 import java.util.Date;
 
-public class SimpleToDo {
+class SimpleToDo {
     private String name;
     private Date dueDate;
     private boolean completed;
