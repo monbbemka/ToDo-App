@@ -9,4 +9,18 @@ class SimpleToDo {
     private Priority priority;
 
 
+    public SimpleToDo(String name, Priority priority){
+        this.name = name;
+        this.priority=priority;
+        completed=false;
+    }
+
+    public SimpleToDo(String name, Priority priority, Date dueDate){
+        this.name = name;
+        this.priority=priority;
+        completed=false;
+        this.dueDate=dueDate;
+    }
+
+
 }
