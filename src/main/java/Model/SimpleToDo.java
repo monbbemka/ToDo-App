@@ -57,5 +57,19 @@ class SimpleToDo implements IToDo{
         this.priority=priority;
     }
 
+    @Override
+    public Date getDueDate(){
+        if(dueDate!=null){
+            return dueDate;
+        } else {
+            return null; //Muss man noch ändern
+        }
+    }
+
+    @Override
+    public void setDueDate(Date dueDate){
+        this.dueDate=dueDate;
+    }
+
 
 }
