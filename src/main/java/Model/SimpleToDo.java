@@ -1,12 +1,15 @@
 package Model;
 
 import java.util.Date;
+import java.util.Objects;
 
 class SimpleToDo implements IToDo{
     private String name;
     private Date dueDate;
     private boolean completed;
     private Priority priority;
+    private int intervall;
+    private int repetitions;
 
 
     public SimpleToDo(String name, Priority priority){
@@ -72,6 +75,46 @@ class SimpleToDo implements IToDo{
     }
 
     @Override
+    public void setIntervall(int intervall){
+        this.intervall=intervall;
+    }
 
+    @Override
+    public int getIntervall(){
+        return intervall;
+    }
 
+    @Override
+    public void setRepetitions(int repetitions){
+        if(repetitions != 1){
+            this.repetitions = repetitions;
+        } else {
+            this.repetitions=1; //noch ändern mit exceptions
+        }
+    }
+
+    @Override
+    public String toString() {
+        return "SimpleToDo{" +
+                "name='" + name + '\'' +
+                ", dueDate=" + dueDate +
+                ", completed=" + completed +
+                ", priority=" + priority +
+                ", intervall=" + intervall +
+                ", repetitions=" + repetitions +
+                '}';
+    }
+
+    @Override
+    public boolean equals(IToDo toDo) {
+        if (this == toDo) return true;
+        if (toDo == null || getClass() != toDo.getClass()) return false;
+        SimpleToDo that = (SimpleToDo) toDo;
+        return completed == that.completed && intervall == that.intervall && repetitions == that.repetitions && Objects.equals(name, that.name) && Objects.equals(dueDate, that.dueDate) && priority == that.priority;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, dueDate, completed, priority, intervall, repetitions);
+    }
 }

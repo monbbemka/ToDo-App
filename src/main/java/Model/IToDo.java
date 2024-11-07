@@ -26,7 +26,7 @@ public interface IToDo {
 
     void setIntervall(int intervall);
 
-    void getIntervall();
+    int getIntervall();
 
     String toString();
 
