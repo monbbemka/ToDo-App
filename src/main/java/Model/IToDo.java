@@ -22,4 +22,10 @@ public interface IToDo {
 
     void setDueDate(Date dueDate);
 
+    void setRepetitions(int repetitions);
+
+    void setIntervall(int intervall);
+
+    void getIntervall();
+
 }
