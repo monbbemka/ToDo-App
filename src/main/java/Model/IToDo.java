@@ -28,4 +28,9 @@ public interface IToDo {
 
     void getIntervall();
 
+    String toString();
+
+    boolean equals(IToDo toDo);
+
+    int hashCode();
 }
