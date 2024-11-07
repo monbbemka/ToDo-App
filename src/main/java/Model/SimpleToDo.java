@@ -16,12 +16,14 @@ class SimpleToDo implements IToDo{
         this.name = name;
         this.priority=priority;
         completed=false;
+        this.repetitions=1;
     }
 
     public SimpleToDo(String name, Priority priority, Date dueDate){
         this.name = name;
         this.priority=priority;
         completed=false;
+        this.repetitions=1;
         this.dueDate=dueDate;
     }
 
