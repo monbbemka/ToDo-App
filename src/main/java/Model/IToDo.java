@@ -1,5 +1,7 @@
 package Model;
 
+import java.util.Date;
+
 public interface IToDo {
 
     String getName();
@@ -15,5 +17,9 @@ public interface IToDo {
     Priority getPriority();
 
     void setPriority(Priority priority);
+
+    Date getDueDate();
+
+    void setDueDate(Date dueDate);
 
 }
