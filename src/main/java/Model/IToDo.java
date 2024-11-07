@@ -10,8 +10,6 @@ public interface IToDo {
 
     void complete();
 
-    void markAsCompleted();
-
     void setName(String name);
 
     Priority getPriority();
