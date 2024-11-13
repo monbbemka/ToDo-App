@@ -24,9 +24,9 @@ public interface IToDo {
 
     void setRepetitions(int repetitions);
 
-    void setIntervall(int intervall);
+    void setInterval(int intervall);
 
-    int getIntervall();
+    int getInterval();
 
     String toString();
 

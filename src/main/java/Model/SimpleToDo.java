@@ -8,7 +8,7 @@ class SimpleToDo implements IToDo{
     private Date dueDate;
     private boolean completed;
     private Priority priority;
-    private int intervall;
+    private int interval;
     private int repetitions;
 
 
@@ -77,13 +77,13 @@ class SimpleToDo implements IToDo{
     }
 
     @Override
-    public void setIntervall(int intervall){
-        this.intervall=intervall;
+    public void setInterval(int intervall){
+        this.interval=intervall;
     }
 
     @Override
-    public int getIntervall(){
-        return intervall;
+    public int getInterval(){
+        return interval;
     }
 
     @Override
@@ -102,7 +102,7 @@ class SimpleToDo implements IToDo{
                 ", dueDate=" + dueDate +
                 ", completed=" + completed +
                 ", priority=" + priority +
-                ", intervall=" + intervall +
+                ", interval=" + interval +
                 ", repetitions=" + repetitions +
                 '}';
     }
@@ -112,11 +112,11 @@ class SimpleToDo implements IToDo{
         if (this == toDo) return true;
         if (toDo == null || getClass() != toDo.getClass()) return false;
         SimpleToDo that = (SimpleToDo) toDo;
-        return completed == that.completed && intervall == that.intervall && repetitions == that.repetitions && Objects.equals(name, that.name) && Objects.equals(dueDate, that.dueDate) && priority == that.priority;
+        return completed == that.completed && interval == that.interval && repetitions == that.repetitions && Objects.equals(name, that.name) && Objects.equals(dueDate, that.dueDate) && priority == that.priority;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, dueDate, completed, priority, intervall, repetitions);
+        return Objects.hash(name, dueDate, completed, priority, interval, repetitions);
     }
 }
