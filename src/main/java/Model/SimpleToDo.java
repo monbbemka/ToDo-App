@@ -77,8 +77,8 @@ class SimpleToDo implements IToDo{
     }
 
     @Override
-    public void setInterval(int intervall){
-        this.interval=intervall;
+    public void setInterval(int interval){
+        this.interval=interval;
     }
 
     @Override
@@ -88,8 +88,9 @@ class SimpleToDo implements IToDo{
 
     @Override
     public void setRepetitions(int repetitions){
-        if(repetitions != 1){
+        if(repetitions == 1){
             this.repetitions = repetitions;
+
         } else {
             this.repetitions=1; //noch ändern mit exceptions
         }

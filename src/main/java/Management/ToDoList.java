@@ -53,6 +53,7 @@ public class ToDoList {
 
     /*public void updateToDoRepetitions(IToDo todo, int repetitions){
         todo.setRepetitions(repetitions);
-    }
+
+    } in setRepetitions neues Objekt erzeugen, hier hinzufügen und altes löschen
     */
 }

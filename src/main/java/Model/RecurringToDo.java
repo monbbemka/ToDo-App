@@ -14,4 +14,13 @@ class RecurringToDo extends SimpleToDo{
         super(name, priority, dueDate);
         this.repetitions=repetitions;
     }
+
+    @Override
+    public void setRepetitions(int repetitions){
+        if(repetitions != 1){
+            this.repetitions = repetitions;
+        } else {
+            this.repetitions=1; //noch ändern mit exceptions
+        }
+    }
 }
