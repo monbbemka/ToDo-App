@@ -51,6 +51,11 @@ public class ToDoList {
         todo.setPriority(priority);
     }
 
+    public void replaceToDo(IToDo oldTodo, IToDo newTodo){
+        todos.remove(oldTodo);
+        todos.add(newTodo);
+    }
+
     /*public void updateToDoRepetitions(IToDo todo, int repetitions){
         todo.setRepetitions(repetitions);
 

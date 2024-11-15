@@ -34,7 +34,7 @@ class SimpleToDo implements IToDo{
 
     @Override
     public int getRepetitions(){
-        return 1;
+        return repetitions;
     }
 
     @Override
