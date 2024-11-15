@@ -1,30 +1,35 @@
 package Model;
 
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.Date;
 
 class RecurringToDo extends SimpleToDo{
-    private int repetitions;
 
-    public RecurringToDo(String name, Priority priority, int repetitions){
+    public RecurringToDo(String name, Priority priority, int repetitions, int interval){
         super(name, priority);
-        this.repetitions=repetitions;
+        setRepetitions(repetitions);
     }
 
-    public RecurringToDo(String name, Priority priority, Date dueDate, int repetitions){
+    public RecurringToDo(String name, Priority priority, LocalDate dueDate, int repetitions, int interval){
         super(name, priority, dueDate);
-        this.repetitions=repetitions;
+        setRepetitions(repetitions);
+        this.setInterval(interval);
     }
 
     @Override
-    public void setRepetitions(int repetitions){
-        if(repetitions > 1){
-            this.repetitions = repetitions;
-        } else {
-            if(getDueDate()==null){
-                ToDoFactory.createToDo(getName(),repetitions,getPriority());
-            } else {
-                ToDoFactory.createToDoWithDueDate(getName(),repetitions,getPriority(),getDueDate());
+    public long getRemainingDays(){
+        if (getDueDate() == null) {
+            throw new IllegalStateException("No due date set.");
+        }
+        LocalDate today = LocalDate.now(); // Heutiges Datum
+
+        for(int repetition=0; repetition<getRepetitions(); repetition++){
+            LocalDate nextDueDate = getDueDate().plusDays(getInterval()*repetition);
+            if(today.isBefore(nextDueDate)|| today.isEqual(nextDueDate)){
+                return ChronoUnit.DAYS.between(today, getDueDate().plusDays(getInterval()*repetition));
             }
         }
+        throw new IllegalStateException("No future due dates available.");
     }
 }

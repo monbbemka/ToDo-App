@@ -2,8 +2,8 @@ package Management;
 
 import Model.IToDo;
 import Model.Priority;
+import Model.ToDoFactory;
 
-import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -57,9 +57,25 @@ public class ToDoList {
         todos.add(newTodo);
     }
 
-    /*public void updateToDoRepetitions(IToDo todo, int repetitions){
-        todo.setRepetitions(repetitions);
+    public void updateToDoRepetitions(IToDo todo, int repetitions){
+        /*
+        Das Todo war ein SimpleToDo und soll zu einem RecurringToDo werden ODER
+        das Todo war ein RecurringToDo und soll zu einem SimpleToDo werden
+         */
+        if(todo.getRepetitions()==1&&repetitions>1 || (todo.getRepetitions()>1&&repetitions==1)){
+            //ohne DueDate
+            if(todo.getDueDate()==null){
+                this.replaceToDo(todo,ToDoFactory.createToDo(todo.getName(),repetitions,todo.getPriority(),todo.getInterval()));
+            //mit DueDate
+            } else {
+                this.replaceToDo(todo,ToDoFactory.createToDoWithDueDate(todo.getName(),repetitions,todo.getPriority(), todo.getDueDate(), todo.getInterval()));
+            }
+            //Die Art des Todos bleibt dieselbe
+        } else if(todo.getRepetitions()==1&&repetitions==1 || (todo.getRepetitions()>1&&repetitions>2)){}
+            todo.setRepetitions(repetitions);
+        }
 
-    } in setRepetitions neues Objekt erzeugen, hier hinzufügen und altes löschen
-    */
-}
+        //Exception hinzufügen wenn repetitions < 1!!!
+
+    }
+

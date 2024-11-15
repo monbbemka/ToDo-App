@@ -1,5 +1,6 @@
 package Model;
 
+import java.time.LocalDate;
 import java.util.Date;
 
 class ProjectToDo extends SimpleToDo {
@@ -8,7 +9,7 @@ class ProjectToDo extends SimpleToDo {
         super(name, priority);
     }
 
-    public ProjectToDo(String name, Priority priority, Date dueDate){
+    public ProjectToDo(String name, Priority priority, LocalDate dueDate){
         super(name,priority,dueDate);
     }
 

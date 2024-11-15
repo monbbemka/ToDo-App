@@ -2,12 +2,14 @@ package Model;
 
 import Management.ToDoList;
 
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.Date;
 import java.util.Objects;
 
 class SimpleToDo implements IToDo{
     private String name;
-    private Date dueDate;
+    private LocalDate dueDate;
     private boolean completed;
     private Priority priority;
     private int interval;
@@ -21,7 +23,7 @@ class SimpleToDo implements IToDo{
         this.repetitions=1;
     }
 
-    public SimpleToDo(String name, Priority priority, Date dueDate){
+    public SimpleToDo(String name, Priority priority, LocalDate dueDate){
         this.name = name;
         this.priority=priority;
         completed=false;
@@ -65,7 +67,7 @@ class SimpleToDo implements IToDo{
     }
 
     @Override
-    public Date getDueDate(){
+    public LocalDate getDueDate(){
         if(dueDate!=null){
             return dueDate;
         } else {
@@ -74,7 +76,7 @@ class SimpleToDo implements IToDo{
     }
 
     @Override
-    public void setDueDate(Date dueDate){
+    public void setDueDate(LocalDate dueDate){
         this.dueDate=dueDate;
     }
 
@@ -82,12 +84,14 @@ class SimpleToDo implements IToDo{
     public void setInterval(int interval){
         if(repetitions>1) {
             this.interval = interval;
+        } else {
+            this.interval=0;
         }
     }
 
     @Override
     public int getInterval(){
-        if(repetitions>1) {
+        if(interval>=1) {
             return interval;
         }
         return 0;
@@ -95,16 +99,7 @@ class SimpleToDo implements IToDo{
 
     @Override
     public void setRepetitions(int repetitions){   //return type IToDo? Zur Weiterverarbeitung
-        if(repetitions == 1){
             this.repetitions = repetitions;
-        } else {
-            if(getDueDate()==null){
-                ToDoFactory.createToDo(getName(),repetitions,getPriority());
-
-            } else {
-                ToDoFactory.createToDoWithDueDate(getName(),repetitions,getPriority(), getDueDate());
-            }
-        }
     }
 
     @Override
@@ -130,5 +125,19 @@ class SimpleToDo implements IToDo{
     @Override
     public int hashCode() {
         return Objects.hash(name, dueDate, completed, priority, interval, repetitions);
+    }
+
+    @Override
+    public void uncomplete(){
+        completed=false;
+    }
+
+    @Override
+    public long getRemainingDays(){
+        if (getDueDate() == null) {
+            throw new IllegalStateException("No due date set.");
+        }
+        LocalDate today = LocalDate.now(); // Heutiges Datum
+        return ChronoUnit.DAYS.between(today, getDueDate());
     }
 }

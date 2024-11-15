@@ -1,5 +1,6 @@
 package Model;
 
+import java.time.LocalDate;
 import java.util.Date;
 
 public interface IToDo {
@@ -18,13 +19,13 @@ public interface IToDo {
 
     void setPriority(Priority priority);
 
-    Date getDueDate();
+    LocalDate getDueDate();
 
-    void setDueDate(Date dueDate);
+    void setDueDate(LocalDate dueDate);
 
     void setRepetitions(int repetitions);
 
-    void setInterval(int intervall);
+    void setInterval(int interval);
 
     int getInterval();
 
@@ -33,4 +34,8 @@ public interface IToDo {
     boolean equals(IToDo toDo);
 
     int hashCode();
+
+    void uncomplete();
+
+    long getRemainingDays();
 }
