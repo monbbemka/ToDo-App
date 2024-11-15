@@ -17,10 +17,14 @@ class RecurringToDo extends SimpleToDo{
 
     @Override
     public void setRepetitions(int repetitions){
-        if(repetitions != 1){
+        if(repetitions > 1){
             this.repetitions = repetitions;
         } else {
-            this.repetitions=1; //noch ändern mit exceptions
+            if(getDueDate()==null){
+                ToDoFactory.createToDo(getName(),repetitions,getPriority());
+            } else {
+                ToDoFactory.createToDoWithDueDate(getName(),repetitions,getPriority(),getDueDate());
+            }
         }
     }
 }

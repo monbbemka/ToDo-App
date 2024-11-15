@@ -91,10 +91,10 @@ class SimpleToDo implements IToDo{
         if(repetitions == 1){
             this.repetitions = repetitions;
         } else {
-            if(dueDate==null){
-                ToDoFactory.createToDo(name,repetitions,priority);
+            if(getDueDate()==null){
+                ToDoFactory.createToDo(getName(),repetitions,getPriority());
             } else {
-                ToDoFactory.createToDoWithDueDate(name,repetitions,priority, dueDate);
+                ToDoFactory.createToDoWithDueDate(getName(),repetitions,getPriority(), getDueDate());
             }
         }
     }
