@@ -1,5 +1,7 @@
 package Model;
 
+import Management.ToDoList;
+
 import java.util.Date;
 import java.util.Objects;
 
@@ -78,21 +80,27 @@ class SimpleToDo implements IToDo{
 
     @Override
     public void setInterval(int interval){
-        this.interval=interval;
+        if(repetitions>1) {
+            this.interval = interval;
+        }
     }
 
     @Override
     public int getInterval(){
-        return interval;
+        if(repetitions>1) {
+            return interval;
+        }
+        return 0;
     }
 
     @Override
-    public void setRepetitions(int repetitions){
+    public void setRepetitions(int repetitions){   //return type IToDo? Zur Weiterverarbeitung
         if(repetitions == 1){
             this.repetitions = repetitions;
         } else {
             if(getDueDate()==null){
                 ToDoFactory.createToDo(getName(),repetitions,getPriority());
+
             } else {
                 ToDoFactory.createToDoWithDueDate(getName(),repetitions,getPriority(), getDueDate());
             }

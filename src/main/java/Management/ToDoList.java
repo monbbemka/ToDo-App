@@ -4,6 +4,7 @@ import Model.IToDo;
 import Model.Priority;
 
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 
 
@@ -20,7 +21,7 @@ public class ToDoList {
 
     public ToDoList(String name) {
         this.name = name;
-        this.todos = new ArrayList<>();
+        this.todos = new LinkedList<>();
     }
 
     public String getName() {
