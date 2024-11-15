@@ -90,9 +90,12 @@ class SimpleToDo implements IToDo{
     public void setRepetitions(int repetitions){
         if(repetitions == 1){
             this.repetitions = repetitions;
-
         } else {
-            this.repetitions=1; //noch ändern mit exceptions
+            if(dueDate==null){
+                ToDoFactory.createToDo(name,repetitions,priority);
+            } else {
+                ToDoFactory.createToDoWithDueDate(name,repetitions,priority, dueDate);
+            }
         }
     }
 
