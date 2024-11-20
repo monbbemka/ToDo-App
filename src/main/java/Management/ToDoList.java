@@ -32,10 +32,12 @@ public class ToDoList {
     }
 
     public void addTodo(IToDo todo) {
+        log.info("Adding todo: " + todo);
         todos.add(todo);
     }
 
     public void removeTodo(IToDo todo) {
+        log.info("Removing todo: " + todo);
         todos.remove(todo);
     }
 
@@ -56,6 +58,7 @@ public class ToDoList {
     }
 
     public void replaceToDo(IToDo oldTodo, IToDo newTodo){
+        log.info("Replacing todo: " + oldTodo + " to " + newTodo);
         todos.remove(oldTodo);
         todos.add(newTodo);
     }
@@ -74,11 +77,13 @@ public class ToDoList {
                 this.replaceToDo(todo,ToDoFactory.createToDoWithDueDate(todo.getName(),repetitions,todo.getPriority(), todo.getDueDate(), todo.getInterval()));
             }
             //Die Art des Todos bleibt dieselbe
-        } else if(todo.getRepetitions()==1&&repetitions==1 || (todo.getRepetitions()>1&&repetitions>2)){}
+        } else if(todo.getRepetitions()==1&&repetitions==1 || (todo.getRepetitions()>1&&repetitions>2)){
             todo.setRepetitions(repetitions);
         }
-
         //Exception hinzufügen wenn repetitions < 1!!!
+        }
+
+
 
     }
 

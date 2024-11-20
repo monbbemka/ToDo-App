@@ -52,11 +52,13 @@ class SimpleToDo implements IToDo{
     @Override
     public void complete(){
         completed=true;
+        log.info("Completing todo: " + this + "completed is" + completed);
     }
 
     @Override
     public void setName(String name){
         this.name = name;
+        log.info("Updating todo name to " + name);
     }
 
     @Override
@@ -67,6 +69,7 @@ class SimpleToDo implements IToDo{
     @Override
     public void setPriority(Priority priority){
         this.priority=priority;
+        log.info("Updating todo priority to " + priority);
     }
 
     @Override
@@ -81,13 +84,16 @@ class SimpleToDo implements IToDo{
     @Override
     public void setDueDate(LocalDate dueDate){
         this.dueDate=dueDate;
+        log.info("Updating todo due date to " + dueDate);
     }
 
     @Override
     public void setInterval(int interval){
         if(repetitions>1) {
             this.interval = interval;
+            log.info("Updating todo interval to " + interval);
         } else {
+            log.warn("No interval possible, because there are no repetitions");
             this.interval=0;
         }
     }
@@ -102,7 +108,14 @@ class SimpleToDo implements IToDo{
 
     @Override
     public void setRepetitions(int repetitions){   //return type IToDo? Zur Weiterverarbeitung
-            this.repetitions = repetitions;
+        this.repetitions = repetitions;
+        log.info("Updating todo repetitions: " + repetitions);
+        if(this instanceof SimpleToDo && repetitions != 1){
+            log.info("SimpleToDo is not repeatable, if ToDoList.updateToDoRepetitions() is used, the ToDo will be replaced.");
+        }
+        if(this instanceof RecurringToDo && repetitions == 1){
+            log.info("RecurringToDo has to repeat, if ToDoList.updateToDoRepetitions() is used, the ToDo will be replaced.");
+        }
     }
 
     @Override
@@ -133,11 +146,13 @@ class SimpleToDo implements IToDo{
     @Override
     public void uncomplete(){
         completed=false;
+        log.info("Uncompleting todo: " + this + "completed is" + completed);
     }
 
     @Override
     public long getRemainingDays(){
         if (getDueDate() == null) {
+            log.error("No due date set");
             throw new IllegalStateException("No due date set.");
         }
         LocalDate today = LocalDate.now(); // Heutiges Datum

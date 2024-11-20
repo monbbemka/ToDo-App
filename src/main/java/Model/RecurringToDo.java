@@ -25,6 +25,7 @@ class RecurringToDo extends SimpleToDo{
     @Override
     public long getRemainingDays(){
         if (getDueDate() == null) {
+            log.error("No due date set");
             throw new IllegalStateException("No due date set.");
         }
         LocalDate today = LocalDate.now(); // Heutiges Datum
@@ -35,6 +36,7 @@ class RecurringToDo extends SimpleToDo{
                 return ChronoUnit.DAYS.between(today, getDueDate().plusDays(getInterval()*repetition));
             }
         }
+        log.error("No future due dates available");
         throw new IllegalStateException("No future due dates available.");
     }
 }

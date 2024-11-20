@@ -12,8 +12,10 @@ public class ToDoFactory {
 
     public static IToDo createToDo(String name, int repetitions, Priority priority, int interval){
         if(repetitions==1 ){
+            log.info("Creating a new ToDo with parameters name: " + name + " repetitions: " + repetitions + " priority: " + priority);
             return new SimpleToDo(name, priority);
         } else if(repetitions>1){
+            log.info("Creating a new ToDo with parameters name: " + name + " repetitions: " + repetitions +  " priority: " + priority + " interval: " + interval);
             return new RecurringToDo(name, priority, repetitions,interval);
         }
         return null;  // CHANGE LATER!!!
@@ -21,8 +23,10 @@ public class ToDoFactory {
 
     public static IToDo createToDoWithDueDate(String name, int repetitions, Priority priority, LocalDate dueDate, int interval){
         if(repetitions==1){
+            log.info("Creating a new ToDo with a due Date and the parameters name: " + name + " repetitions: " + repetitions + " priority: " + priority + " dueDate: " + dueDate);
             return new SimpleToDo(name, priority, dueDate);
         } else if(repetitions>1){
+            log.info("Creating a new ToDo with a due Date and the parameters name: " + name + " repetitions: " + repetitions + " priority: " + priority + " dueDate: " + dueDate + " interval: " + interval);
             return new RecurringToDo(name, priority, dueDate, repetitions, interval);
         }
         return null;  // CHANGE LATER!!!

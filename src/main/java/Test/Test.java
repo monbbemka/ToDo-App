@@ -12,7 +12,7 @@ public class Test {
         System.out.println(hausaufgabe.getRemainingDays());
         System.out.println(hausaufgabe.getDueDate());
 
-        IToDo besprechung = ToDoFactory.createToDoWithDueDate("Besprechung", 3, Priority.LOW, LocalDate.of(2024,11,12), 3);
+        IToDo besprechung = ToDoFactory.createToDoWithDueDate("Besprechung", 3, Priority.LOW, LocalDate.of(2024,11,21), 3);
         System.out.println(besprechung.getInterval());
         System.out.println(besprechung.getRepetitions());
         System.out.println(besprechung.getRemainingDays());
