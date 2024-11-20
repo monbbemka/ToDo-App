@@ -1,9 +1,14 @@
 package Model;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import java.time.LocalDate;
 import java.util.Date;
 
 public class ToDoFactory {
+
+    private static final Logger log = LogManager.getLogger(ToDoFactory.class);
 
     public static IToDo createToDo(String name, int repetitions, Priority priority, int interval){
         if(repetitions==1 ){

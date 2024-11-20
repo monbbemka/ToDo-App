@@ -1,10 +1,15 @@
 package Model;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.Date;
 
 class RecurringToDo extends SimpleToDo{
+
+    private static final Logger log = LogManager.getLogger(RecurringToDo.class);
 
     public RecurringToDo(String name, Priority priority, int repetitions, int interval){
         super(name, priority);

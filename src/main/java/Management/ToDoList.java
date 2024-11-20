@@ -3,6 +3,8 @@ package Management;
 import Model.IToDo;
 import Model.Priority;
 import Model.ToDoFactory;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.util.LinkedList;
 import java.util.List;
@@ -16,6 +18,7 @@ auf denen sich die ToDos befinden.
 
 public class ToDoList {
 
+    private static final Logger log = LogManager.getLogger(ToDoList.class);
     private String name;
     private List<IToDo> todos;
 
