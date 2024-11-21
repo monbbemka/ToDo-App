@@ -1,23 +1,20 @@
 package Model;
 
-import Management.ToDoList;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
-import java.util.Date;
 import java.util.Objects;
 
 class SimpleToDo implements IToDo{
+    private static final Logger log = LogManager.getLogger(SimpleToDo.class);
     private String name;
     private LocalDate dueDate;
     private boolean completed;
     private Priority priority;
     private int interval;
     private int repetitions;
-    private static final Logger log = LogManager.getLogger(SimpleToDo.class);
-
 
     public SimpleToDo(String name, Priority priority){
         this.name = name;
