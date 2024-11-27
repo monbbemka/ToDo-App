@@ -1,5 +1,7 @@
 package Management;
 
+import Exceptions.InvalidRepetitionsException;
+import Exceptions.MissingDueDateException;
 import Model.IToDo;
 import Model.Priority;
 import Model.ToDoFactory;
@@ -63,7 +65,7 @@ public class ToDoList {
         todos.add(newTodo);
     }
 
-    public void updateToDoRepetitions(IToDo todo, int repetitions){
+    public void updateToDoRepetitions(IToDo todo, int repetitions) throws InvalidRepetitionsException{
         /*
         Das Todo war ein SimpleToDo und soll zu einem RecurringToDo werden ODER
         das Todo war ein RecurringToDo und soll zu einem SimpleToDo werden
@@ -80,7 +82,7 @@ public class ToDoList {
         } else if(todo.getRepetitions()==1&&repetitions==1 || (todo.getRepetitions()>1&&repetitions>2)){
             todo.setRepetitions(repetitions);
         }
-        //Exception hinzufügen wenn repetitions < 1!!!
+        throw new InvalidRepetitionsException("Repetitions are under one: " + todo.getRepetitions());
         }
 
 

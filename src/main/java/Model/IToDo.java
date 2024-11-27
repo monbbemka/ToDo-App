@@ -1,5 +1,6 @@
 package Model;
 
+import Exceptions.MissingDueDateException;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -22,7 +23,7 @@ public interface IToDo {
 
     void setPriority(Priority priority);
 
-    LocalDate getDueDate();
+    LocalDate getDueDate() throws MissingDueDateException;
 
     void setDueDate(LocalDate dueDate);
 
@@ -40,5 +41,5 @@ public interface IToDo {
 
     void uncomplete();
 
-    long getRemainingDays();
+    long getRemainingDays() throws MissingDueDateException;
 }
