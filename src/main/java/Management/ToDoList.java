@@ -20,9 +20,10 @@ auf denen sich die ToDos befinden.
 
 public class ToDoList {
 
-    private static final Logger log = LogManager.getLogger(ToDoList.class);
     private String name;
     private List<IToDo> todos;
+
+    private static final Logger log = LogManager.getLogger(ToDoList.class);
 
     public ToDoList(String name) {
         this.name = name;

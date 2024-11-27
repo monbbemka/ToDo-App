@@ -23,7 +23,7 @@ public interface IToDo {
 
     void setPriority(Priority priority);
 
-    LocalDate getDueDate() throws MissingDueDateException;
+    LocalDate getDueDate();
 
     void setDueDate(LocalDate dueDate);
 
