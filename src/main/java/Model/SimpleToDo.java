@@ -59,7 +59,7 @@ class SimpleToDo implements IToDo{
     @Override
     public void complete(){
         completed=true;
-        log.info("Completing todo: " + this + "completed is" + completed);
+        log.info("Completing todo: " + this.getName() + "completed is" + completed);
     }
 
     @Override
@@ -153,7 +153,7 @@ class SimpleToDo implements IToDo{
     @Override
     public void uncomplete(){
         completed=false;
-        log.info("Uncompleting todo: " + this + "completed is" + completed);
+        log.info("Uncompleting todo: " + this.getName() + "completed is" + completed);
     }
 
     @Override
