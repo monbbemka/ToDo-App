@@ -20,14 +20,22 @@ class SimpleToDo implements IToDo{
 
     public SimpleToDo(String name, Priority priority){
         this.name = name;
-        this.priority=priority;
+        if(priority!=null){
+            this.priority = priority;
+        } else {
+            this.priority = Priority.NEUTRAL;
+        }
         completed=false;
         this.repetitions=1;
     }
 
     public SimpleToDo(String name, Priority priority, LocalDate dueDate){
         this.name = name;
-        this.priority=priority;
+        if(priority!=null){
+            this.priority = priority;
+        } else {
+            this.priority = Priority.NEUTRAL;
+        }
         completed=false;
         this.repetitions=1;
         this.dueDate=dueDate;
