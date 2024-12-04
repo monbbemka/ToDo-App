@@ -1,6 +1,6 @@
 package Model;
 
-import Exceptions.MissingDueDateException;
+import Exceptions.InvalidDueDateException;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -89,9 +89,13 @@ class SimpleToDo implements IToDo{
     }
 
     @Override
-    public void setDueDate(LocalDate dueDate){
+    public void setDueDate(LocalDate dueDate) throws InvalidDueDateException{
         this.dueDate=dueDate;
         log.info("Updating todo due date to " + dueDate);
+        if(dueDate== null|| dueDate.isBefore(LocalDate.now())){
+            log.error("Due Date: " + dueDate + " is invalid.");
+            throw new InvalidDueDateException("Due Date: " + dueDate + " is invalid.");
+        }
     }
 
     @Override
@@ -157,10 +161,10 @@ class SimpleToDo implements IToDo{
     }
 
     @Override
-    public long getRemainingDays() throws MissingDueDateException {
+    public long getRemainingDays() throws InvalidDueDateException {
         if (getDueDate() == null) {
             log.error("No due date set");
-            throw new MissingDueDateException("No due date set.");
+            throw new InvalidDueDateException("No due date set.");
         }
         LocalDate today = LocalDate.now(); // Heutiges Datum
         return ChronoUnit.DAYS.between(today, getDueDate());

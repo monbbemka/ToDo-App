@@ -1,7 +1,7 @@
 package Management;
 
+import Exceptions.InvalidDueDateException;
 import Exceptions.InvalidRepetitionsException;
-import Exceptions.MissingDueDateException;
 import Model.IToDo;
 import Model.Priority;
 import Model.ToDoFactory;
@@ -66,7 +66,7 @@ public class ToDoList {
         todos.add(newTodo);
     }
 
-    public void updateToDoRepetitions(IToDo todo, int repetitions) throws InvalidRepetitionsException{
+    public void updateToDoRepetitions(IToDo todo, int repetitions) throws InvalidRepetitionsException, InvalidDueDateException {
         /*
         Das Todo war ein SimpleToDo und soll zu einem RecurringToDo werden ODER
         das Todo war ein RecurringToDo und soll zu einem SimpleToDo werden

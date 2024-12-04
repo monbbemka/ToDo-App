@@ -1,7 +1,7 @@
 package Test;
 
 import Exceptions.InvalidRepetitionsException;
-import Exceptions.MissingDueDateException;
+import Exceptions.InvalidDueDateException;
 import Model.IToDo;
 import Model.Priority;
 import Model.ToDoFactory;
@@ -9,7 +9,7 @@ import Model.ToDoFactory;
 import java.time.LocalDate;
 
 public class Test {
-    public static void main(String[] args) throws InvalidRepetitionsException, MissingDueDateException {
+    public static void main(String[] args) throws InvalidRepetitionsException, InvalidDueDateException {
         IToDo hausaufgabe = ToDoFactory.createToDoWithDueDate("Hausaufgabe", 1, null,LocalDate.of(2024,11,20), 2);
         System.out.println(hausaufgabe.getRemainingDays());
         System.out.println(hausaufgabe.getDueDate());

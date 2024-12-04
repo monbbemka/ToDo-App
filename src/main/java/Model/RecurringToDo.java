@@ -1,12 +1,11 @@
 package Model;
 
-import Exceptions.MissingDueDateException;
+import Exceptions.InvalidDueDateException;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
-import java.util.Date;
 
 class RecurringToDo extends SimpleToDo{
 
@@ -25,10 +24,10 @@ class RecurringToDo extends SimpleToDo{
     }
 
     @Override
-    public long getRemainingDays() throws MissingDueDateException {
+    public long getRemainingDays() throws InvalidDueDateException {
         if (getDueDate() == null) {
             log.error("No due date set");
-            throw new MissingDueDateException("No due date set.");
+            throw new InvalidDueDateException("No due date set.");
         }
         LocalDate today = LocalDate.now(); // Heutiges Datum
 
@@ -39,6 +38,6 @@ class RecurringToDo extends SimpleToDo{
             }
         }
         log.error("No future due dates available");
-        throw new MissingDueDateException("No future due dates available.");
+        throw new InvalidDueDateException("No future due dates available.");
     }
 }

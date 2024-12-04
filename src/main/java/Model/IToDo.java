@@ -1,11 +1,8 @@
 package Model;
 
-import Exceptions.MissingDueDateException;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+import Exceptions.InvalidDueDateException;
 
 import java.time.LocalDate;
-import java.util.Date;
 
 public interface IToDo {
 
@@ -25,7 +22,7 @@ public interface IToDo {
 
     LocalDate getDueDate();
 
-    void setDueDate(LocalDate dueDate);
+    void setDueDate(LocalDate dueDate) throws InvalidDueDateException;
 
     void setRepetitions(int repetitions);
 
@@ -41,5 +38,5 @@ public interface IToDo {
 
     void uncomplete();
 
-    long getRemainingDays() throws MissingDueDateException;
+    long getRemainingDays() throws InvalidDueDateException;
 }
