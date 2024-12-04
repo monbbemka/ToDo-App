@@ -40,4 +40,10 @@ class RecurringToDo extends SimpleToDo{
         log.error("No future due dates available");
         throw new InvalidDueDateException("No future due dates available.");
     }
+
+    @Override
+    public String getType(){
+        return "RecurringToDo";
+    }
+
 }

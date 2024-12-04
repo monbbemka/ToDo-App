@@ -39,4 +39,6 @@ public interface IToDo {
     void uncomplete();
 
     long getRemainingDays() throws InvalidDueDateException;
+
+    String getType();
 }

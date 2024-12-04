@@ -27,6 +27,7 @@ class SimpleToDo implements IToDo{
         }
         completed=false;
         this.repetitions=1;
+        this.interval=1;
     }
 
     public SimpleToDo(String name, Priority priority, LocalDate dueDate){
@@ -39,6 +40,7 @@ class SimpleToDo implements IToDo{
         completed=false;
         this.repetitions=1;
         this.dueDate=dueDate;
+        this.interval=1;
     }
 
     @Override
@@ -168,5 +170,10 @@ class SimpleToDo implements IToDo{
         }
         LocalDate today = LocalDate.now(); // Heutiges Datum
         return ChronoUnit.DAYS.between(today, getDueDate());
+    }
+
+    @Override
+    public String getType(){
+        return "SimpleToDo";
     }
 }
