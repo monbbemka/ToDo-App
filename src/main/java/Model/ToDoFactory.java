@@ -21,6 +21,7 @@ public class ToDoFactory {
             log.info("Creating a new ToDo with parameters name: " + name + ", repetitions: " + repetitions +  ", priority: " + priority + ", interval: " + interval);
             return new RecurringToDo(name, priority, repetitions,interval);
         }
+        log.error("Invalid number of repetitions:" + repetitions);
         throw new InvalidRepetitionsException("Invalid number of repetitions: " + repetitions);
     }
 
@@ -33,6 +34,7 @@ public class ToDoFactory {
             log.info("Creating a new ToDo with a due Date and the parameters name: " + name + ", repetitions: " + repetitions + ", priority: " + priority + ", dueDate: " + dueDate + ", interval: " + interval);
             return new RecurringToDo(name, priority, dueDate, repetitions, interval);
         }
+        log.error("Invalid number of repetitions: " + repetitions);
         throw new InvalidRepetitionsException("Invalid number of repetitions: " + repetitions);
     }
 
