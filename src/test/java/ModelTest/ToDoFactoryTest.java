@@ -6,7 +6,6 @@ import Exceptions.InvalidDueDateException;
 import Exceptions.InvalidRepetitionsException;
 import Model.IToDo;
 import Model.Priority;
-//import Model.SimpleToDo;
 import Model.ToDoFactory;
 import org.junit.jupiter.api.Test;
 
@@ -30,10 +29,10 @@ public class ToDoFactoryTest {
 
     @Test
     public void testCreateToDoWithDueDate() throws InvalidRepetitionsException, InvalidDueDateException {
-        IToDo toDo = ToDoFactory.createToDoWithDueDate("Müll rausbringen", 10, Priority.HIGH, LocalDate.now(), 7);
+        IToDo toDo = ToDoFactory.createToDoWithDueDate("Müll rausbringen", 2, Priority.HIGH, LocalDate.now(), 7);
         assertEquals("RecurringToDo", toDo.getType());
         assertEquals("Müll rausbringen", toDo.getName());
-        assertEquals(10, toDo.getRepetitions());
+        assertEquals(2, toDo.getRepetitions());
         assertEquals(Priority.HIGH, toDo.getPriority());
         assertEquals(LocalDate.now(), toDo.getDueDate());
         assertEquals(7,toDo.getInterval() );

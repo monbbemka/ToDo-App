@@ -105,9 +105,13 @@ class SimpleToDo implements IToDo{
         if(repetitions>1) {
             this.interval = interval;
             log.info("Updating todo interval to " + interval);
+            if(interval<1){
+                log.error("Interval must be greater than 0.");
+                throw new IllegalArgumentException("Interval must be greater than 0.");
+            }
         } else {
             log.warn("No interval possible, because there are no repetitions");
-            this.interval=0;
+            this.interval=1;
         }
     }
 
