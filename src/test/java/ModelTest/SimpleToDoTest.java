@@ -91,7 +91,7 @@ public class SimpleToDoTest {
     }
 
     /*
-    Änderung nur zu Testzwecken, in der Anwendung sollten alle Änderungen über die ToDoList.updateToDoRepetitions
+    Änderung nur zu Testzwecken, in der Anwendung sollten alle Änderungen über ToDoList.updateToDoRepetitions()
     erfolgen, da ein SimpleToDo sich nicht wiederholen kann und damit auch keinen Intervall > 1 hat.
      */
     @Test
@@ -103,6 +103,10 @@ public class SimpleToDoTest {
 
     }
 
+    /*
+    Änderung nur zu Testzwecken, in der Anwendung sollten alle Änderungen über ToDoList.updateToDoRepetitions()
+    erfolgen, da ein SimpleToDo sich nicht wiederholen kann und damit auch keinen Intervall > 1 hat.
+     */
     @Test
     void testSetIntervalWithRepetitionsAndInvalidInterval() {
         log.info("testSetIntervalWithRepetitions");
@@ -111,6 +115,26 @@ public class SimpleToDoTest {
             simpleToDo.setInterval(0);
         });
 
+    }
+
+    /*
+    Änderung nur zu Testzwecken, in der Anwendung sollten alle Änderungen über ToDoList.updateToDoRepetitions()
+    erfolgen, da ein SimpleToDo sich nicht wiederholen kann und damit auch keinen Intervall > 1 hat.
+     */
+    @Test
+    void testSetIntervalWithMinimalValidValue() {
+        log.info("testSetIntervalWithMinimalValidValue");
+        simpleToDo.setRepetitions(2);
+        simpleToDo.setInterval(1); // Minimal gültiger Wert
+        assertEquals(1, simpleToDo.getInterval());
+    }
+
+    @Test
+    void testSetIntervalIgnoredForInvalidValueWithoutRepetitions() {
+        log.info("testSetIntervalWithMinimalValidValue");
+        simpleToDo.setRepetitions(1); // repetitions = 1
+        simpleToDo.setInterval(0); // Invalid interval, aber ignoriert
+        assertEquals(1, simpleToDo.getInterval());
     }
 
 
