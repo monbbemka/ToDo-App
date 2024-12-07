@@ -157,10 +157,12 @@ public class SimpleToDoTest {
     }
 
     @Test
-    void testGetRemainingDays() throws InvalidDueDateException {
+    void testGetRemainingDays() throws InvalidDueDateException, InvalidRepetitionsException {
         log.info("testGetRemainingDays");
-        long remainingDays = simpleToDoWithDueDate.getRemainingDays();
-        assertEquals(5, remainingDays);
+        assertEquals(5, simpleToDoWithDueDate.getRemainingDays());
+        //Test von Randfall: dueDate heute
+        IToDo simpleToDoToday = ToDoFactory.createToDoWithDueDate("Task with Due Date", 1, Priority.MEDIUM, LocalDate.now(),1);
+        assertEquals(0, simpleToDoToday.getRemainingDays());
     }
 
     @Test
