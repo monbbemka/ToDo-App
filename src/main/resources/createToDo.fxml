@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import java.net.URL?>
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="mainpackage.CreateToDoController"
+      alignment = "CENTER" >
+    <stylesheets>
+        <URL value="@createToDoStyle.css" />
+    </stylesheets>
+
+
+    <HBox>
+        <Label>Name:</Label>
+    </HBox>
+
+    <HBox>
+        <TextField fx:id="tfName">Name des Todos</TextField>
+    </HBox>
+
+
+    <HBox>
+        <Label>Wiederholungen:</Label>
+    </HBox>
+
+    <HBox>
+        <Button text="Keine" fx:id="bRep1"> </Button>
+        <Button text="Individuell" fx:id="bRep" onAction="#showRepetitionsAndInterval"> </Button>
+    </HBox>
+
+    <HBox fx:id="hbRep">
+        <Label>Anzahl:</Label>
+        <TextField fx:id="tfRep"> </TextField>
+    </HBox>
+
+    <HBox fx:id="hbInterval">
+        <Button text="Täglich" fx:id="bIntervalT"> </Button>
+        <Button text="Wöchentlich" fx:id="bIntervalW"> </Button>
+        <Button text="Individuell" fx:id="bIntervalI" onAction="#showIndividualInterval"> </Button>
+    </HBox>
+
+    <HBox fx:id="hbIntervalI">
+        <Label>Alle ... Tage</Label>
+        <TextField fx:id="tfInterval"> </TextField>
+    </HBox>
+
+    <HBox>
+        <Label>Prorität:</Label>
+    </HBox>
+
+    <HBox>
+        <Button text="Keine" fx:id="bPrioN"> </Button>
+        <Button text="Niedrig" fx:id="bPrioL"> </Button>
+        <Button text="Mittel" fx:id="bPrioM"> </Button>
+        <Button text="Hoch" fx:id="bPrioH"> </Button>
+    </HBox>
+
+    <HBox>
+        <Label>Fälligkeitsdatum:</Label>
+    </HBox>
+
+    <HBox>
+        <TextField fx:id="tfDate">YYYY-MM-DD</TextField>
+    </HBox>
+
+    <HBox>
+        <Button text="Fertig" fx:id="bDone"> </Button>
+    </HBox>
+
+
+
+</VBox>
