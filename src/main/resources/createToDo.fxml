@@ -30,7 +30,7 @@
     </HBox>
 
     <HBox>
-        <Button text="Keine" fx:id="bRep1"> </Button>
+        <Button text="Keine" fx:id="bRep1" onAction="#hideRepetitionsAndInterval"> </Button>
         <Button text="Individuell" fx:id="bRep" onAction="#showRepetitionsAndInterval"> </Button>
     </HBox>
 
@@ -40,8 +40,8 @@
     </HBox>
 
     <HBox fx:id="hbInterval">
-        <Button text="Täglich" fx:id="bIntervalT"> </Button>
-        <Button text="Wöchentlich" fx:id="bIntervalW"> </Button>
+        <Button text="Täglich" fx:id="bIntervalT" onAction="#hideIndividualInterval"> </Button>
+        <Button text="Wöchentlich" fx:id="bIntervalW" onAction="#hideIndividualInterval"> </Button>
         <Button text="Individuell" fx:id="bIntervalI" onAction="#showIndividualInterval"> </Button>
     </HBox>
 

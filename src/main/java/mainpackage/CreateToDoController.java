@@ -30,10 +30,23 @@ public class CreateToDoController {
 
     @FXML
     public void showIndividualInterval() {
-        logger.info("Showing individual elements");
+        logger.info("Showing hidden individual elements");
         hbIntervalI.setVisible(true);
     }
 
+    @FXML
+    public void hideRepetitionsAndInterval() {
+        logger.info("Hiding all elements");
+        hbRep.setVisible(false);
+        hbInterval.setVisible(false);
+        hbIntervalI.setVisible(false);
+    }
+
+    @FXML
+    public void hideIndividualInterval() {
+        logger.info("Hiding individual elements");
+        hbIntervalI.setVisible(false);
+    }
 
 
 
