@@ -1,16 +1,15 @@
-package mainpackage;
+package GraphicUserInterface;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.DatePicker;
 import javafx.scene.layout.HBox;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import java.awt.*;
+import java.time.LocalDate;
 
 
 public class CreateToDoController {
-
-    private static final Logger logger = LogManager.getLogger(CreateToDoController.class);
 
     @FXML
     private HBox hbRep;
@@ -22,21 +21,26 @@ public class CreateToDoController {
     private HBox hbIntervalI;
 
     @FXML
+    private DatePicker dpDate;
+
+    private static final Logger log = LogManager.getLogger(CreateToDoController.class);
+
+    @FXML
     public void showRepetitionsAndInterval() {
-        logger.info("Showing hidden elements");
+        log.info("Showing hidden elements");
         hbRep.setVisible(true);
         hbInterval.setVisible(true);
     }
 
     @FXML
     public void showIndividualInterval() {
-        logger.info("Showing hidden individual elements");
+        log.info("Showing hidden individual elements");
         hbIntervalI.setVisible(true);
     }
 
     @FXML
     public void hideRepetitionsAndInterval() {
-        logger.info("Hiding all elements");
+        log.info("Hiding all elements");
         hbRep.setVisible(false);
         hbInterval.setVisible(false);
         hbIntervalI.setVisible(false);
@@ -44,10 +48,16 @@ public class CreateToDoController {
 
     @FXML
     public void hideIndividualInterval() {
-        logger.info("Hiding individual elements");
+        log.info("Hiding individual elements");
         hbIntervalI.setVisible(false);
     }
 
+    //ToDo: Vielleicht Anpassung bei ToDo-Bearbeitung nötig, damit dass bisherige Datum angezeigt wird
+    public void initialize() {
+        log.info("Initializing Datepicker");
+        // Standard-Datum für DatePicker
+        dpDate.setValue(LocalDate.now());
+    }
 
 
 

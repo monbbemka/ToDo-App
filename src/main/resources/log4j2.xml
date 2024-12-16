@@ -10,7 +10,7 @@
     </Appenders>
     <Loggers>
         <!-- You my want to define class or package level per-logger rules -->
-        <!-- <Logger name="mainpackage.Controller" level="debug">
+        <!-- <Logger name="GraphicUserInterface.Controller" level="debug">
             <AppenderRef ref="A1"/>
         </Logger> -->
         <Root level="info">

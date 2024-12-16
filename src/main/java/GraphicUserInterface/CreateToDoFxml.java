@@ -1,4 +1,4 @@
-package mainpackage;
+package GraphicUserInterface;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -14,11 +14,11 @@ import java.util.Objects;
 
 public class CreateToDoFxml extends Application {
 
-    private static final Logger logger = LogManager.getLogger(CreateToDoFxml.class);
+    private static final Logger log = LogManager.getLogger(CreateToDoFxml.class);
 
     @Override
     public void start(Stage primaryStage) throws Exception{
-        logger.info("Starting application");
+        log.info("Starting application");
         URL fxmlFileUrl = getClass().getClassLoader().getResource("createToDo.fxml");
         Parent root = FXMLLoader.load(Objects.requireNonNull(fxmlFileUrl));
         primaryStage.setTitle("create ToDo");

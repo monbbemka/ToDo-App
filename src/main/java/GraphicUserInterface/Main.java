@@ -1,4 +1,4 @@
-package mainpackage;
+package GraphicUserInterface;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;

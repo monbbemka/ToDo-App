@@ -4,5 +4,5 @@ module SE2StartupProject {
     requires org.apache.logging.log4j;
     requires java.desktop;
 
-    opens mainpackage;
+    opens GraphicUserInterface;
 }
