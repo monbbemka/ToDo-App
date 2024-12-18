@@ -1,13 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.net.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<?import java.net.URL?>
-<VBox xmlns="http://javafx.com/javafx"
-      xmlns:fx="http://javafx.com/fxml"
-      fx:controller="GraphicUserInterface.CreateToDoController"
-      alignment = "CENTER" >
+<VBox alignment="CENTER" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="GraphicUserInterface.CreateToDoController">
     <stylesheets>
         <URL value="@createToDoStyle.css" />
     </stylesheets>
@@ -27,8 +24,8 @@
     </HBox>
 
     <HBox>
-        <Button text="Keine" fx:id="bRep1" onAction="#hideRepetitionsAndInterval"> </Button>
-        <Button text="Individuell" fx:id="bRep" onAction="#showRepetitionsAndInterval"> </Button>
+        <Button fx:id="bRep1" onAction="#hideRepetitionsAndInterval" text="Keine"> </Button>
+        <Button fx:id="bRep" onAction="#showRepetitionsAndInterval" text="Individuell"> </Button>
     </HBox>
 
     <HBox fx:id="hbRep">
@@ -37,10 +34,16 @@
     </HBox>
 
     <HBox fx:id="hbInterval">
-        <Button text="Täglich" fx:id="bIntervalT" onAction="#hideIndividualInterval"> </Button>
-        <Button text="Wöchentlich" fx:id="bIntervalW" onAction="#hideIndividualInterval"> </Button>
-        <Button text="Individuell" fx:id="bIntervalI" onAction="#showIndividualInterval"> </Button>
+        <Button fx:id="bIntervalT" onAction="#hideIndividualInterval" text="Täglich"> </Button>
+        <Button fx:id="bIntervalW" onAction="#hideIndividualInterval" text="Wöchentlich"> </Button>
+        <Button fx:id="bIntervalI" onAction="#showIndividualInterval" text="Individuell"> </Button>
     </HBox>
+   <Accordion>
+     <panes>
+       <TitledPane animated="false" text="untitled 1" />
+       <TitledPane animated="false" text="untitled 2" />
+     </panes>
+   </Accordion>
 
     <HBox fx:id="hbIntervalI">
         <Label>Alle ... Tage</Label>
@@ -52,10 +55,10 @@
     </HBox>
 
     <HBox>
-        <Button text="Keine" fx:id="bPrioN"> </Button>
-        <Button text="Niedrig" fx:id="bPrioL"> </Button>
-        <Button text="Mittel" fx:id="bPrioM"> </Button>
-        <Button text="Hoch" fx:id="bPrioH"> </Button>
+        <Button fx:id="bPrioN" text="Keine"> </Button>
+        <Button fx:id="bPrioL" text="Niedrig"> </Button>
+        <Button fx:id="bPrioM" text="Mittel"> </Button>
+        <Button fx:id="bPrioH" text="Hoch"> </Button>
     </HBox>
 
     <HBox>
@@ -63,12 +66,12 @@
     </HBox>
 
     <HBox>
-        <DatePicker fx:id="dpDate"></DatePicker>
+        <DatePicker fx:id="dpDate" />
     </HBox>
 
 
     <HBox>
-        <Button text="Fertig" fx:id="bDone"> </Button>
+        <Button fx:id="bDone" text="Fertig"> </Button>
     </HBox>
 
 
