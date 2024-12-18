@@ -22,7 +22,7 @@ public class CreateToDoFxml extends Application {
         URL fxmlFileUrl = getClass().getClassLoader().getResource("createToDo.fxml");
         Parent root = FXMLLoader.load(Objects.requireNonNull(fxmlFileUrl));
         primaryStage.setTitle("create ToDo");
-        primaryStage.setScene(new Scene(root, 300, 275));
+        primaryStage.setScene(new Scene(root));
         primaryStage.show();
     }
 
