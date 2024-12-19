@@ -1,9 +1,10 @@
 package GraphicUserInterface;
 
+import Management.ToDoListManager;
+import Model.IToDo;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.scene.layout.HBox;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import javafx.collections.FXCollections;
@@ -64,6 +65,7 @@ public class CreateToDoController {
         // Standard-Datum für DatePicker
         dpDate.setValue(LocalDate.now());
 
+        //cbListen.getItems().add()
         // Daten an die ComboBox binden
         cbListen.setItems(items);
         // Standardwert setzen
@@ -75,6 +77,8 @@ public class CreateToDoController {
         String name = tfName.getText();
         String rep = dpDate.getValue().toString();
         String interval = tfInterval.getText();
+        IToDo temp = null;
+        ToDoListManager.getInstance().addTodo(temp);
     }
 
 

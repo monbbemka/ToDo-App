@@ -8,9 +8,7 @@ import Model.ToDoFactory;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 
 /**
@@ -19,14 +17,17 @@ wie, z.B. löschen, hinzufügen oder bearbeiten. Außerdem werden hier verschied
 auf denen sich die ToDos befinden.
  */
 
-public class ToDoList {
+public class ToDoListManager {
 
     private String name;
     private List<IToDo> todos;
+    private static ToDoListManager instance;
+    private Map<String,List<IToDo>> mapToDos = new HashMap<>();
 
-    private static final Logger log = LogManager.getLogger(ToDoList.class);
 
-    public ToDoList(String name) {
+    private static final Logger log = LogManager.getLogger(ToDoListManager.class);
+
+    private ToDoListManager(String name) {
         this.name = name;
         this.todos = new ArrayList<>();
     }
@@ -38,6 +39,31 @@ public class ToDoList {
     public void addTodo(IToDo todo) {
         log.info("Adding todo: " + todo);
         todos.add(todo);
+    }
+
+
+    public void addToDoMap(String listName, IToDo todo) {
+       List<IToDo> todoList = mapToDos.get(listName);
+       if(todoList == null) {
+           todoList = new ArrayList<>();
+           mapToDos.put(listName, todoList);
+       }
+       todoList.add(todo);
+    }
+
+    public List<IToDo> getTodosByName(String listName) {
+        return mapToDos.get(listName);
+    }
+
+    public static ToDoListManager getInstance() {
+        if (instance == null) {
+            instance = new ToDoListManager("");
+        }
+        return instance;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     public void removeTodo(IToDo todo) {
@@ -86,6 +112,10 @@ public class ToDoList {
         } else {
             throw new InvalidRepetitionsException("Repetitions are under one: " + repetitions);
         }
+    }
+
+    public void reset(){
+        todos.clear();
     }
 
 }
