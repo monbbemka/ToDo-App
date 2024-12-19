@@ -5,12 +5,14 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.TitledPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
 <VBox alignment="CENTER" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="GraphicUserInterface.CreateToDoController">
     <stylesheets>
         <URL value="@createToDoStyle.css" />
@@ -30,27 +32,8 @@
         <Label>Wiederholungen:</Label>
     </HBox>
 
-    <!--
     <HBox>
-        <Button fx:id="bRep1" onAction="#hideRepetitionsAndInterval" text="Keine"> </Button>
-        <Button fx:id="bRep" onAction="#showRepetitionsAndInterval" text="Individuell"> </Button>
-    </HBox>
-
-
-    <HBox fx:id="hbRep">
-        <Label>Anzahl:</Label>
-        <TextField fx:id="tfRep"> </TextField>
-    </HBox>
-
-    <HBox fx:id="hbInterval">
-        <Button fx:id="bIntervalT" onAction="#hideIndividualInterval" text="Täglich"> </Button>
-        <Button fx:id="bIntervalW" onAction="#hideIndividualInterval" text="Wöchentlich"> </Button>
-        <Button fx:id="bIntervalI" onAction="#showIndividualInterval" text="Individuell"> </Button>
-    </HBox>
-    -->
-
-    <HBox>
-        <Button fx:id="bRep10" text="Keine"> </Button>
+        <ToggleButton fx:id="tbRep" text="Keine"> </ToggleButton>
         <Accordion >
             <panes>
                 <TitledPane animated="false" text="Individuell">
@@ -58,18 +41,21 @@
                     <VBox>
                     <HBox>
                         <Label text="Anzahl:">Anzahl: </Label>
-                        <TextField fx:id="tfRep1" > Hallo </TextField>
+                        <TextField fx:id="tfRep" > 2 </TextField>
                     </HBox>
 
                     <HBox>
-                        <Button fx:id="bIntervalT1" text="Täglich"> </Button>
-                        <Button fx:id="bIntervalW1" text="Wöchentlich"> </Button>
+                        <fx:define>
+                            <ToggleGroup fx:id="interval" />
+                        </fx:define>
+                        <ToggleButton fx:id="tbIntervalT" text="Täglich" toggleGroup="$interval" > </ToggleButton>
+                        <ToggleButton fx:id="tbIntervalW" text="Wöchentlich" toggleGroup="$interval" > </ToggleButton>
                         <Accordion>
                             <panes>
                                 <TitledPane animated="false" text="Individuell">
-                                    <HBox fx:id="hbIntervalI1">
+                                    <HBox fx:id="hbIntervalI">
                                         <Label>Alle ... Tage</Label>
-                                        <TextField fx:id="tfInterval1"> </TextField>
+                                        <TextField fx:id="tfInterval"> </TextField>
                                     </HBox>
                                 </TitledPane>
                             </panes>
@@ -81,23 +67,28 @@
         </Accordion>
     </HBox>
 
-    <!--
-    <HBox fx:id="hbIntervalI">
-        <Label>Alle ... Tage</Label>
-        <TextField fx:id="tfInterval"> </TextField>
-    </HBox>
-    -->
-
     <HBox>
         <Label>Prorität:</Label>
     </HBox>
 
     <HBox>
-        <Button fx:id="bPrioN" text="Keine"> </Button>
-        <Button fx:id="bPrioL" text="Niedrig"> </Button>
-        <Button fx:id="bPrioM" text="Mittel"> </Button>
-        <Button fx:id="bPrioH" text="Hoch"> </Button>
+        <fx:define>
+            <ToggleGroup fx:id="priority" />
+        </fx:define>
+        <ToggleButton fx:id="tbPrioN" text="Keine" toggleGroup="$priority"> </ToggleButton>
+        <ToggleButton fx:id="tbPrioL" text="Niedrig" toggleGroup="$priority"> </ToggleButton>
+        <ToggleButton fx:id="tbPrioM" text="Mittel" toggleGroup="$priority"> </ToggleButton>
+        <ToggleButton fx:id="tbPrioH" text="Hoch" toggleGroup="$priority"> </ToggleButton>
     </HBox>
+
+    <HBox>
+        <Label>Auf welcher Liste soll dein ToDo gespeichert werden?</Label>
+    </HBox>
+
+    <HBox>
+        <ComboBox fx:id="cbListen" ></ComboBox>
+    </HBox>
+
 
     <HBox>
         <Label>Fälligkeitsdatum:</Label>
