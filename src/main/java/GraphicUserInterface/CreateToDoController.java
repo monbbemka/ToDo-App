@@ -78,7 +78,7 @@ public class CreateToDoController {
         String rep = dpDate.getValue().toString();
         String interval = tfInterval.getText();
         IToDo temp = null;
-        ToDoListManager.getInstance().addTodo(temp);
+        //ToDoListManager.getInstance().addToDoMap(temp);
     }
 
 

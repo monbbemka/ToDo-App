@@ -8,6 +8,7 @@ import Model.ToDoFactory;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import java.time.LocalDate;
 import java.util.*;
 
 
@@ -19,80 +20,195 @@ auf denen sich die ToDos befinden.
 
 public class ToDoListManager {
 
-    private String name;
-    private List<IToDo> todos;
+    private List<IToDo> allToDos;
     private static ToDoListManager instance;
-    private Map<String,List<IToDo>> mapToDos = new HashMap<>();
+    private Map<String,List<IToDo>> mapToDos;
 
 
     private static final Logger log = LogManager.getLogger(ToDoListManager.class);
 
-    private ToDoListManager(String name) {
-        this.name = name;
-        this.todos = new ArrayList<>();
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void addTodo(IToDo todo) {
-        log.info("Adding todo: " + todo);
-        todos.add(todo);
+    private ToDoListManager() {
+        this.mapToDos = new HashMap<>();
+        this.allToDos = new ArrayList<>();
+        mapToDos.put("All ToDos", allToDos);
     }
 
 
-    public void addToDoMap(String listName, IToDo todo) {
-       List<IToDo> todoList = mapToDos.get(listName);
-       if(todoList == null) {
-           todoList = new ArrayList<>();
-           mapToDos.put(listName, todoList);
+//    public void addTodo(IToDo todo) {
+//        log.info("Adding todo: " + todo);
+//        todos.add(todo);
+//    }
+
+
+    public void addToDoMap(String category, IToDo todo) {
+       List<IToDo> toDoList = mapToDos.get(category);
+       /*
+        Wenn keine ToDo-Liste mit dem gewünschten Namen existiert wird eine erstellt und
+        der Map hinzugefügt
+       */
+       if(toDoList == null) {
+           toDoList = new ArrayList<>();
+           mapToDos.put(category, toDoList);
+           log.info("ToDoList " + category + " added to the map");
        }
-       todoList.add(todo);
+
+       toDoList.add(todo); // Wird der gewünschten Kategorie hinzugefügt
+       log.info("ToDo added to " + category);
+       allToDos.add(todo); // Wird der Liste aller ToDos hinzugefügt
+       log.info("ToDo added to list of all ToDos");
     }
 
-    public List<IToDo> getTodosByName(String listName) {
-        return mapToDos.get(listName);
+    /**
+     * Gibt die ToDo-Liste mit dem gesuchten Key zurück.
+     *
+     * @param category gesuchter Key
+     * @return zugehörige ToDo-Liste
+     */
+    public List<IToDo> getTodosByName(String category) {
+        return mapToDos.get(category);
     }
 
+    /**
+     * Gibt die aktuelle ToDoListManager-Instanz zurück, damit immer nur eine existiert.
+     *
+     * @return aktuellen ToDoListManager
+     */
     public static ToDoListManager getInstance() {
         if (instance == null) {
-            instance = new ToDoListManager("");
+            instance = new ToDoListManager();
+            log.info("ToDoListManager created");
         }
         return instance;
     }
 
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public void removeTodo(IToDo todo) {
+    /**
+     * Entfernt alle Objekte aus der Map die mit dem gewählten ToDo übereinstimmen
+     *
+     * @param todo ToDo, dass gelöscht werden soll
+     */
+    public void removeToDo(IToDo todo) {
         log.info("Removing todo: " + todo);
-        todos.remove(todo);
+        mapToDos.entrySet().removeIf(entry -> todo.equals(entry.getValue()));
     }
 
+    /**
+     * Gibt alle ToDos zurück.
+     *
+     * @return Alle gespeicherten ToDos
+     */
     public List<IToDo> getAllTodos() {
-        return todos;
+        return allToDos;
     }
 
+    /**
+     * Setzt den Status eines ToDos auf completed.
+     *
+     * @param todo ToDo, dass erledigt wurde
+     */
     public void completeTodo(IToDo todo) {
         todo.complete();
     }
 
+    /**
+     * Setzt den Status eines ToDos auf uncompleted.
+     *
+     * @param todo ToDo, dass nicht erledigt wurde
+     */
+    public void uncompleteTodo(IToDo todo) {
+        todo.uncomplete();
+    }
+
+
+    /**
+     * Ändert den Name eines ToDos.
+     *
+     * @param todo ToDo, dass geändert wird
+     * @param name Neuer Name
+     */
     public void updateToDoName(IToDo todo, String name){
         todo.setName(name);
     }
 
+    /**
+     * Ändert die Priorität eines ToDos.
+     *
+     * @param todo ToDo, dass geändert wird
+     * @param priority Neue Priorität
+     */
     public void updateToDoPriority(IToDo todo, Priority priority){
         todo.setPriority(priority);
     }
 
-    public void replaceToDo(IToDo oldTodo, IToDo newTodo){
-        log.info("Replacing todo: " + oldTodo + " to " + newTodo);
-        todos.remove(oldTodo);
-        todos.add(newTodo);
+    /**
+     * Ändert das DueDate eines ToDos oder fügt eins hinzu.
+     *
+     * @param todo ToDo, dass bearbeitet wird
+     * @param dueDate Neues Fälligkeitsdatum
+     * @throws InvalidDueDateException wird geworfen, wenn DueDate in der Vergangenheit liegt
+     */
+    public void updateToDoDueDate(IToDo todo, LocalDate dueDate) throws InvalidDueDateException {
+        todo.setDueDate(dueDate);
     }
 
+    /**
+     * Ändert Intervall eines ToDos, wenn es ein RecurringToDo ist.
+     *
+     * @param todo ToDo, dass bearbeitet wird.
+     * @param interval Neuer Intervall.
+     * @throws InvalidRepetitionsException Wird geworfen, wenn repetitions < 1
+     */
+    public void updateToDoInterval(IToDo todo, int interval) throws InvalidRepetitionsException {
+        todo.setInterval(interval);
+    }
+
+
+    /**
+     * Ersetzt ein altes ToDo mit einem Neuen überall, wo es vorkommt.
+     *
+     * @param oldTodo ToDo, dass ersetzt werden soll
+     * @param newTodo ToDo, mit dem das Alte ersetzt wird
+     */
+    public void replaceToDo(IToDo oldTodo, IToDo newTodo){
+        log.info("Replacing todo: " + oldTodo + " to " + newTodo);
+
+        // Durchläuft alle Listen in der HashMap
+        for (Map.Entry<String, List<IToDo>> entry : mapToDos.entrySet()) {
+            List<IToDo> toDoList = entry.getValue();
+
+            // Ersetzt jedes Vorkommen von `oldTodo` durch `newTodo`
+            for (int i = 0; i < toDoList.size(); i++) {
+                if (toDoList.get(i).equals(oldTodo)) {
+                    toDoList.set(i, newTodo);
+                }
+            }
+        }
+
+
+        /*
+        Alternative mit Streams?
+
+        public void replaceToDo(IToDo oldTodo, IToDo newTodo) {
+        log.info("Replacing todo: " + oldTodo + " to " + newTodo);
+
+        // Iteriere über alle Listen in der HashMap
+        todos.replaceAll((key, toDoList) -> toDoList.stream()
+            .map(todo -> todo.equals(oldTodo) ? newTodo : todo)
+            .collect(Collectors.toList()));
+}
+
+         */
+    }
+
+    /**
+     * Ändert die Anzahl an Wiederholungen und ändert dabei, wenn nötig, den ToDo-Typ.
+     * Dafür wird das alte ToDo durch ein neues ToDo mit dem entsprechendem Typ und der neuen
+     * Wiederholungsanzahl ersetzt.
+     *
+     * @param todo ToDo, dessen Wiederholungen geändert werden
+     * @param repetitions Neue Wiederholungsanzahl
+     * @throws InvalidRepetitionsException Wird geworfen, wenn die repetitions < 1
+     * @throws InvalidDueDateException Wird geworfen, wenn das DueDate in der Vergangenheit liegt
+     */
     public void updateToDoRepetitions(IToDo todo, int repetitions) throws InvalidRepetitionsException, InvalidDueDateException {
         /*
         Das Todo war ein SimpleToDo und soll zu einem RecurringToDo werden ODER
@@ -115,7 +231,7 @@ public class ToDoListManager {
     }
 
     public void reset(){
-        todos.clear();
+        mapToDos.clear();
     }
 
 }

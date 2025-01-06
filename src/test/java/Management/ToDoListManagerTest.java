@@ -15,6 +15,7 @@ import java.util.List;
 
 class ToDoListManagerTest {
 
+    //TODO: ANPASSEN FÜR MAPS
     private ToDoListManager toDoListManager;
     private IToDo simpleTodo;
     private IToDo recurringTodo;
@@ -25,7 +26,6 @@ class ToDoListManagerTest {
     void setUp() throws InvalidRepetitionsException {
         log.info("Before each");
         toDoListManager = ToDoListManager.getInstance();
-        toDoListManager.getInstance().setName("My ToDo List");
         simpleTodo = ToDoFactory.createToDo("Simple Task",1, Priority.MEDIUM,1);
         recurringTodo = ToDoFactory.createToDo("Recurring Task", 5, Priority.HIGH, 2);
     }

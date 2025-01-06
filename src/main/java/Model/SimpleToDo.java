@@ -124,7 +124,7 @@ class SimpleToDo implements IToDo{
     }
 
     @Override
-    public void setRepetitions(int repetitions){   //return type IToDo? Zur Weiterverarbeitung
+    public void setRepetitions(int repetitions){
         this.repetitions = repetitions;
         log.info("Updating todo repetitions to " + repetitions);
         if(this instanceof SimpleToDo && repetitions != 1){
