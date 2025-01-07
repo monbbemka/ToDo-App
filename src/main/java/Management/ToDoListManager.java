@@ -18,7 +18,7 @@ wie, z.B. löschen, hinzufügen oder bearbeiten. Außerdem werden hier verschied
 auf denen sich die ToDos befinden.
  */
 
-public class ToDoListManager {
+public class ToDoListManager extends RuntimeException{
 
     private List<IToDo> allToDos;
     private static ToDoListManager instance;
@@ -33,11 +33,10 @@ public class ToDoListManager {
         mapToDos.put("All ToDos", allToDos);
     }
 
+    public Map<String, List<IToDo>> getMap(){
+        return new HashMap<>(mapToDos);
+    }
 
-//    public void addTodo(IToDo todo) {
-//        log.info("Adding todo: " + todo);
-//        todos.add(todo);
-//    }
 
 
     public void addToDoMap(String category, IToDo todo) {
@@ -63,9 +62,16 @@ public class ToDoListManager {
      *
      * @param category gesuchter Key
      * @return zugehörige ToDo-Liste
+     * @throws NullPointerException wenn der Key nicht in der Map existiert
      */
     public List<IToDo> getTodosByName(String category) {
-        return mapToDos.get(category);
+        if(mapToDos.containsKey(category)) {
+            return new ArrayList<IToDo>(mapToDos.get(category));
+        } else {
+            log.error("Key " + category + " does not exist");
+            return new ArrayList<>();
+        }
+
     }
 
     /**
@@ -88,7 +94,28 @@ public class ToDoListManager {
      */
     public void removeToDo(IToDo todo) {
         log.info("Removing todo: " + todo);
-        mapToDos.entrySet().removeIf(entry -> todo.equals(entry.getValue()));
+        //mapToDos.entrySet().removeIf(entry -> todo.equals(entry.getValue()));
+
+        // Durchläuft alle Listen in der HashMap
+        for (Map.Entry<String, List<IToDo>> entry : mapToDos.entrySet()) {
+            List<IToDo> toDoList = entry.getValue();
+
+            // Löscht jedes Todo, das dem gewählten entspricht
+            for (int i = 0; i < toDoList.size(); i++) {
+                if (toDoList.get(i).equals(todo)) {
+                    toDoList.remove(i);
+                }
+            }
+        }
+    }
+
+    /**
+     * Entfernt eine Kategorie bzw. einen Key von der Map.
+     *
+     * @param category Key, der entfernt werden soll
+     */
+    public void removeKey(String category){
+        mapToDos.remove(category);
     }
 
     /**
@@ -97,7 +124,7 @@ public class ToDoListManager {
      * @return Alle gespeicherten ToDos
      */
     public List<IToDo> getAllTodos() {
-        return allToDos;
+        return new ArrayList<>(allToDos);
     }
 
     /**
@@ -175,7 +202,7 @@ public class ToDoListManager {
         for (Map.Entry<String, List<IToDo>> entry : mapToDos.entrySet()) {
             List<IToDo> toDoList = entry.getValue();
 
-            // Ersetzt jedes Vorkommen von `oldTodo` durch `newTodo`
+            // Ersetzt jedes Vorkommen von oldTodo durch newTodo
             for (int i = 0; i < toDoList.size(); i++) {
                 if (toDoList.get(i).equals(oldTodo)) {
                     toDoList.set(i, newTodo);
@@ -232,6 +259,7 @@ public class ToDoListManager {
 
     public void reset(){
         mapToDos.clear();
+        allToDos.clear(); // Fragen: Warum muss man extra schreiben?
     }
 
 }

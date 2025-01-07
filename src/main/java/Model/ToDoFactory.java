@@ -15,10 +15,10 @@ public class ToDoFactory {
     public static IToDo createToDo(String name, int repetitions, Priority priority, int interval) throws InvalidRepetitionsException {
         checkParameters(name, interval);
         if(repetitions==1 ){
-            log.info("Creating a new ToDo with parameters name: " + name + ", repetitions: " + repetitions + ", priority: " + priority);
+            log.info("Creating a new SimpleToDo with parameters name: " + name + ", repetitions: " + repetitions + ", priority: " + priority);
             return new SimpleToDo(name, priority);
         } else if(repetitions>1){
-            log.info("Creating a new ToDo with parameters name: " + name + ", repetitions: " + repetitions +  ", priority: " + priority + ", interval: " + interval);
+            log.info("Creating a new RecurringToDo with parameters name: " + name + ", repetitions: " + repetitions +  ", priority: " + priority + ", interval: " + interval);
             return new RecurringToDo(name, priority, repetitions,interval);
         }
         log.error("Invalid number of repetitions:" + repetitions);

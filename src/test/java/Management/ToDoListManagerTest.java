@@ -11,12 +11,15 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 class ToDoListManagerTest {
 
-    //TODO: ANPASSEN FÜR MAPS
-    private ToDoListManager toDoListManager;
+    private ToDoListManager manager;
     private IToDo simpleTodo;
     private IToDo recurringTodo;
 
@@ -25,7 +28,7 @@ class ToDoListManagerTest {
     @BeforeEach
     void setUp() throws InvalidRepetitionsException {
         log.info("Before each");
-        toDoListManager = ToDoListManager.getInstance();
+        manager = ToDoListManager.getInstance();
         simpleTodo = ToDoFactory.createToDo("Simple Task",1, Priority.MEDIUM,1);
         recurringTodo = ToDoFactory.createToDo("Recurring Task", 5, Priority.HIGH, 2);
     }
@@ -39,35 +42,91 @@ class ToDoListManagerTest {
     @Test
     void testConstructor() {
         log.info("testConstructor");
-        assertEquals("My ToDo List", toDoListManager.getName());
-        assertTrue(toDoListManager.getAllTodos().isEmpty());
+        assertNotNull(manager);
+        assertNotNull(manager.getAllTodos()); // Liste aller ToDos soll initialisiert sein
+        assertTrue(manager.getAllTodos().isEmpty()); // Liste aller ToDos soll leer sein
+
+        Map<String, List<IToDo>> mapToDos = manager.getMap();
+        assertNotNull(mapToDos); // Map soll initialisiert sein
+        assertNotNull(manager.getTodosByName("All ToDos")); // Liste mit Name "All ToDos" soll in der Map sein
+        assertTrue(manager.getTodosByName("All ToDos").isEmpty()); // Map soll leer sein
+    }
+
+
+    @Test
+    public void testSingletonBehavior() {
+        // Erstelle zweimal die Instanz
+        ToDoListManager firstInstance = ToDoListManager.getInstance();
+        ToDoListManager secondInstance = ToDoListManager.getInstance();
+
+        assertSame(firstInstance, secondInstance, "ToDoListManager should follow singleton behavior (same instance).");
     }
 
     @Test
-    void testAddTodo() {
-        log.info("testAddTodo");
-        toDoListManager.addTodo(simpleTodo);
-        List<IToDo> todos = toDoListManager.getAllTodos();
-        assertEquals(1, todos.size());
+    void testAddToDoMap_NewCategory() {
+        manager.addToDoMap("Work", simpleTodo);
+
+        List<IToDo> todos = manager.getTodosByName("Work");
+        assertNotNull(todos); // Liste mit Key "Work" ist nicht null
+        assertEquals(1, todos.size()); // Liste enthält ein Element
+        assertEquals(simpleTodo, todos.get(0)); // Element an erster Stelle
+    }
+
+    @Test
+    void testAddToDoMap_ExistingCategory() {
+        manager.addToDoMap("Work", simpleTodo);
+
+        manager.addToDoMap("Work", recurringTodo);
+        List<IToDo> todos = manager.getTodosByName("Work");
+
+        assertEquals(2, todos.size());
+        // Liste soll beide ToDos enthalten
         assertTrue(todos.contains(simpleTodo));
+        assertTrue(todos.contains(recurringTodo));
     }
 
     @Test
-    void testRemoveTodo() {
-        log.info("testRemoveTodo");
-        toDoListManager.addTodo(simpleTodo);
-        toDoListManager.removeTodo(simpleTodo);
-        assertTrue(toDoListManager.getAllTodos().isEmpty());
+    void testGetTodosByName() {
+        manager.addToDoMap("Work", recurringTodo);
+        List<IToDo> todos = manager.getTodosByName("Work");
+        //Liste existiert und enthält ToDo
+        assertNotNull(todos);
+        assertEquals(1, todos.size());
+        assertEquals(recurringTodo, todos.get(0));
+    }
+
+    @Test
+    void testGetTodosByName_NonExistingCategory() {
+        assertThrows(NullPointerException.class, () -> manager.getTodosByName("NonExistentCategory"));
+    }
+
+    @Test
+    void testRemoveToDo() {
+        manager.addToDoMap("Personal", simpleTodo);
+
+        manager.removeToDo(simpleTodo);
+        assertFalse(manager.getAllTodos().contains(simpleTodo));
+        assertFalse(manager.getTodosByName("Personal").contains(simpleTodo));
+    }
+
+    @Test
+    void testRemoveKey(){
+        manager.addToDoMap("Work", simpleTodo);
+        assertTrue(manager.getTodosByName("Work").contains(simpleTodo));
+        assertNotNull(manager.getTodosByName("Work"));
+        manager.removeKey("Work");
+        //Key soll nicht mehr existieren
+        assertEquals(new ArrayList<>(), manager.getTodosByName("Work"));
     }
 
     @Test
     void testGetAllTodos() {
         log.info("testGetAllTodos");
-        toDoListManager.addTodo(simpleTodo);
-        toDoListManager.addTodo(recurringTodo);
+        manager.addToDoMap("Work", simpleTodo);
+        manager.addToDoMap("School", recurringTodo);
 
-        List<IToDo> todos = toDoListManager.getAllTodos();
-        assertEquals(2, todos.size());
+        List<IToDo> todos = manager.getAllTodos();
+        assertEquals(2, todos.size()); // Enthält beide ToDos
         assertTrue(todos.contains(simpleTodo));
         assertTrue(todos.contains(recurringTodo));
     }
@@ -75,17 +134,26 @@ class ToDoListManagerTest {
     @Test
     void testCompleteTodo() {
         log.info("testCompleteTodo");
-        toDoListManager.addTodo(simpleTodo);
-        toDoListManager.completeTodo(simpleTodo);
+        manager.addToDoMap("Work", simpleTodo);
+        manager.completeTodo(simpleTodo);
 
         assertTrue(simpleTodo.isCompleted());
     }
 
     @Test
+    void testUncompleteTodo() {
+        log.info("testUncompleteTodo");
+        manager.addToDoMap("Work", simpleTodo);
+        manager.uncompleteTodo(simpleTodo);
+
+        assertFalse(simpleTodo.isCompleted());
+    }
+
+    @Test
     void testUpdateToDoName() {
         log.info("testUpdateToDoName");
-        toDoListManager.addTodo(simpleTodo);
-        toDoListManager.updateToDoName(simpleTodo, "Updated Task");
+        manager.addToDoMap("Work", simpleTodo);
+        manager.updateToDoName(simpleTodo, "Updated Task");
 
         assertEquals("Updated Task", simpleTodo.getName());
     }
@@ -93,55 +161,125 @@ class ToDoListManagerTest {
     @Test
     void testUpdateToDoPriority() {
         log.info("testUpdateToDoPriority");
-        toDoListManager.addTodo(simpleTodo);
-        toDoListManager.updateToDoPriority(simpleTodo, Priority.LOW);
+        manager.addToDoMap("Work", simpleTodo);
+        manager.updateToDoPriority(simpleTodo, Priority.LOW);
 
         assertEquals(Priority.LOW, simpleTodo.getPriority());
     }
 
     @Test
-    void testReplaceTodo() {
-        log.info("testReplaceTodo");
-        toDoListManager.addTodo(simpleTodo);
-        toDoListManager.replaceToDo(simpleTodo, recurringTodo);
+    void testUpdateToDoDueDateValid() throws InvalidDueDateException {
+        log.info("testUpdateToDoDueDate");
+        manager.addToDoMap("Work", simpleTodo);
+        manager.updateToDoDueDate(simpleTodo, LocalDate.now().plusDays(3));
 
-        List<IToDo> todos = toDoListManager.getAllTodos();
-        assertFalse(todos.contains(simpleTodo));
-        assertTrue(todos.contains(recurringTodo));
+        assertEquals(LocalDate.now().plusDays(3), simpleTodo.getDueDate());
     }
+
+    @Test
+    void testUpdateToDoDueDateInvalid() {
+        LocalDate pastDate = LocalDate.now().minusDays(1);
+        manager.addToDoMap("Work", simpleTodo);
+
+        //DueDate in Vergangenheit
+        assertThrows(InvalidDueDateException.class, () -> manager.updateToDoDueDate(simpleTodo, pastDate));
+    }
+
+    @Test
+    void testUpdateToDoInterval_ValidInterval() throws InvalidRepetitionsException {
+        manager.addToDoMap("Work", simpleTodo);
+        manager.addToDoMap("Work", recurringTodo);
+        manager.updateToDoInterval(simpleTodo, 5);
+        manager.updateToDoInterval(recurringTodo, 5);
+
+        //simpleTodo bleibt bei interval=1
+        assertEquals(1, simpleTodo.getInterval());
+        //Intervall bei recurringTodo ändert sich
+        assertEquals(5, recurringTodo.getInterval());
+    }
+
+    @Test
+    void testUpdateToDoInterval_InvalidInterval() throws InvalidRepetitionsException {
+        manager.addToDoMap("Work", recurringTodo);
+        manager.addToDoMap("Work", simpleTodo);
+        // Intervall kleiner 1
+        assertThrows(IllegalArgumentException.class, () -> manager.updateToDoInterval(recurringTodo, -1));
+        manager.updateToDoInterval(simpleTodo, -1);
+
+        //SimpleTodo soll Intervall eins behalten, da es sich nicht wiederholen kann
+        assertEquals(1, simpleTodo.getInterval());
+    }
+
+    @Test
+    void testReplaceToDo() {
+        manager.addToDoMap("Work", simpleTodo);
+
+        manager.replaceToDo(simpleTodo, recurringTodo);
+        List<IToDo> todos = manager.getTodosByName("Work");
+
+        assertEquals(1, todos.size());
+        assertEquals(recurringTodo, todos.get(0));
+        assertEquals(recurringTodo, manager.getAllTodos().get(0));
+    }
+
 
     @Test
     void testUpdateToDoRepetitionsFromSingleToRecurring() throws InvalidRepetitionsException, InvalidDueDateException {
         log.info("testUpdateToDoRepetitionsFromSingleToRecurring");
-        toDoListManager.addTodo(simpleTodo);
-        toDoListManager.updateToDoRepetitions(simpleTodo, 3);
+        manager.addToDoMap("Work", simpleTodo);
+        manager.updateToDoRepetitions(simpleTodo, 3);
 
-        List<IToDo> todos = toDoListManager.getAllTodos();
-        assertEquals(1, todos.size(), "The todo list should still contain one todo.");
+        List<IToDo> todos = manager.getAllTodos();
+
+        assertEquals(1, todos.size()); //Liste enthält immernoch ein Todo
         IToDo updatedTodo = todos.get(0);
-        assertNotSame(simpleTodo, updatedTodo, "The old todo should be replaced by a new one.");
-        assertEquals(3, updatedTodo.getRepetitions(), "The new todo should have updated repetitions.");
+        assertEquals("RecurringToDo", updatedTodo.getType()); // Soll Typ RecurringToDo sein
+        assertNotSame(simpleTodo, updatedTodo); //Das alte ToDo soll von einem Neuen ersetzt werden
+        assertEquals(3, updatedTodo.getRepetitions()); // Todo hat gewünschte Wiederholungsanzahl
     }
 
     @Test
     void testUpdateToDoRepetitionsFromRecurringToSingle() throws InvalidRepetitionsException, InvalidDueDateException {
         log.info("testUpdateToDoRepetitionsFromRecurringToSingle");
-        toDoListManager.addTodo(recurringTodo);
-        toDoListManager.updateToDoRepetitions(recurringTodo, 1);
+        manager.addToDoMap("School", recurringTodo);
+        manager.updateToDoRepetitions(recurringTodo, 1);
 
-        List<IToDo> todos = toDoListManager.getAllTodos();
-        assertEquals(1, todos.size(), "The todo list should still contain one todo.");
+        List<IToDo> todos = manager.getAllTodos();
+        assertEquals(1, todos.size()); // Liste enthält ein ToDo
         IToDo updatedTodo = todos.get(0);
-        assertNotSame(recurringTodo, updatedTodo, "The old todo should be replaced by a new one.");
-        assertEquals(1, updatedTodo.getRepetitions(), "The new todo should have updated repetitions.");
+        assertEquals("SimpleToDo", updatedTodo.getType()); // Soll Typ SimpleToDo sein
+        assertNotSame(recurringTodo, updatedTodo);
+        assertEquals(1, updatedTodo.getRepetitions()); // Geänderte Wiederholungen
+    }
+
+    @Test
+    void testUpdateToDoRepetitionsNoTypeChange() throws InvalidRepetitionsException, InvalidDueDateException {
+        log.info("testUpdateToDoRepetitionsNoTypeChange");
+        manager.addToDoMap("School", recurringTodo);
+        manager.updateToDoRepetitions(recurringTodo, 100);
+
+        List<IToDo> todos = manager.getAllTodos();
+        assertEquals(1, todos.size()); // Liste enthält ein ToDo
+        IToDo updatedTodo = todos.get(0);
+        assertEquals("RecurringToDo", updatedTodo.getType()); // Soll Typ RecurringToDo bleiben
+        assertEquals(100, updatedTodo.getRepetitions()); // Geänderte Wiederholungen
     }
 
     @Test
     void testUpdateToDoRepetitionsInvalid() {
         log.info("testUpdateToDoRepetitionsInvalid");
-        toDoListManager.addTodo(simpleTodo);
-        assertThrows(InvalidRepetitionsException.class, () -> toDoListManager.updateToDoRepetitions(simpleTodo, 0));
+        manager.addToDoMap("School", simpleTodo);
+        // Repetitions < 0
+        assertThrows(InvalidRepetitionsException.class, () -> manager.updateToDoRepetitions(simpleTodo, 0));
+    }
 
+    @Test
+    void testReset() {
+        manager.addToDoMap("Work", simpleTodo);
+        manager.reset();
+
+        assertTrue(manager.getAllTodos().isEmpty());
+        assertEquals(new ArrayList<>(), manager.getTodosByName("Work"));
     }
 }
 

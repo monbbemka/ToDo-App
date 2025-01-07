@@ -10,7 +10,8 @@ import java.time.LocalDate;
 
 public class Test {
     public static void main(String[] args) throws InvalidRepetitionsException, InvalidDueDateException {
-        IToDo hausaufgabe = ToDoFactory.createToDoWithDueDate("Hausaufgabe", 1, null,LocalDate.now(), 2);
+        IToDo hausaufgabe = ToDoFactory.createToDoWithDueDate("Hausaufgabe", 5, null,LocalDate.now(), 2);
+        System.out.println(hausaufgabe.getType());
         System.out.println(hausaufgabe.getRemainingDays());
         System.out.println(hausaufgabe.getDueDate());
         System.out.println(hausaufgabe.getPriority());
