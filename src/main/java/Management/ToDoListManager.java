@@ -264,8 +264,9 @@ public class ToDoListManager extends RuntimeException{
     }
 
     public void reset(){
-        mapToDos.clear();
-        allToDos.clear(); // Fragen: Warum muss man extra schreiben?
+        this.mapToDos = new HashMap<>();
+        this.allToDos = new ArrayList<>();
+        mapToDos.put("All ToDos", allToDos);
     }
 
 }
