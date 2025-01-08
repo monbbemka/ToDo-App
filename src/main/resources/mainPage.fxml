@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import java.net.URL?>
+<?import javafx.scene.shape.Box?>
+<VBox alignment="CENTER" xmlns="http://javafx.com/javafx/23.0.1"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="GraphicUserInterface.MainPageController"
+      prefHeight="400.0" prefWidth="600.0">
+    <stylesheets>
+        <URL value="@createListStyle.css" />
+    </stylesheets>
+    <HBox>
+        <Label>Ausgewählte Liste: </Label>
+        <ComboBox fx:id="cbListen" ></ComboBox>
+    </HBox>
+
+    <HBox>
+        <CheckBox fx:id="chbTodo"></CheckBox>
+        <Label>Putzen</Label>
+    </HBox>
+
+   <HBox>
+       <Button text="+"></Button>
+   </HBox>
+
+
+</VBox>

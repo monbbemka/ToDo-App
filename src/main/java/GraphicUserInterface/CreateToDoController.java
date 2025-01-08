@@ -1,6 +1,5 @@
 package GraphicUserInterface;
 
-import Management.ToDoListManager;
 import Model.IToDo;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;

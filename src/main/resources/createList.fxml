@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import java.net.URL?>
+<VBox alignment="CENTER" xmlns="http://javafx.com/javafx/23.0.1"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="GraphicUserInterface.CreateListController"
+      prefHeight="400.0" prefWidth="600.0">
+    <stylesheets>
+        <URL value="@createListStyle.css" />
+    </stylesheets>
+
+    <HBox>
+        <Label>Name: </Label>
+        <TextField fx:id="tfName">Meine ToDos</TextField>
+    </HBox>
+
+    <HBox>
+        <Button fx:id="bDone" text="Fertig"> </Button>
+    </HBox>
+
+
+</VBox>
