@@ -97,7 +97,7 @@ class ToDoListManagerTest {
 
     @Test
     void testGetTodosByName_NonExistingCategory() {
-        assertThrows(NullPointerException.class, () -> manager.getTodosByName("NonExistentCategory"));
+        assertEquals(new ArrayList<>(), manager.getTodosByName("NonExistentCategory"));
     }
 
     @Test

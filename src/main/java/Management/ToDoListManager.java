@@ -211,6 +211,12 @@ public class ToDoListManager extends RuntimeException{
         }
 
 
+
+
+
+
+
+
         /*
         Alternative mit Streams?
 
