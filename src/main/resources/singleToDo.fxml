@@ -20,6 +20,7 @@
                <ColumnConstraints halignment="RIGHT" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                <ColumnConstraints halignment="RIGHT" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+               <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" minWidth="10.0" prefWidth="10.0" />
            </columnConstraints>
            <rowConstraints>
              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
@@ -28,7 +29,8 @@
                <CheckBox mnemonicParsing="false" text="CheckBox" />
                <Circle fill="#ff2323" radius="11.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" GridPane.columnIndex="1" />
                <Label prefHeight="17.0" prefWidth="30.0" text="Label" GridPane.columnIndex="2" />
-               <Button mnemonicParsing="false" text="X" GridPane.columnIndex="3" />
+               <Button mnemonicParsing="false" text="X" GridPane.columnIndex="4" />
+               <Button  mnemonicParsing="false" text="Ändern" GridPane.columnIndex="3" />
             </children>
          </GridPane>
       </children></HBox>

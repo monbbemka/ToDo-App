@@ -1,31 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-
 <?import java.net.URL?>
-<?import javafx.scene.shape.Box?>
-<VBox alignment="CENTER" xmlns="http://javafx.com/javafx/23.0.1"
-      xmlns:fx="http://javafx.com/fxml"
-      fx:controller="GraphicUserInterface.MainPageController"
-      prefHeight="400.0" prefWidth="600.0">
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="GraphicUserInterface.MainPageController">
     <stylesheets>
         <URL value="@createListStyle.css" />
     </stylesheets>
     <HBox>
         <Label>Ausgewählte Liste: </Label>
-        <ComboBox fx:id="cbListen" ></ComboBox>
-        <Button text="Sortieren" alignment="BASELINE_RIGHT"></Button>
+        <ComboBox fx:id="cbListen" />
+        <Label>Sortieren nach:</Label>
+        <ChoiceBox fx:id="chobSort" prefWidth="150.0" />
     </HBox>
 
 
 
    <HBox>
-       <Button text="Neues ToDo"></Button>
-       <Button text="Neue Liste"></Button>
+       <Button fx:id="bAddToDo" text="Neues ToDo" />
+       <Button fx:id="bAddList" text="Neue Liste" />
    </HBox>
 
 
