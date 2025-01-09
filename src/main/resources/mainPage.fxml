@@ -18,15 +18,14 @@
     <HBox>
         <Label>Ausgewählte Liste: </Label>
         <ComboBox fx:id="cbListen" ></ComboBox>
+        <Button text="Sortieren" alignment="BASELINE_RIGHT"></Button>
     </HBox>
 
-    <HBox>
-        <CheckBox fx:id="chbTodo"></CheckBox>
-        <Label>Putzen</Label>
-    </HBox>
+
 
    <HBox>
-       <Button text="+"></Button>
+       <Button text="Neues ToDo"></Button>
+       <Button text="Neue Liste"></Button>
    </HBox>
 
 

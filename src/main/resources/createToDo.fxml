@@ -42,7 +42,7 @@
 
                     <VBox>
                     <HBox>
-                        <Label text="Anzahl:">Anzahl: </Label>
+                        <Label>Anzahl: </Label>
                         <TextField fx:id="tfRep" > 2 </TextField>
                     </HBox>
 
