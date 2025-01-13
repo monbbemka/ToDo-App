@@ -8,6 +8,11 @@ import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.Objects;
 
+/**
+ * Diese Klasse enthält alle Methoden und Attribute eines SimpleToDos.
+ * Ein SimpleToDo ist ein ToDo, das nicht wiederholt wird, d.h. es findet nur einmal statt.
+ * Die repetitions sind daher immer 1 und der Intervall ebenso.
+ */
 class SimpleToDo implements IToDo{
     private String name;
     private LocalDate dueDate;
@@ -18,6 +23,11 @@ class SimpleToDo implements IToDo{
 
     private static final Logger log = LogManager.getLogger(SimpleToDo.class);
 
+    /**
+     * Konstruktor von SimpleToDo ohne DueDate. Repetitions und Interval werden auf 1 gesetzt.
+     * @param name Name des ToDos
+     * @param priority Priorität des ToDos
+     */
     public SimpleToDo(String name, Priority priority){
         this.name = name;
         if(priority!=null){
@@ -30,6 +40,12 @@ class SimpleToDo implements IToDo{
         this.interval=1;
     }
 
+    /**
+     * Konstruktor von SimpleToDo mit DueDate. Repetitions und Interval werden auf 1 gesetzt.
+     * @param name Name des ToDos
+     * @param priority Priorität des ToDos
+     * @param dueDate Fälligkeitsdatum des ToDos
+     */
     public SimpleToDo(String name, Priority priority, LocalDate dueDate){
         this.name = name;
         if(priority!=null){
@@ -43,44 +59,75 @@ class SimpleToDo implements IToDo{
         this.interval=1;
     }
 
+    /**
+     * Gibt den Name des ToDos zurück.
+     * @return name
+     */
     @Override
     public String getName(){
         return name;
     }
 
+    /**
+     * Gibt die Wiederholungsanzahl des ToDos zurück.
+     * @return repetitions
+     */
     @Override
     public int getRepetitions(){
         return repetitions;
     }
 
+    /**
+     * Gibt zurück, ob ein ToDo schon erledigt wurde oder nicht.
+     * @return completed, wahr wenn es schon erledigt wurde, falsch wenn nicht
+     */
     @Override
     public boolean isCompleted(){
         return completed;
     }
 
+    /**
+     * Setzt den Status eines ToDos auf erledigt.
+     */
     @Override
     public void complete(){
         completed=true;
         log.info("Completing todo: " + this.getName() + "completed is" + completed);
     }
 
+    /**
+     * Legt den Namen des ToDos fest.
+     * @param name Neuer Name des ToDos.
+     */
     @Override
     public void setName(String name){
         this.name = name;
         log.info("Updating todo name to " + name);
     }
 
+    /**
+     * Gibt die Priorität des ToDos zurück.
+     * @return priority
+     */
     @Override
     public Priority getPriority(){
         return priority;
     }
 
+    /**
+     * Legt die Priorität des ToDos fest.
+     * @param priority Neue Priorität des ToDos.
+     */
     @Override
     public void setPriority(Priority priority){
         this.priority=priority;
         log.info("Updating todo priority to " + priority);
     }
 
+    /**
+     * Gibt das Fälligkeitsdatum des ToDos zurück, wenn es eins gibt.
+     * @return DueDate
+     */
     @Override
     public LocalDate getDueDate(){
         if(dueDate!=null){
@@ -90,6 +137,12 @@ class SimpleToDo implements IToDo{
         return null;
     }
 
+    /**
+     * Legt ein neues DueDate für ein ToDo fest.
+     * Das DueDate darf nicht in der Vergangenheit liegen.
+     * @param dueDate Fälligkeitsdatum
+     * @throws InvalidDueDateException Wird geworfen, wenn das DueDate in der Vergangenheit liegt.
+     */
     @Override
     public void setDueDate(LocalDate dueDate) throws InvalidDueDateException{
         this.dueDate=dueDate;
@@ -100,6 +153,13 @@ class SimpleToDo implements IToDo{
         }
     }
 
+    /**
+     * Legt den Intervall eines ToDos fest.
+     * Der Intervall muss größer als 1 sein.
+     * Wenn es sich um ein SimpleToDo handelt, wird der Intervall nicht verändert.
+     * @param interval Neues Intervall.
+     * @throws IllegalArgumentException Wird geworfen, wenn interval < 1
+     */
     @Override
     public void setInterval(int interval){
         if(repetitions>1) {
@@ -115,14 +175,24 @@ class SimpleToDo implements IToDo{
         }
     }
 
+    /**
+     * Gibt den Intervall eines ToDos zurück.
+     * @return interval
+     */
     @Override
     public int getInterval(){
-        if(interval>=1) {
             return interval;
-        }
-        return 0;
     }
 
+    /**
+     * Legt die Wiederholungsanzahl eines ToDos fest.
+     * Wird nur durch die updateRepetitions-Methode in ToDoListManager aufgerufen, damit die Logik von SimpleToDos
+     * und RecurringToDos nicht verletzt wird und SimpleToDos zu RecurringToDos werden, wenn die Wiederholungen
+     * größer als 1 sind und anders herum. Die Methode sollte nicht außerhalb von der oben erwähnten Methode
+     * genutzt werden.
+     *
+     * @param repetitions Neue Wiederholungsanzahl.
+     */
     @Override
     public void setRepetitions(int repetitions){
         this.repetitions = repetitions;
@@ -135,6 +205,10 @@ class SimpleToDo implements IToDo{
         }
     }
 
+    /**
+     * Ermöglicht das Ausdrucken eines ToDos als String.
+     * @return alle Werte des ToDos als String.
+     */
     @Override
     public String toString() {
         return "SimpleToDo{" +
@@ -147,6 +221,13 @@ class SimpleToDo implements IToDo{
                 '}';
     }
 
+    /**
+     * Überprüft, ob zwei ToDos gleich sind.
+     * Zwei ToDos sind gleich wenn sie die selbe Klasse haben und alle Attribute der beiden ToDos
+     * dieselben Werte haben.
+     * @param toDo ToDo das mit dem anderen verglichen werden soll.
+     * @return true, wenn sie gleich sind und false, wenn nicht
+     */
     @Override
     public boolean equals(IToDo toDo) {
         if (this == toDo) return true;
@@ -155,17 +236,30 @@ class SimpleToDo implements IToDo{
         return completed == that.completed && interval == that.interval && repetitions == that.repetitions && Objects.equals(name, that.name) && Objects.equals(dueDate, that.dueDate) && priority == that.priority;
     }
 
+    /**
+     * Gibt den HashCode eines ToDo-Objektes zurück, abhängig von dessen Attributwerten.
+     * @return den HashCode
+     */
     @Override
     public int hashCode() {
         return Objects.hash(name, dueDate, completed, priority, interval, repetitions);
     }
 
+    /**
+     * Setzt den Status eines ToDos auf unerledigt, also completed ist false.
+     */
     @Override
     public void uncomplete(){
         completed=false;
         log.info("Uncompleting todo: " + this.getName() + "completed is" + completed);
     }
 
+    /**
+     * Gibt zurück, wie viele Tage übrig sind, bis das Fälligkeitsdatum erreicht wird.
+     * @return die übrige Anzahl an Tagen (positiv, wenn das Fälligkeitsdatum noch nicht erreicht wurde, und
+     * negativ, wenn es schon überschritten wurde)
+     * @throws InvalidDueDateException Wird geworfen, wenn es kein Fälligkeitsdatum gibt.
+     */
     @Override
     public long getRemainingDays() throws InvalidDueDateException {
         if (getDueDate() == null) {
@@ -176,6 +270,10 @@ class SimpleToDo implements IToDo{
         return ChronoUnit.DAYS.between(today, getDueDate());
     }
 
+    /**
+     * Gibt den Typ bzw. die Klasse eines ToDos als String zurück.
+     * @return "SimpleToDo" bei allen Objekten aus SimpleToDo.
+     */
     @Override
     public String getType(){
         return "SimpleToDo";

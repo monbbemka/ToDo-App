@@ -10,6 +10,7 @@ import org.apache.logging.log4j.Logger;
 
 import java.time.LocalDate;
 import java.util.*;
+import java.util.stream.Collectors;
 
 
 /**
@@ -263,6 +264,18 @@ public class ToDoListManager extends RuntimeException{
         }
     }
 
+    //TODO:
+//    public List<IToDo> sortPriority(List<IToDo> toDoList){
+//
+//    }
+//
+//    public List<IToDo> sortDueDate(List<IToDo> toDoList){
+//
+//    }
+
+    /**
+     *  Diese Methode initialisiert die Map und die Liste aller ToDos neu, damit sie leer sind.
+     */
     public void reset(){
         this.mapToDos = new HashMap<>();
         this.allToDos = new ArrayList<>();

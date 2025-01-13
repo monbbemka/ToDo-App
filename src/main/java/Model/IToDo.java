@@ -4,6 +4,9 @@ import Exceptions.InvalidDueDateException;
 
 import java.time.LocalDate;
 
+/**
+ * Dieses Interface enthält die Grundstruktur unserer ToDos, SimpleToDo und RecurringToDo erben von diesem.
+ */
 public interface IToDo {
 
     String getName();

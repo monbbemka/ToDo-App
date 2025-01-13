@@ -11,18 +11,38 @@ class RecurringToDo extends SimpleToDo{
 
     private static final Logger log = LogManager.getLogger(RecurringToDo.class);
 
+    /**
+     * Konstruktor von RecurringToDo ohne DueDate. Die Überprüfung der Werte findet nur in der
+     * ToDoFactory statt, da dort alle Objekte erstellt werden.
+     * @param name Name des ToDos
+     * @param priority Priorität des ToDos
+     * @param repetitions Wiederholungsanzahl
+     * @param interval Abstand zwischen den Wiederholungen
+     *
+     */
     public RecurringToDo(String name, Priority priority, int repetitions, int interval){
         super(name, priority);
         setRepetitions(repetitions);
         this.setInterval(interval);
     }
 
+    /**
+     * Konstruktor von RecurringToDo mit DueDate. Die Überprüfung der Werte findet nur in der
+     * ToDoFactory statt, da dort alle Objekte erstellt werden.
+     * @param name Name des ToDos
+     * @param priority Priorität des ToDos
+     * @param dueDate Fälligkeitsdatum des ToDos
+     * @param repetitions Wiederholungsanzahl
+     * @param interval Abstand zwischen den Wiederholungen
+     *
+     */
     public RecurringToDo(String name, Priority priority, LocalDate dueDate, int repetitions, int interval){
         super(name, priority, dueDate);
         setRepetitions(repetitions);
         this.setInterval(interval);
     }
 
+    //Noch kein Kommentar, da Methode wahrscheinlich wegfällt, sobald Logik in Main Klasse implementiert wurde.
     @Override
     public long getRemainingDays() throws InvalidDueDateException {
         if (getDueDate() == null) {
@@ -41,6 +61,10 @@ class RecurringToDo extends SimpleToDo{
         throw new InvalidDueDateException("No future due dates available.");
     }
 
+    /**
+     * Gibt den Typ bzw. die Klasse eines ToDos als String zurück.
+     * @return "RecurringToDo" bei allen Objekten aus RecurringToDo.
+     */
     @Override
     public String getType(){
         return "RecurringToDo";
