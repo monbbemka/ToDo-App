@@ -21,8 +21,8 @@ import static javafx.application.Application.launch;
 
 public class MainPageFxml extends Application {
 
-//    @FXML
-//    private Button bAddToDo;
+   @FXML
+   private Button bAddToDo;
 //
 //    @FXML
 //    private Button bAddList;
@@ -33,23 +33,22 @@ public class MainPageFxml extends Application {
         @Override
         public void start(Stage primaryStage) throws Exception{
             log.info("Starting application");
-            URL fxmlFileUrl = getClass().getClassLoader().getResource("mainPage.fxml");
-            Parent root = FXMLLoader.load(Objects.requireNonNull(fxmlFileUrl));
-            primaryStage.setTitle("Main Page");
-            primaryStage.setScene(new Scene(root));
-            primaryStage.show();
-
-
-//            SceneSwitcher.getInstance().setPrimaryStage(primaryStage);
+//            URL fxmlFileUrl = getClass().getClassLoader().getResource("mainPage.fxml");
+//            Parent root = FXMLLoader.load(Objects.requireNonNull(fxmlFileUrl));
+//            primaryStage.setTitle("Main Page");
+//            primaryStage.setScene(new Scene(root));
+//            primaryStage.show();
 //
-//            bAddToDo.addEventFilter(ActionEvent.ACTION, new EventHandler<ActionEvent>() {
-//                @Override
-//                public void handle(ActionEvent event) {
-//                    event.consume();
-//                }
+
+
+           SceneSwitcher.getInstance().setPrimaryStage(primaryStage);
+           SceneSwitcher.getInstance().switchScene(SceneSwitcher.mainPage, "Startseite");
+
+          // bAddToDo.setOnAction(event -> SceneSwitcher.getInstance().switchScene(SceneSwitcher.createToDoPage, "CreateToDoPage.fxml"));
+
+//            bAddToDo.setOnAction((ActionEvent event) -> {
+//                SceneSwitcher.getInstance().switchScene(SceneSwitcher.createToDoPage, "CreateToDoPage.fxml");
 //            });
-//
-//            bAddToDo.setOnAction(event -> SceneSwitcher.getInstance().switchScene(SceneSwitcher.createToDoPage, "CreateToDoPage.fxml"));
 
 
         }

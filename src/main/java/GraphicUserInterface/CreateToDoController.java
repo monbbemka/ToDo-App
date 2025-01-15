@@ -4,6 +4,7 @@ import Model.IToDo;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.input.MouseEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import javafx.collections.FXCollections;
@@ -13,6 +14,7 @@ import java.time.LocalDate;
 
 
 public class CreateToDoController {
+
     @FXML
     private ComboBox cbListen;
 
@@ -52,6 +54,14 @@ public class CreateToDoController {
     @FXML
     private Button bDone;
 
+    @FXML
+    private TitledPane tpIndividualRepetitions;
+
+    @FXML
+    private TitledPane tpIndividualIntervall;
+
+
+
 
     private static final Logger log = LogManager.getLogger(CreateToDoController.class);
 
@@ -78,7 +88,38 @@ public class CreateToDoController {
         String interval = tfInterval.getText();
         IToDo temp = null;
         //ToDoListManager.getInstance().addToDoMap(temp);
+        SceneSwitcher.getInstance().switchScene(SceneSwitcher.mainPage, "Startseite");
     }
+
+    @FXML
+    public void deselectButton(MouseEvent event) {
+        log.info("Deselect Button");
+        if (tbRep.isSelected()) {
+            tbRep.setSelected(false);
+        }
+        if (tbIntervalT.isSelected()) {
+            tbIntervalT.setSelected(false);
+        }
+        if (tbIntervalW.isSelected()) {
+            tbIntervalW.setSelected(false);
+        }
+
+    }
+
+    @FXML
+    public void deselectAccordion(ActionEvent event) {
+        log.info("Deselect Accordion");
+        if (tbRep.isSelected()) {
+            tpIndividualRepetitions.setExpanded(false);
+        }
+        if (tbIntervalT.isSelected() || tbIntervalW.isSelected()) {
+            tpIndividualIntervall.setExpanded(false);
+        }
+    }
+
+
+
+
 
 
 }

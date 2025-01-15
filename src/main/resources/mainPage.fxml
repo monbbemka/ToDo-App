@@ -19,11 +19,14 @@
         <ChoiceBox fx:id="chobSort" prefWidth="150.0" />
     </HBox>
 
+    <VBox fx:id="vbToDoList">
+
+    </VBox>
 
 
    <HBox>
-       <Button fx:id="bAddToDo" text="Neues ToDo" />
-       <Button fx:id="bAddList" text="Neue Liste" />
+       <Button fx:id="bAddToDo" text="Neues ToDo" onAction="#createToDo" />
+       <Button fx:id="bAddList" text="Neue Liste" onAction="#createList" />
    </HBox>
 
 

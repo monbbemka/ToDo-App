@@ -17,5 +17,9 @@ public class CreateListController {
     @FXML
     private Button bDone;
 
+    @FXML
+    public void createList(ActionEvent event){
+        SceneSwitcher.getInstance().switchScene(SceneSwitcher.mainPage, "Startseite");
+    }
 
 }

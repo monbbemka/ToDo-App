@@ -35,10 +35,10 @@
     </HBox>
 
     <HBox>
-        <ToggleButton fx:id="tbRep" text="Keine"> </ToggleButton>
+        <ToggleButton fx:id="tbRep" text="Keine" onAction="#deselectAccordion"> </ToggleButton>
         <Accordion >
             <panes>
-                <TitledPane animated="false" text="Individuell">
+                <TitledPane animated="false" text="Individuell" onMouseClicked="#deselectButton" fx:id="tpIndividualRepetitions" >
 
                     <VBox>
                     <HBox>
@@ -50,11 +50,11 @@
                         <fx:define>
                             <ToggleGroup fx:id="interval" />
                         </fx:define>
-                        <ToggleButton fx:id="tbIntervalT" text="Täglich" toggleGroup="$interval" > </ToggleButton>
-                        <ToggleButton fx:id="tbIntervalW" text="Wöchentlich" toggleGroup="$interval" > </ToggleButton>
-                        <Accordion>
+                        <ToggleButton fx:id="tbIntervalT" text="Täglich" toggleGroup="$interval" onAction="#deselectAccordion" > </ToggleButton>
+                        <ToggleButton fx:id="tbIntervalW" text="Wöchentlich" toggleGroup="$interval" onAction="#deselectAccordion" > </ToggleButton>
+                        <Accordion >
                             <panes>
-                                <TitledPane animated="false" text="Individuell">
+                                <TitledPane animated="false" text="Individuell" onMouseClicked="#deselectButton" fx:id="tpIndividualIntervall">
                                     <HBox fx:id="hbIntervalI">
                                         <Label>Alle ... Tage</Label>
                                         <TextField fx:id="tfInterval"> </TextField>
@@ -102,7 +102,7 @@
 
 
     <HBox>
-        <Button fx:id="bDone" text="Fertig"> </Button>
+        <Button fx:id="bDone" text="Fertig" onAction="#createNewToDo"> </Button>
     </HBox>
 
 

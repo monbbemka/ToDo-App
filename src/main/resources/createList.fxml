@@ -21,7 +21,7 @@
     </HBox>
 
     <HBox>
-        <Button fx:id="bDone" text="Fertig"> </Button>
+        <Button fx:id="bDone" text="Fertig" onAction="#createList"> </Button>
     </HBox>
 
 

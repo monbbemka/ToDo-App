@@ -5,6 +5,7 @@ import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.layout.VBox;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import javafx.collections.FXCollections;
@@ -30,6 +31,8 @@ public class MainPageController {
     @FXML
     private ChoiceBox chobSort;
 
+    @FXML
+    private VBox vbToDoList;
 
 
     private static final Logger log = LogManager.getLogger(CreateToDoController.class);
@@ -48,17 +51,19 @@ public class MainPageController {
         chobSort.getItems().addAll("Priorität", "Fälligkeit");
     }
 
+    @FXML
+    public void createToDo(ActionEvent event) {
+        log.info("Creating ToDo");
+        SceneSwitcher.getInstance().switchScene(SceneSwitcher.createToDoPage, "ToDo erstellen");
+    }
 
 
+    @FXML
+    public void createList(ActionEvent event) {
+        log.info("Creating List");
+        SceneSwitcher.getInstance().switchScene(SceneSwitcher.createListPage, "Liste erstellen");
+    }
 
 
-
-//    @FXML
-//    public void createToDo(ActionEvent event){
-//
-//        SceneSwitcher.getInstance().switchScene(SceneSwitcher.createToDoPage, "createToDoPage.fxml");
-//
-//
-//    }
 
 }

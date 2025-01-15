@@ -30,7 +30,7 @@ public class SceneSwitcher {
             URL fxmlFileUrl = getClass().getClassLoader().getResource(scene);
             Parent root = FXMLLoader.load(Objects.requireNonNull(fxmlFileUrl));
             primaryStage.setTitle(title);
-            primaryStage.setScene(new Scene(root, 300, 275));
+            primaryStage.setScene(new Scene(root, 500, 350));
             primaryStage.show();
         }catch (IOException e){
             throw new RuntimeException(e);
@@ -46,6 +46,10 @@ public class SceneSwitcher {
 
     public void setPrimaryStage(Stage primaryStage) {
         this.primaryStage = primaryStage;
+    }
+
+    public static void main(String[] args) {
+
     }
 }
 
