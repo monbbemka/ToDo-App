@@ -1,6 +1,11 @@
 package GraphicUserInterface;
 
+import Exceptions.InvalidDueDateException;
+import Exceptions.InvalidRepetitionsException;
+import Management.ToDoListManager;
 import Model.IToDo;
+import Model.Priority;
+import Model.ToDoFactory;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -11,6 +16,8 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 import java.time.LocalDate;
+import java.util.List;
+import java.util.Map;
 
 
 public class CreateToDoController {
@@ -60,13 +67,12 @@ public class CreateToDoController {
     @FXML
     private TitledPane tpIndividualIntervall;
 
+    private ToDoListManager manager = ToDoListManager.getInstance();
 
-
+    private Map<String, List<IToDo>> currentMap = manager.getMap();
 
     private static final Logger log = LogManager.getLogger(CreateToDoController.class);
 
-    // ObservableList mit Daten
-    private final ObservableList<String> items = FXCollections.observableArrayList("Allgemein");
 
     //ToDo: Vielleicht Anpassung bei ToDo-Bearbeitung nötig, damit dass bisherige Datum angezeigt wird
     public void initialize() {
@@ -74,20 +80,47 @@ public class CreateToDoController {
         // Standard-Datum für DatePicker
         dpDate.setValue(LocalDate.now());
 
-        //cbListen.getItems().add()
         // Daten an die ComboBox binden
-        cbListen.setItems(items);
-        // Standardwert setzen
-        cbListen.setValue("Allgemein");
+        cbListen.getItems().addAll(currentMap.keySet());
+
+
     }
 
-    public void createNewToDo(ActionEvent event) {
+    public void createNewToDo(ActionEvent event) throws InvalidRepetitionsException, InvalidDueDateException {
         log.info("Creating New To Do");
         String name = tfName.getText();
-        String rep = dpDate.getValue().toString();
-        String interval = tfInterval.getText();
-        IToDo temp = null;
-        //ToDoListManager.getInstance().addToDoMap(temp);
+        int repetitions = 1;
+        int interval = 1;
+        Priority priority;
+        LocalDate date;
+        IToDo toDo;
+        if(!tbRep.isSelected()){
+            repetitions = Integer.parseInt(tfRep.getText());
+            if(tbIntervalT.isSelected()){
+                interval = 1;
+            } else if(tbIntervalW.isSelected()){
+                interval = 7;
+            } else {
+                interval = Integer.parseInt(tfInterval.getText());
+            }
+        }
+        if(tbPrioL.isSelected()){
+            priority = Priority.LOW;
+        } else if(tbPrioM.isSelected()){
+            priority = Priority.MEDIUM;
+        } else if(tbPrioH.isSelected()){
+            priority = Priority.HIGH;
+        } else {
+            priority = Priority.NEUTRAL;
+        }
+        date = dpDate.getValue();
+
+        if(date == null) {
+            toDo = ToDoFactory.createToDo(name, repetitions, priority, interval);
+        } else {
+            toDo = ToDoFactory.createToDoWithDueDate(name, repetitions, priority, date, interval);
+        }
+        manager.addToDoMap(cbListen.getValue().toString(), toDo);
         SceneSwitcher.getInstance().switchScene(SceneSwitcher.mainPage, "Startseite");
     }
 

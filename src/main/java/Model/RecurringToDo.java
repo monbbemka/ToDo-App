@@ -22,7 +22,7 @@ class RecurringToDo extends SimpleToDo{
      */
     public RecurringToDo(String name, Priority priority, int repetitions, int interval){
         super(name, priority);
-        setRepetitions(repetitions);
+        this.setRepetitions(repetitions);
         this.setInterval(interval);
     }
 
@@ -38,7 +38,7 @@ class RecurringToDo extends SimpleToDo{
      */
     public RecurringToDo(String name, Priority priority, LocalDate dueDate, int repetitions, int interval){
         super(name, priority, dueDate);
-        setRepetitions(repetitions);
+        this.setRepetitions(repetitions);
         this.setInterval(interval);
     }
 

@@ -88,7 +88,7 @@
     </HBox>
 
     <HBox>
-        <ComboBox fx:id="cbListen" ></ComboBox>
+        <ComboBox editable="true" fx:id="cbListen" ></ComboBox>
     </HBox>
 
 

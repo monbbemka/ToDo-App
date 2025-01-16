@@ -55,11 +55,11 @@ public class ToDoFactory {
         checkParametersWithDueDate(name, interval, dueDate);
         //SimpleToDo wird erstellt
         if(repetitions==1){
-            log.info("Creating a new ToDo with a due Date and the parameters name: " + name + ", repetitions: " + repetitions + ", priority: " + priority + ", dueDate: " + dueDate);
+            log.info("Creating a new SimpleToDo with a due Date and the parameters name: " + name + ", repetitions: " + repetitions + ", priority: " + priority + ", dueDate: " + dueDate);
             return new SimpleToDo(name, priority, dueDate);
         //RecurringToDo wird erstellt
         } else if(repetitions>1){
-            log.info("Creating a new ToDo with a due Date and the parameters name: " + name + ", repetitions: " + repetitions + ", priority: " + priority + ", dueDate: " + dueDate + ", interval: " + interval);
+            log.info("Creating a new RecurringToDo with a due Date and the parameters name: " + name + ", repetitions: " + repetitions + ", priority: " + priority + ", dueDate: " + dueDate + ", interval: " + interval);
             return new RecurringToDo(name, priority, dueDate, repetitions, interval);
         }
         log.error("Invalid number of repetitions: " + repetitions);

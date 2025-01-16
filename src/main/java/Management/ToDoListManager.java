@@ -31,14 +31,17 @@ public class ToDoListManager extends RuntimeException{
     private ToDoListManager() {
         this.mapToDos = new HashMap<>();
         this.allToDos = new ArrayList<>();
-        mapToDos.put("All ToDos", allToDos);
+        mapToDos.put("Alle", allToDos);
     }
 
     public Map<String, List<IToDo>> getMap(){
         return new HashMap<>(mapToDos);
     }
 
-
+    public void addKey(String category ){
+        log.info("New key: " + category);
+        mapToDos.put(category,new ArrayList<>());
+    }
 
     public void addToDoMap(String category, IToDo todo) {
        List<IToDo> toDoList = mapToDos.get(category);
@@ -54,8 +57,12 @@ public class ToDoListManager extends RuntimeException{
 
        toDoList.add(todo); // Wird der gewünschten Kategorie hinzugefügt
        log.info("ToDo added to " + category);
-       allToDos.add(todo); // Wird der Liste aller ToDos hinzugefügt
-       log.info("ToDo added to list of all ToDos");
+       if(!toDoList.equals("Alle")) {
+           allToDos.add(todo);// Wird der Liste aller ToDos hinzugefügt
+           log.info("ToDo added to list of all ToDos");
+       }
+
+
     }
 
     /**
