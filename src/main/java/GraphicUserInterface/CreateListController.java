@@ -34,6 +34,9 @@ public class CreateListController {
         SceneSwitcher.getInstance().switchScene(SceneSwitcher.mainPage, "Startseite");
     }
 
-
+    @FXML
+    public void quit(ActionEvent event){
+        SceneSwitcher.getInstance().switchScene(SceneSwitcher.mainPage, "Startseite");
+    }
 
 }

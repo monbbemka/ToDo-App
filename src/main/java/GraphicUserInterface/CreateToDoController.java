@@ -1,6 +1,6 @@
 package GraphicUserInterface;
 
-import Exceptions.InvalidDueDateException;
+
 import Exceptions.InvalidRepetitionsException;
 import Management.ToDoListManager;
 import Model.IToDo;
@@ -10,11 +10,11 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
+import javafx.util.Callback;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
-
+import javafx.scene.control.DateCell;
+import javafx.scene.control.DatePicker;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
@@ -77,16 +77,48 @@ public class CreateToDoController {
     //ToDo: Vielleicht Anpassung bei ToDo-Bearbeitung nötig, damit dass bisherige Datum angezeigt wird
     public void initialize() {
         log.info("Initializing Datepicker");
-        // Standard-Datum für DatePicker
-        dpDate.setValue(LocalDate.now());
+
+
+        //Einschränkungen für den Datepicker festlegen
+        dpDate.setDayCellFactory(new Callback<DatePicker, DateCell>() {
+            @Override
+            public DateCell call(DatePicker dpDate) {
+                return new DateCell() { //Datecell Instanz wird zurückgegeben, d.h. ein einzelnes Datum
+
+                    //wird jedes Mal aufgerufen, wenn neue Zelle im Kalender aktualisiert wird
+                    @Override
+                    public void updateItem(LocalDate item, boolean empty) {
+                        //Standard-Logik wird nicht überschrieben
+                        super.updateItem(item, empty);
+
+                        // Vergangene Daten deaktivieren
+                        if (item.isBefore(LocalDate.now())) {
+                            setDisable(true); //nicht auswählbar
+                            setStyle("-fx-background-color: #FFDE4D;"); // Gelb eingefärbt
+                        }
+                    }
+                };
+            }
+        });
 
         // Daten an die ComboBox binden
         cbListen.getItems().addAll(currentMap.keySet());
 
 
     }
+    //Auslagern?
+    private int getRepetitionsFromUI() throws InvalidRepetitionsException {
+        if (!tbRep.isSelected()) {
+            try {
+                return Integer.parseInt(tfRep.getText());
+            } catch (Exception e) {
+                throw new InvalidRepetitionsException("Repetitions must be a number and at least one.");
+            }
+        }
+        return 1; // Standardwert
+    }
 
-    public void createNewToDo(ActionEvent event) throws InvalidRepetitionsException, InvalidDueDateException {
+    public void createNewToDo(ActionEvent event) throws InvalidRepetitionsException {
         log.info("Creating New To Do");
         String name = tfName.getText();
         int repetitions = 1;
@@ -150,7 +182,10 @@ public class CreateToDoController {
         }
     }
 
-
+    @FXML
+    public void quit(ActionEvent event){
+        SceneSwitcher.getInstance().switchScene(SceneSwitcher.mainPage, "Startseite");
+    }
 
 
 
