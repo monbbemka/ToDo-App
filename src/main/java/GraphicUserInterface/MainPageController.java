@@ -1,9 +1,12 @@
 package GraphicUserInterface;
 
+import Management.ToDoListManager;
 import Model.IToDo;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import org.apache.logging.log4j.LogManager;
@@ -14,7 +17,12 @@ import javafx.event.EventType;
 import javafx.scene.Scene;
 
 
+import java.io.IOException;
+import java.net.URL;
 import java.time.LocalDate;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 
 
 public class MainPageController {
@@ -34,21 +42,40 @@ public class MainPageController {
     @FXML
     private VBox vbToDoList;
 
+    private ToDoListManager manager = ToDoListManager.getInstance();
+
+    private Map<String, List<IToDo>> currentMap;
 
     private static final Logger log = LogManager.getLogger(CreateToDoController.class);
 
-    // ObservableList mit Daten
-    private final ObservableList<String> items = FXCollections.observableArrayList("Alle");
-
     //ToDo: Vielleicht Anpassung bei ToDo-Bearbeitung nötig, damit dass bisherige Datum angezeigt wird
     public void initialize() {
-        //cbListen.getItems().add()
+
+        currentMap = manager.getMap();
+
+        URL fxmlFileUrl = getClass().getClassLoader().getResource("singleToDo.fxml");
+        try {
+            Parent root = FXMLLoader.load(Objects.requireNonNull(fxmlFileUrl));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
         // Daten an die ComboBox binden
-        cbListen.setItems(items);
+        cbListen.getItems().addAll(currentMap.keySet());
+
         // Standardwert setzen
         cbListen.setValue("Alle");
 
         chobSort.getItems().addAll("Priorität", "Fälligkeit");
+
+
+
+
+
+//        for(IToDo toDo : manager.getTodosByName(cbListen.getValue().toString())) {
+//            SingleToDoController.setToDo(toDo);
+//        }
+
     }
 
     @FXML
@@ -63,6 +90,8 @@ public class MainPageController {
         log.info("Creating List");
         SceneSwitcher.getInstance().switchScene(SceneSwitcher.createListPage, "Liste erstellen");
     }
+
+
 
 
 

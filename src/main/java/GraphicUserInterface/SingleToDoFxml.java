@@ -18,7 +18,7 @@ public class SingleToDoFxml extends Application {
     @Override
     public void start(Stage primaryStage) throws Exception{
         log.info("Starting application");
-        URL fxmlFileUrl = getClass().getClassLoader().getResource("singleToDO.fxml");
+        URL fxmlFileUrl = getClass().getClassLoader().getResource("singleToDo.fxml");
         Parent root = FXMLLoader.load(Objects.requireNonNull(fxmlFileUrl));
         primaryStage.setTitle("Single To Do");
         primaryStage.setScene(new Scene(root));

@@ -10,6 +10,10 @@ import org.apache.logging.log4j.Logger;
 
 import java.time.LocalDate;
 import java.util.*;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 
@@ -24,6 +28,7 @@ public class ToDoListManager extends RuntimeException{
     private List<IToDo> allToDos;
     private static ToDoListManager instance;
     private Map<String,List<IToDo>> mapToDos;
+    private ScheduledExecutorService recurringToDoGenerator;
 
 
     private static final Logger log = LogManager.getLogger(ToDoListManager.class);
@@ -32,6 +37,10 @@ public class ToDoListManager extends RuntimeException{
         this.mapToDos = new HashMap<>();
         this.allToDos = new ArrayList<>();
         mapToDos.put("Alle", allToDos);
+        recurringToDoGenerator = Executors.newScheduledThreadPool(1);
+        recurringToDoGenerator.scheduleAtFixedRate(() -> {
+            System.out.println("Recurring toDo Generator");
+        }, 0, 10, TimeUnit.SECONDS);
     }
 
     public Map<String, List<IToDo>> getMap(){
@@ -115,6 +124,18 @@ public class ToDoListManager extends RuntimeException{
                 }
             }
         }
+    }
+
+    private List<IToDo> getRecurringToDos() {
+        List<IToDo> recurringToDoList = new ArrayList<>();
+        for (List<IToDo> entry : mapToDos.values()) {
+            for (IToDo todo : entry) {
+                if(todo.getType().equals("RecurringToDo")) {
+                    recurringToDoList.add(todo);
+                }
+            }
+        }
+        return recurringToDoList;
     }
 
     /**

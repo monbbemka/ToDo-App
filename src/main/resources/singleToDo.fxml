@@ -26,11 +26,11 @@
              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
            </rowConstraints>
             <children>
-               <CheckBox mnemonicParsing="false" text="CheckBox" />
-               <Circle fill="#ff2323" radius="8.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" GridPane.columnIndex="1" />
-               <Label prefHeight="17.0" prefWidth="30.0" text="Label" GridPane.columnIndex="2" />
-               <Button mnemonicParsing="false" text="X" GridPane.columnIndex="4" />
-               <Button  mnemonicParsing="false" text="Ändern" GridPane.columnIndex="3" />
+               <CheckBox mnemonicParsing="false" text="CheckBox" fx:id="cbToDo" />
+               <Circle fill="#ff84dd" radius="8.0" GridPane.columnIndex="1" fx:id="ciPriority" />
+               <Label prefHeight="17.0" prefWidth="30.0" text="Label" GridPane.columnIndex="2" fx:id="lRemainingDays"/>
+               <Button mnemonicParsing="false" text="X" GridPane.columnIndex="4" fx:id="bDelete"/>
+               <Button  mnemonicParsing="false" text="Ändern" GridPane.columnIndex="3" fx:id="bEdit" />
             </children>
          </GridPane>
       </children></HBox>
