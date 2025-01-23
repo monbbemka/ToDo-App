@@ -105,6 +105,7 @@
         <Button fx:id="bQuit" text="Zurück" onAction="#quit"> </Button>
         <Button fx:id="bDone" text="Fertig" onAction="#createNewToDo"> </Button>
     </HBox>
+    <Label fx:id="lError"></Label>
 
 
 

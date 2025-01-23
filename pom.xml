@@ -13,7 +13,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <maven.compiler.release>21</maven.compiler.release>
-        <javafx.base.version>21.0.1</javafx.base.version>
+        <javafx.base.version>23.0.1</javafx.base.version>
     </properties>
 
     <dependencies>

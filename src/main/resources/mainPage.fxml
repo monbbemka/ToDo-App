@@ -27,6 +27,7 @@
    <HBox>
        <Button fx:id="bAddToDo" text="Neues ToDo" onAction="#createToDo" />
        <Button fx:id="bAddList" text="Neue Liste" onAction="#createList" />
+       <Button fx:id="bLoad" text="Load" onAction="#load" />
    </HBox>
 
 

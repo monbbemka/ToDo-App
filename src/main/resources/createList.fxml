@@ -24,6 +24,7 @@
         <Button fx:id="bQuit" text="Zurück" onAction="#quit"> </Button>
         <Button fx:id="bDone" text="Fertig" onAction="#createList"> </Button>
     </HBox>
+    <Label fx:id="lError"></Label>
 
 
 </VBox>

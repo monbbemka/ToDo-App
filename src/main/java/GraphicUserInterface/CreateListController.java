@@ -22,6 +22,8 @@ public class CreateListController {
     @FXML
     private Button bDone;
 
+    @FXML
+    private Label lError;
     private ToDoListManager manager = ToDoListManager.getInstance();
 
     private static final Logger log = LogManager.getLogger(CreateToDoController.class);
@@ -29,6 +31,12 @@ public class CreateListController {
     @FXML
     public void createList(ActionEvent event){
         String name = tfName.getText();
+        if (name.isEmpty()) {
+            lError.setText("Fehler: Der Name darf nicht leer sein.");
+            tfName.requestFocus();
+            log.error("Name cannot be empty.");
+            return; // Abbrechen, wenn der Name leer ist
+        }
         log.info("Creating List with name: " + name);
         manager.addKey(name);
         SceneSwitcher.getInstance().switchScene(SceneSwitcher.mainPage, "Startseite");

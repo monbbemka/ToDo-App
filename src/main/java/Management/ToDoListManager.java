@@ -33,23 +33,58 @@ public class ToDoListManager extends RuntimeException{
 
     private static final Logger log = LogManager.getLogger(ToDoListManager.class);
 
+
+    /**
+     * Konstruktor des ToDoListManagers. Initialisiert die Map und fügt einen Key für die Liste aller ToDos in diese ein.
+     * Er startet außerdem die Methode uncheckRecurringToDos(), damit dort ein Thread gestartet wird.
+     */
     private ToDoListManager() {
         this.mapToDos = new HashMap<>();
         this.allToDos = new ArrayList<>();
         mapToDos.put("Alle", allToDos);
-        recurringToDoGenerator = Executors.newScheduledThreadPool(1);
-        recurringToDoGenerator.scheduleAtFixedRate(() -> {
-            System.out.println("Recurring toDo Generator");
-        }, 0, 10, TimeUnit.SECONDS);
+        uncheckRecurringToDos();
     }
 
+    /**
+     * Gibt eine Kopie der derzeitigen Map zurück.
+     * @return
+     */
     public Map<String, List<IToDo>> getMap(){
         return new HashMap<>(mapToDos);
     }
 
+    /**
+     * Fügt einen neuen Key zur Map hinzu, d.h. eine neue Kategorie in der ToDos gespeichert werden können.
+     * @param category der neue Key
+     */
     public void addKey(String category ){
         log.info("New key: " + category);
         mapToDos.put(category,new ArrayList<>());
+    }
+
+    /**
+     * Startet einen Thread der jeden Tag die Liste aller RecurringToDos durchgeht, dann die mit dem heutigen Datum als Fälligkeitsdatum
+     */
+    private void uncheckRecurringToDos(){
+        recurringToDoGenerator = Executors.newScheduledThreadPool(1);
+        recurringToDoGenerator.scheduleAtFixedRate(() -> {
+            getRecurringToDos().stream()
+                    .filter(recurringToDo -> {
+                        try {
+                            return recurringToDo.getRemainingDays()==0;  //was ist mit ToDos ohne DueDate????
+                        } catch (InvalidDueDateException e) {
+                            throw new RuntimeException(e);
+                        }
+                    })
+                    .forEach(recurringToDo -> {recurringToDo.uncomplete();
+                        try {
+                            updateToDoRepetitions(recurringToDo,recurringToDo.getRepetitions()-1);
+                        } catch (InvalidRepetitionsException e) {
+                            throw new RuntimeException(e); //nötig?
+                        }
+                        updateToDoDueDate(recurringToDo,recurringToDo.getDueDate().plusDays(recurringToDo.getInterval()));
+                    });
+        }, 0, 1, TimeUnit.DAYS);
     }
 
     public void addToDoMap(String category, IToDo todo) {
@@ -111,7 +146,6 @@ public class ToDoListManager extends RuntimeException{
      */
     public void removeToDo(IToDo todo) {
         log.info("Removing todo: " + todo);
-        //mapToDos.entrySet().removeIf(entry -> todo.equals(entry.getValue()));
 
         // Durchläuft alle Listen in der HashMap
         for (Map.Entry<String, List<IToDo>> entry : mapToDos.entrySet()) {
@@ -176,7 +210,7 @@ public class ToDoListManager extends RuntimeException{
 
 
     /**
-     * Ändert den Name eines ToDos.
+     * Ändert den Namen eines ToDos.
      *
      * @param todo ToDo, dass geändert wird
      * @param name Neuer Name

@@ -23,6 +23,9 @@ import java.util.Map;
 public class CreateToDoController {
 
     @FXML
+    private Label lError;
+
+    @FXML
     private ComboBox cbListen;
 
     @FXML
@@ -106,53 +109,110 @@ public class CreateToDoController {
 
 
     }
-    //Auslagern?
+
+    /**
+     * Holt die Anzahl an Wiederholungen aus der GUI. Wenn keine gültige Wiederholungsanzahl vorhanden ist, wird
+     * der User darauf aufmerksam gemacht und kann den Fehler korrigieren.
+     * @return repetitions, die Wiederholungsanzahl
+     * @throws InvalidRepetitionsException wird geworfen, wenn die repetitions < 1 oder keine Zahl sind.
+     */
     private int getRepetitionsFromUI() throws InvalidRepetitionsException {
         if (!tbRep.isSelected()) {
             try {
-                return Integer.parseInt(tfRep.getText());
-            } catch (Exception e) {
-                throw new InvalidRepetitionsException("Repetitions must be a number and at least one.");
+                if ( tfRep.getText().isEmpty() || Integer.parseInt(tfRep.getText()) < 1) {
+                    throw new InvalidRepetitionsException("Repetitions must be at least one.");
+                }
+                int repetitions = Integer.parseInt(tfRep.getText()); //Erst danach deklariert, damit leere Felder nicht geparsed werden
+                return repetitions;
+            } catch (InvalidRepetitionsException e) {
+                lError.setText("Fehler: Wiederholungen müssen eine ganze Zahl sein und mindestens 1 betragen.");
+                tfRep.requestFocus();
+                throw new InvalidRepetitionsException("Invalid repetitions input.");
             }
         }
         return 1; // Standardwert
     }
 
+    /**
+     * Holt den Wert des Intervalls aus der GUI. Wenn kein gültiger Intervall vorhanden ist, wird
+     * der User darauf aufmerksam gemacht und kann den Fehler korrigieren.
+     * @return interval Abstände zwischen Wiederholungen des ToDos
+     * @throws IllegalArgumentException wird geworfen, wenn der Intervall < 1 oder keine Zahl ist.
+     */
+    private int getIntervalFromUi() {
+        //täglicher Intervall
+        if(!tbRep.isSelected()) {
+        if (tbIntervalT.isSelected()) {
+            return 1;
+        } else if (tbIntervalW.isSelected()) {
+            return 7; //wöchentlicher Intervall
+        } else {
+            try {
+                if (tfInterval.getText().isEmpty() || Integer.parseInt(tfInterval.getText()) < 1) {
+                    throw new IllegalArgumentException("Interval must be at least one.");
+                }
+                int interval = Integer.parseInt(tfInterval.getText()); // wie bei repetitions erst Prüfung, ob Textfeld leer ist, dann Deklaration
+                return interval;
+            } catch (IllegalArgumentException e) {
+                // User auf Fehler aufmerksam machen
+                lError.setText("Fehler: Intervall muss eine ganze Zahl sein und mindestens 1 betragen.");
+                tfInterval.requestFocus();
+                log.error("Invalid interval input.");
+                throw new IllegalArgumentException("Invalid interval input.");
+
+            }
+        }
+        } else {
+            return 1;
+        }
+    }
+
+    private Priority getPriorityFromUI() {
+        if (tbPrioL.isSelected()) {
+            return Priority.LOW;
+        } else if (tbPrioM.isSelected()) {
+            return Priority.MEDIUM;
+        } else if (tbPrioH.isSelected()) {
+            return Priority.HIGH;
+        }
+        return Priority.NEUTRAL; // Standardwert
+    }
+
+    @FXML
     public void createNewToDo(ActionEvent event) throws InvalidRepetitionsException {
         log.info("Creating New To Do");
         String name = tfName.getText();
-        int repetitions = 1;
-        int interval = 1;
-        Priority priority;
+        int repetitions = getRepetitionsFromUI();
+        int interval = getIntervalFromUi();
+        Priority priority = getPriorityFromUI();
         LocalDate date;
         IToDo toDo;
-        if(!tbRep.isSelected()){
-            repetitions = Integer.parseInt(tfRep.getText());
-            if(tbIntervalT.isSelected()){
-                interval = 1;
-            } else if(tbIntervalW.isSelected()){
-                interval = 7;
-            } else {
-                interval = Integer.parseInt(tfInterval.getText());
-            }
-        }
-        if(tbPrioL.isSelected()){
-            priority = Priority.LOW;
-        } else if(tbPrioM.isSelected()){
-            priority = Priority.MEDIUM;
-        } else if(tbPrioH.isSelected()){
-            priority = Priority.HIGH;
-        } else {
-            priority = Priority.NEUTRAL;
-        }
-        date = dpDate.getValue();
+        String toDoListName;
 
+        if (name.isEmpty()) {
+            lError.setText("Fehler: Der Name darf nicht leer sein.");
+            tfName.requestFocus();
+            return; // Abbrechen, wenn der Name leer ist
+        }
+
+        //Wird immer auf "Alle" Liste gespeichert, auch wenn keine Liste ausgewählt ist
+        if(cbListen.getValue()==null){
+            toDoListName= "Alle";
+        } else {
+            toDoListName = cbListen.getValue().toString();
+        }
+
+
+
+        date = dpDate.getValue();
+        //Entscheidung ob ToDo mit Datum oder ohne erstellt wird
         if(date == null) {
             toDo = ToDoFactory.createToDo(name, repetitions, priority, interval);
         } else {
             toDo = ToDoFactory.createToDoWithDueDate(name, repetitions, priority, date, interval);
         }
-        manager.addToDoMap(cbListen.getValue().toString(), toDo);
+        //Hinzufügen des ToDos
+        manager.addToDoMap(toDoListName, toDo);
         SceneSwitcher.getInstance().switchScene(SceneSwitcher.mainPage, "Startseite");
     }
 

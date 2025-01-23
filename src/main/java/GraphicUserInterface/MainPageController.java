@@ -53,12 +53,7 @@ public class MainPageController {
 
         currentMap = manager.getMap();
 
-        URL fxmlFileUrl = getClass().getClassLoader().getResource("singleToDo.fxml");
-        try {
-            Parent root = FXMLLoader.load(Objects.requireNonNull(fxmlFileUrl));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+
 
         // Daten an die ComboBox binden
         cbListen.getItems().addAll(currentMap.keySet());
@@ -70,11 +65,6 @@ public class MainPageController {
 
 
 
-
-
-//        for(IToDo toDo : manager.getTodosByName(cbListen.getValue().toString())) {
-//            SingleToDoController.setToDo(toDo);
-//        }
 
     }
 
@@ -89,6 +79,29 @@ public class MainPageController {
     public void createList(ActionEvent event) {
         log.info("Creating List");
         SceneSwitcher.getInstance().switchScene(SceneSwitcher.createListPage, "Liste erstellen");
+    }
+
+    @FXML
+    public void load(ActionEvent event) {
+        log.info("Loading");
+        for(IToDo toDo : manager.getTodosByName(cbListen.getValue().toString())) {
+            URL fxmlFileUrl = getClass().getClassLoader().getResource("singleToDo.fxml");
+            System.out.println(fxmlFileUrl.getPath());
+            FXMLLoader fxmlLoader = new FXMLLoader(fxmlFileUrl);
+            //SingleToDoController controller = new SingleToDoController();
+            //fxmlLoader.setControllerFactory(aClass -> controller);
+            Parent root;
+            try {
+                root = fxmlLoader.load(Objects.requireNonNull(fxmlFileUrl));
+
+
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            vbToDoList.getChildren().add(root);
+            SingleToDoController controller = fxmlLoader.getController();
+            controller.setToDo(toDo);
+        }
     }
 
 
