@@ -64,6 +64,8 @@ public class ToDoListManager extends RuntimeException{
 
     /**
      * Startet einen Thread der jeden Tag die Liste aller RecurringToDos durchgeht, dann die mit dem heutigen Datum als Fälligkeitsdatum
+     * findet und sie auf uncompleted setzt. Wenn das gemacht wurde, wird die Wiederholungszahl um eins verringert und
+     * das nächste dgueDate gesetzt.
      */
     private void uncheckRecurringToDos(){
         recurringToDoGenerator = Executors.newScheduledThreadPool(1);

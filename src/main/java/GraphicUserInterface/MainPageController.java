@@ -17,7 +17,9 @@ import javafx.event.EventType;
 import javafx.scene.Scene;
 
 
+import java.io.File;
 import java.io.IOException;
+import java.net.MalformedURLException;
 import java.net.URL;
 import java.time.LocalDate;
 import java.util.List;
@@ -82,12 +84,12 @@ public class MainPageController {
     }
 
     @FXML
-    public void load(ActionEvent event) {
+    public void load(ActionEvent event) throws MalformedURLException {
         log.info("Loading");
         for(IToDo toDo : manager.getTodosByName(cbListen.getValue().toString())) {
             URL fxmlFileUrl = getClass().getClassLoader().getResource("singleToDo.fxml");
-            System.out.println(fxmlFileUrl.getPath());
-            FXMLLoader fxmlLoader = new FXMLLoader(fxmlFileUrl);
+            System.out.println(new File("src/main/resources/singleToDo.fxml"));
+            FXMLLoader fxmlLoader = new FXMLLoader(new File("src/main/resources/singleToDo.fxml").getAbsoluteFile().toURL());
             //SingleToDoController controller = new SingleToDoController();
             //fxmlLoader.setControllerFactory(aClass -> controller);
             Parent root;
