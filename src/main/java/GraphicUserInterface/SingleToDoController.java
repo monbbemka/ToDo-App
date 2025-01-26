@@ -32,19 +32,20 @@ public class SingleToDoController {
 
     public void setToDo(IToDo toDo){
         System.out.println("setting");
-//        cbToDo.setText(toDo.getName());
-//        switch (toDo.getPriority()){
-//            case HIGH -> ciPriority.setFill(Color.rgb(237,106,106));
-//            case MEDIUM -> ciPriority.setFill(Color.rgb(244,232,115));
-//            case LOW -> ciPriority.setFill(Color.rgb(188,247,121));
-//            case NEUTRAL -> ciPriority.setVisible(false);
-//        }
-//        try {
-//            lRemainingDays.setText(Long.toString(toDo.getRemainingDays()));
-//        } catch (InvalidDueDateException e) {
-//
-//            lRemainingDays.setVisible(false);
-//        }
+        cbToDo.setText(toDo.getName());
+        switch (toDo.getPriority()){
+            case HIGH -> ciPriority.setFill(Color.rgb(237,106,106));
+            case MEDIUM -> ciPriority.setFill(Color.rgb(244,232,115));
+            case LOW -> ciPriority.setFill(Color.rgb(188,247,121));
+            case NEUTRAL -> ciPriority.setVisible(false);
+        }
+        try {
+            lRemainingDays.setText(Long.toString(toDo.getRemainingDays()));
+        } catch (InvalidDueDateException e) {
+
+            lRemainingDays.setVisible(false);
+        }
+
     }
 
     @FXML

@@ -90,19 +90,18 @@ public class MainPageController {
             URL fxmlFileUrl = getClass().getClassLoader().getResource("singleToDo.fxml");
             System.out.println(new File("src/main/resources/singleToDo.fxml"));
             FXMLLoader fxmlLoader = new FXMLLoader(new File("src/main/resources/singleToDo.fxml").getAbsoluteFile().toURL());
-            //SingleToDoController controller = new SingleToDoController();
-            //fxmlLoader.setControllerFactory(aClass -> controller);
             Parent root;
             try {
-                root = fxmlLoader.load(Objects.requireNonNull(fxmlFileUrl));
-
+                root = fxmlLoader.load(); // hier war der Fehler: Objects.requireNonNull(fxmlFileUrl) hat zu (wahrscheinlich) mehrfachen laden geführt
+                SingleToDoController controller = fxmlLoader.getController();
+                controller.setToDo(toDo);
+                vbToDoList.getChildren().add(root);
 
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
-            vbToDoList.getChildren().add(root);
-            SingleToDoController controller = fxmlLoader.getController();
-            controller.setToDo(toDo);
+
+
         }
     }
 
