@@ -10,14 +10,12 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
 
-<VBox prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="GraphicUserInterface.SingleToDoController">
-
-    <HBox>
+    <HBox prefHeight="30.0" prefWidth="606.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="GraphicUserInterface.SingleToDoController">
       <children>
          <GridPane prefHeight="30.0" prefWidth="606.0">
            <columnConstraints>
-             <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-               <ColumnConstraints halignment="RIGHT" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+             <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="200.0" />
+               <ColumnConstraints halignment="RIGHT" hgrow="SOMETIMES" minWidth="10.0" prefWidth="10.0" />
                <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                <ColumnConstraints halignment="RIGHT" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" minWidth="10.0" prefWidth="10.0" />
@@ -26,13 +24,12 @@
              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
            </rowConstraints>
             <children>
-               <CheckBox mnemonicParsing="false" text="CheckBox" fx:id="cbToDo" />
-               <Circle fill="#ff84dd" radius="8.0" GridPane.columnIndex="1" fx:id="ciPriority" />
-               <Label prefHeight="17.0" prefWidth="30.0" text="Label" GridPane.columnIndex="2" fx:id="lRemainingDays"/>
-               <Button mnemonicParsing="false" text="X" GridPane.columnIndex="4" fx:id="bDelete"/>
-               <Button  mnemonicParsing="false" text="Ändern" GridPane.columnIndex="3" fx:id="bEdit" />
+               <CheckBox fx:id="cbToDo" mnemonicParsing="false" text="CheckBox" onAction="#clickToDoCheckBox"/>
+               <Circle fx:id="ciPriority" fill="#ff84dd" radius="8.0" GridPane.columnIndex="1" />
+               <Label fx:id="lRemainingDays" prefHeight="17.0" prefWidth="100.0" text="Label" GridPane.columnIndex="2" GridPane.columnSpan="2" />
+               <Button fx:id="bDelete" mnemonicParsing="false" text="X" GridPane.columnIndex="4" onAction="#removeToDo" />
+               <Button fx:id="bEdit" mnemonicParsing="false" text="Ändern" GridPane.columnIndex="3" onAction="#editToDo"/>
             </children>
          </GridPane>
       </children></HBox>
 
-</VBox>

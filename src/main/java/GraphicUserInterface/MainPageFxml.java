@@ -1,5 +1,6 @@
 package GraphicUserInterface;
 
+import Model.ToDoReminderThread;
 import javafx.application.Application;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -21,46 +22,29 @@ import static javafx.application.Application.launch;
 
 public class MainPageFxml extends Application {
 
-   @FXML
-   private Button bAddToDo;
-//
-//    @FXML
-//    private Button bAddList;
 
 
-    private static final Logger log = LogManager.getLogger(GraphicUserInterface.CreateToDoFxml.class);
+    private static final Logger log = LogManager.getLogger(GraphicUserInterface.MainPageFxml.class);
 
         @Override
         public void start(Stage primaryStage) throws Exception{
-            log.info("Starting application");
-//            URL fxmlFileUrl = getClass().getClassLoader().getResource("mainPage.fxml");
-//            Parent root = FXMLLoader.load(Objects.requireNonNull(fxmlFileUrl));
-//            primaryStage.setTitle("Main Page");
-//            primaryStage.setScene(new Scene(root));
-//            primaryStage.show();
-//
-
-
            SceneSwitcher.getInstance().setPrimaryStage(primaryStage);
            SceneSwitcher.getInstance().switchScene(SceneSwitcher.mainPage, "Startseite");
 
-          // bAddToDo.setOnAction(event -> SceneSwitcher.getInstance().switchScene(SceneSwitcher.createToDoPage, "CreateToDoPage.fxml"));
-
-//            bAddToDo.setOnAction((ActionEvent event) -> {
-//                SceneSwitcher.getInstance().switchScene(SceneSwitcher.createToDoPage, "CreateToDoPage.fxml");
-//            });
-
-
         }
 
+    public static void main(String[] args) throws InterruptedException {
+        log.info("Starting application");
 
+        Thread reminderThread = new Thread(new ToDoReminderThread("Erledige dein Aufgaben!"));
 
+        reminderThread.start();
 
-
-
-
-    public static void main(String[] args) {
         launch(args);
+
+
+
     }
+
 
 }

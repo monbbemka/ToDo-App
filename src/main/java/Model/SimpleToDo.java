@@ -92,7 +92,7 @@ class SimpleToDo implements IToDo{
     @Override
     public void complete(){
         completed=true;
-        log.info("Completing todo: " + this.getName() + "completed is" + completed);
+        log.info("Completing todo: " + this.getName() + " completed is " + completed);
     }
 
     /**
@@ -251,7 +251,7 @@ class SimpleToDo implements IToDo{
     @Override
     public void uncomplete(){
         completed=false;
-        log.info("Uncompleting todo: " + this.getName() + "completed is" + completed);
+        log.info("Uncompleting todo: " + this.getName() + " completed is " + completed);
     }
 
     /**
@@ -263,7 +263,7 @@ class SimpleToDo implements IToDo{
     @Override
     public long getRemainingDays() throws InvalidDueDateException {
         if (getDueDate() == null) {
-            log.error("No due date set");
+            log.error("No Due Date set");
             throw new InvalidDueDateException("No due date set.");
         }
         LocalDate today = LocalDate.now(); // Heutiges Datum

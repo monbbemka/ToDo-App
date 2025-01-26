@@ -1,6 +1,7 @@
 package GraphicUserInterface;
 
 
+import Exceptions.InvalidDueDateException;
 import Exceptions.InvalidRepetitionsException;
 import Management.ToDoListManager;
 import Model.IToDo;
@@ -8,6 +9,7 @@ import Model.Priority;
 import Model.ToDoFactory;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
 import javafx.util.Callback;
@@ -178,42 +180,71 @@ public class CreateToDoController {
         return Priority.NEUTRAL; // Standardwert
     }
 
+    public IToDo getToDo(ActionEvent event){
+
+        try {
+            // Startpunkt ist Quelle des Ereignisses (z.B. Button)
+            Node node = (Node) event.getSource();
+
+            // Durchlaufe die Elternhierarchie, bis eine Komponente mit UserData gefunden wird
+            while (node != null) {
+                if (node.getUserData() instanceof IToDo) {
+                    return (IToDo) node.getUserData(); // ToDo-Objekt gefunden
+                }
+                node = node.getParent(); // Gehe zur übergeordneten Komponente
+            }
+        } catch (Exception e) {
+            log.error("No ToDo Object found");
+            /*
+            Keine anderen Maßnahmen werden ergriffen, da diese Methode nur auf Buttons o.ä. aufgerufen wird
+            die mit Sicherheit ein ToDo-Objekt hinterlegt haben.
+             */
+            throw new RuntimeException(e);
+        }
+
+        return null;
+    }
+
     @FXML
     public void createNewToDo(ActionEvent event) throws InvalidRepetitionsException {
-        log.info("Creating New To Do");
-        String name = tfName.getText();
-        int repetitions = getRepetitionsFromUI();
-        int interval = getIntervalFromUi();
-        Priority priority = getPriorityFromUI();
-        LocalDate date;
-        IToDo toDo;
-        String toDoListName;
 
-        if (name.isEmpty()) {
-            lError.setText("Fehler: Der Name darf nicht leer sein.");
-            tfName.requestFocus();
-            return; // Abbrechen, wenn der Name leer ist
+        try {
+            log.info("Creating New To Do");
+            String name = tfName.getText();
+            int repetitions = getRepetitionsFromUI();
+            int interval = getIntervalFromUi();
+            Priority priority = getPriorityFromUI();
+            LocalDate date;
+            IToDo toDo;
+            String toDoListName;
+
+            if (name.isEmpty()) {
+                lError.setText("Fehler: Der Name darf nicht leer sein.");
+                tfName.requestFocus();
+                return; // Abbrechen, wenn der Name leer ist
+            }
+
+            //Wird immer auf "Alle" Liste gespeichert, auch wenn keine Liste ausgewählt ist
+            if(cbListen.getValue()==null){
+                toDoListName= "Alle";
+            } else {
+                toDoListName = cbListen.getValue().toString();
+            }
+
+
+            date = dpDate.getValue();
+            //Entscheidung ob ToDo mit Datum oder ohne erstellt wird
+            if(date == null) {
+                toDo = ToDoFactory.createToDo(name, repetitions, priority, interval);
+            } else {
+                toDo = ToDoFactory.createToDoWithDueDate(name, repetitions, priority, date, interval);
+            }
+            //Hinzufügen des ToDos
+            manager.addToDoMap(toDoListName, toDo);
+            SceneSwitcher.getInstance().switchScene(SceneSwitcher.mainPage, "Startseite");
+        } catch (IllegalArgumentException e) {
+            log.warn("To-Do Creation terminated: Invalid Input.");
         }
-
-        //Wird immer auf "Alle" Liste gespeichert, auch wenn keine Liste ausgewählt ist
-        if(cbListen.getValue()==null){
-            toDoListName= "Alle";
-        } else {
-            toDoListName = cbListen.getValue().toString();
-        }
-
-
-
-        date = dpDate.getValue();
-        //Entscheidung ob ToDo mit Datum oder ohne erstellt wird
-        if(date == null) {
-            toDo = ToDoFactory.createToDo(name, repetitions, priority, interval);
-        } else {
-            toDo = ToDoFactory.createToDoWithDueDate(name, repetitions, priority, date, interval);
-        }
-        //Hinzufügen des ToDos
-        manager.addToDoMap(toDoListName, toDo);
-        SceneSwitcher.getInstance().switchScene(SceneSwitcher.mainPage, "Startseite");
     }
 
     @FXML
@@ -245,6 +276,38 @@ public class CreateToDoController {
     @FXML
     public void quit(ActionEvent event){
         SceneSwitcher.getInstance().switchScene(SceneSwitcher.mainPage, "Startseite");
+    }
+
+    @FXML
+    public void setDefaultsForEditedToDo(IToDo todo){
+        tfName.setText(todo.getName());
+        if(todo.getRepetitions()==1){
+            tbRep.setSelected(true);
+        } else {
+            tfRep.setText(Integer.toString(todo.getRepetitions()));
+            if(todo.getInterval()==1){
+                tbIntervalT.setSelected(true);
+            } else if(todo.getInterval()==7){
+                tbIntervalW.setSelected(true);
+            } else {
+                tfInterval.setText(Integer.toString(todo.getInterval()));
+            }
+        }
+        if(todo.getPriority()==Priority.LOW){
+            tbPrioL.setSelected(true);
+        } else if(todo.getPriority()==Priority.MEDIUM){
+            tbPrioM.setSelected(true);
+        } else if(todo.getPriority()==Priority.HIGH){
+            tbPrioH.setSelected(true);
+        } else {
+            tbPrioN.setSelected(true);
+        }
+
+        if(todo.getDueDate()==null || todo.getDueDate().isBefore(LocalDate.now())){
+            //empty
+        } else {
+            dpDate.setValue(todo.getDueDate());
+        }
     }
 
 

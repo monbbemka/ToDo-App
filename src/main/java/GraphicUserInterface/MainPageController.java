@@ -48,14 +48,11 @@ public class MainPageController {
 
     private Map<String, List<IToDo>> currentMap;
 
-    private static final Logger log = LogManager.getLogger(CreateToDoController.class);
+    private static final Logger log = LogManager.getLogger(MainPageController.class);
 
-    //ToDo: Vielleicht Anpassung bei ToDo-Bearbeitung nötig, damit dass bisherige Datum angezeigt wird
     public void initialize() {
 
         currentMap = manager.getMap();
-
-
 
         // Daten an die ComboBox binden
         cbListen.getItems().addAll(currentMap.keySet());
@@ -64,9 +61,6 @@ public class MainPageController {
         cbListen.setValue("Alle");
 
         chobSort.getItems().addAll("Priorität", "Fälligkeit");
-
-
-
 
     }
 
@@ -86,16 +80,21 @@ public class MainPageController {
     @FXML
     public void load(ActionEvent event) throws MalformedURLException {
         log.info("Loading");
+
+        // Vor dem Hinzufügen neuer Elemente alle bisherigen entfernen
+        vbToDoList.getChildren().clear();
+
         for(IToDo toDo : manager.getTodosByName(cbListen.getValue().toString())) {
             URL fxmlFileUrl = getClass().getClassLoader().getResource("singleToDo.fxml");
-            System.out.println(new File("src/main/resources/singleToDo.fxml"));
-            FXMLLoader fxmlLoader = new FXMLLoader(new File("src/main/resources/singleToDo.fxml").getAbsoluteFile().toURL());
+            FXMLLoader fxmlLoader = new FXMLLoader(fxmlFileUrl);
             Parent root;
             try {
                 root = fxmlLoader.load(); // hier war der Fehler: Objects.requireNonNull(fxmlFileUrl) hat zu (wahrscheinlich) mehrfachen laden geführt
                 SingleToDoController controller = fxmlLoader.getController();
                 controller.setToDo(toDo);
                 vbToDoList.getChildren().add(root);
+
+                root.setUserData(toDo);
 
             } catch (IOException e) {
                 throw new RuntimeException(e);

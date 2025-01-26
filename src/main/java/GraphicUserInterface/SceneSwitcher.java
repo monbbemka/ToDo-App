@@ -13,7 +13,7 @@ import java.util.Objects;
 
 public class SceneSwitcher {
 
-    private static final Logger log = LogManager.getLogger(CreateToDoFxml.class);
+    private static final Logger log = LogManager.getLogger(SceneSwitcher.class);
 
     private Stage primaryStage;
     private static SceneSwitcher instance;
@@ -42,6 +42,15 @@ public class SceneSwitcher {
             instance = new SceneSwitcher();
         }
         return instance;
+    }
+
+    public Scene getCurrentScene() {
+        if (primaryStage != null) {
+            return primaryStage.getScene();
+        } else {
+            log.warn("Primary stage is not set. Returning null.");
+            return null;
+        }
     }
 
     public void setPrimaryStage(Stage primaryStage) {

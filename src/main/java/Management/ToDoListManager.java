@@ -103,7 +103,7 @@ public class ToDoListManager extends RuntimeException{
 
        toDoList.add(todo); // Wird der gewünschten Kategorie hinzugefügt
        log.info("ToDo added to " + category);
-       if(!toDoList.equals("Alle")) {
+       if(!category.equals("Alle")) {
            allToDos.add(todo);// Wird der Liste aller ToDos hinzugefügt
            log.info("ToDo added to list of all ToDos");
        }
