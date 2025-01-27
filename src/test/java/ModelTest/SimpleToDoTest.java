@@ -182,7 +182,7 @@ public class SimpleToDoTest {
     @Test
     void testToString() {
         log.info("testToString");
-        String expected = "SimpleToDo{name='Test Task', dueDate=null, completed=false, priority=HIGH, interval=1, repetitions=1}";
+        String expected = "SimpleToDo {name='Test Task', dueDate=null, completed=false, priority=HIGH, interval=1, repetitions=1}";
         assertEquals(expected, simpleToDo.toString());
     }
 

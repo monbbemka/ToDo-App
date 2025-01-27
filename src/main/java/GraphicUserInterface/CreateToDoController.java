@@ -25,6 +25,9 @@ import java.util.Map;
 public class CreateToDoController {
 
     @FXML
+    private Button bQuit;
+
+    @FXML
     private Label lError;
 
     @FXML
@@ -180,30 +183,6 @@ public class CreateToDoController {
         return Priority.NEUTRAL; // Standardwert
     }
 
-    public IToDo getToDo(ActionEvent event){
-
-        try {
-            // Startpunkt ist Quelle des Ereignisses (z.B. Button)
-            Node node = (Node) event.getSource();
-
-            // Durchlaufe die Elternhierarchie, bis eine Komponente mit UserData gefunden wird
-            while (node != null) {
-                if (node.getUserData() instanceof IToDo) {
-                    return (IToDo) node.getUserData(); // ToDo-Objekt gefunden
-                }
-                node = node.getParent(); // Gehe zur übergeordneten Komponente
-            }
-        } catch (Exception e) {
-            log.error("No ToDo Object found");
-            /*
-            Keine anderen Maßnahmen werden ergriffen, da diese Methode nur auf Buttons o.ä. aufgerufen wird
-            die mit Sicherheit ein ToDo-Objekt hinterlegt haben.
-             */
-            throw new RuntimeException(e);
-        }
-
-        return null;
-    }
 
     @FXML
     public void createNewToDo(ActionEvent event) throws InvalidRepetitionsException {
@@ -243,7 +222,7 @@ public class CreateToDoController {
             manager.addToDoMap(toDoListName, toDo);
             SceneSwitcher.getInstance().switchScene(SceneSwitcher.mainPage, "Startseite");
         } catch (IllegalArgumentException e) {
-            log.warn("To-Do Creation terminated: Invalid Input.");
+            log.warn("To-Do Creation aborted: Invalid Input. Try again.");
         }
     }
 
@@ -308,6 +287,9 @@ public class CreateToDoController {
         } else {
             dpDate.setValue(todo.getDueDate());
         }
+
+        bQuit.setVisible(false);
+
     }
 
 

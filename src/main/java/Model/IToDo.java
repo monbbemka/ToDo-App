@@ -44,4 +44,6 @@ public interface IToDo {
     long getRemainingDays() throws InvalidDueDateException;
 
     String getType();
+
+    LocalDate getCreationDate();
 }

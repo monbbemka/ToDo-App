@@ -274,6 +274,49 @@ class ToDoListManagerTest {
     }
 
     @Test
+    public void testSortPriority() throws InvalidRepetitionsException {
+        IToDo highPrio = ToDoFactory.createToDo("Study", 3, Priority.HIGH, 1);
+        IToDo mediumPrio = ToDoFactory.createToDo("Clean", 1, Priority.MEDIUM, 1);
+        IToDo lowPrio = ToDoFactory.createToDo("Workout", 5, Priority.LOW, 4);
+        IToDo noPrio = ToDoFactory.createToDo("Shopping", 3, Priority.NEUTRAL, 1);
+
+        manager.addToDoMap("School", highPrio);
+        manager.addToDoMap("Home", mediumPrio);
+        manager.addToDoMap("Home", lowPrio);
+        manager.addToDoMap("Home", noPrio);
+
+        List<IToDo> todoList = manager.getTodosByName("Alle");
+        List<IToDo> sortedList = manager.sortPriority(todoList);
+
+        assertEquals(highPrio,sortedList.get(0) );
+        assertEquals(mediumPrio,sortedList.get(1) );
+        assertEquals(lowPrio,sortedList.get(2) );
+        assertEquals(noPrio,sortedList.get(3) );
+    }
+
+    @Test
+    public void testSortDueDate() throws InvalidRepetitionsException {
+        IToDo noDueDate = ToDoFactory.createToDo("Study", 3, Priority.HIGH, 1);
+        IToDo tomorrow = ToDoFactory.createToDoWithDueDate("Clean", 1, Priority.MEDIUM, LocalDate.now().plusDays(1),1);
+        IToDo today = ToDoFactory.createToDoWithDueDate("Workout", 5, Priority.LOW, LocalDate.now(), 4);
+        IToDo inTwoDays = ToDoFactory.createToDoWithDueDate("Shopping", 3, Priority.NEUTRAL, LocalDate.now().plusDays(2),1);
+
+        manager.addToDoMap("School", noDueDate);
+        manager.addToDoMap("Home", tomorrow);
+        manager.addToDoMap("Home", today);
+        manager.addToDoMap("Home", inTwoDays);
+
+        List<IToDo> todoList = manager.getTodosByName("Alle");
+        List<IToDo> sortedList = manager.sortDueDate(todoList);
+
+        assertEquals(today,sortedList.get(0) );
+        assertEquals(tomorrow,sortedList.get(1) );
+        assertEquals(inTwoDays,sortedList.get(2) );
+        assertEquals(noDueDate,sortedList.get(3) );
+    }
+
+
+    @Test
     void testReset() {
         manager.addToDoMap("Work", simpleTodo);
         manager.reset();

@@ -5,7 +5,7 @@ package Model;
  */
 public enum Priority {
 
-    LOW, MEDIUM, HIGH, NEUTRAL;
+    NEUTRAL, LOW, MEDIUM, HIGH;
 
 
 }

@@ -12,7 +12,7 @@
         <Label>Ausgewählte Liste: </Label>
         <ComboBox fx:id="cbListen" />
         <Label>Sortieren nach:</Label>
-        <ChoiceBox fx:id="chobSort" prefWidth="150.0" />
+        <ChoiceBox fx:id="chobSort" prefWidth="150.0" onAction="#sort" />
     </HBox>
 
 

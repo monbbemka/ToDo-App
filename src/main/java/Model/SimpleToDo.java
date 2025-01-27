@@ -20,6 +20,7 @@ class SimpleToDo implements IToDo{
     private Priority priority;
     private int interval;
     private int repetitions;
+    private LocalDate creationDate;
 
     private static final Logger log = LogManager.getLogger(SimpleToDo.class);
 
@@ -38,6 +39,7 @@ class SimpleToDo implements IToDo{
         completed=false;
         this.repetitions=1;
         this.interval=1;
+        this.creationDate=LocalDate.now();
     }
 
     /**
@@ -84,6 +86,11 @@ class SimpleToDo implements IToDo{
     @Override
     public boolean isCompleted(){
         return completed;
+    }
+
+    @Override
+    public LocalDate getCreationDate(){
+        return creationDate;
     }
 
     /**
@@ -211,7 +218,7 @@ class SimpleToDo implements IToDo{
      */
     @Override
     public String toString() {
-        return "SimpleToDo{" +
+        return getType() + " {" +
                 "name='" + name + '\'' +
                 ", dueDate=" + dueDate +
                 ", completed=" + completed +

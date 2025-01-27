@@ -44,6 +44,8 @@ public class MainPageController {
     @FXML
     private VBox vbToDoList;
 
+    private List<IToDo> sortedList;
+
     private ToDoListManager manager = ToDoListManager.getInstance();
 
     private Map<String, List<IToDo>> currentMap;
@@ -81,10 +83,17 @@ public class MainPageController {
     public void load(ActionEvent event) throws MalformedURLException {
         log.info("Loading");
 
+        List<IToDo> listToShow;
         // Vor dem Hinzufügen neuer Elemente alle bisherigen entfernen
         vbToDoList.getChildren().clear();
 
-        for(IToDo toDo : manager.getTodosByName(cbListen.getValue().toString())) {
+        if(chobSort.getValue()!= null){
+            sort(event);
+            listToShow = sortedList;
+        } else {
+            listToShow = manager.getTodosByName(cbListen.getValue().toString());
+        }
+        for(IToDo toDo : listToShow) {
             URL fxmlFileUrl = getClass().getClassLoader().getResource("singleToDo.fxml");
             FXMLLoader fxmlLoader = new FXMLLoader(fxmlFileUrl);
             Parent root;
@@ -104,6 +113,17 @@ public class MainPageController {
         }
     }
 
+    @FXML
+    public void sort(ActionEvent event){
+
+        if(chobSort.getValue().toString().equals("Priorität")){
+            sortedList = manager.sortPriority(manager.getTodosByName(cbListen.getValue().toString()));
+        }
+        if(chobSort.getValue().toString().equals("Fälligkeit")){
+           sortedList = manager.sortDueDate(manager.getTodosByName(cbListen.getValue().toString()));
+        }
+
+    }
 
 
 
