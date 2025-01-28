@@ -124,7 +124,7 @@ public class SingleToDoController {
             //SceneSwitcher.getInstance().switchScene(, "ToDo bearbeiten");
             Stage stage = new Stage();
             stage.setTitle("ToDo bearbeiten");
-            stage.setScene(new Scene(root));
+            stage.setScene(new Scene(root, 800, 600));
             stage.show();
             ToDoListManager.getInstance().removeToDo(toDo);
         } catch (IOException e) {

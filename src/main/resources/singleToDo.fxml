@@ -10,9 +10,10 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
 
-    <HBox prefHeight="30.0" prefWidth="606.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="GraphicUserInterface.SingleToDoController">
+<?import javafx.stage.Screen?>
+<HBox prefHeight="30.0" prefWidth="${screen.visualBounds.width}" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="GraphicUserInterface.SingleToDoController">
       <children>
-         <GridPane prefHeight="30.0" prefWidth="606.0">
+         <GridPane prefHeight="30.0" prefWidth="${screen.visualBounds.width}">
            <columnConstraints>
              <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="200.0" />
                <ColumnConstraints halignment="RIGHT" hgrow="SOMETIMES" minWidth="10.0" prefWidth="10.0" />
@@ -31,5 +32,10 @@
                <Button fx:id="bEdit" mnemonicParsing="false" text="Ändern" GridPane.columnIndex="3" onAction="#editToDo"/>
             </children>
          </GridPane>
-      </children></HBox>
+      </children>
+
+    <fx:define>
+        <Screen fx:factory="getPrimary" fx:id="screen" />
+    </fx:define>
+</HBox>
 
