@@ -36,7 +36,7 @@ public class MainPageFxml extends Application {
     public static void main(String[] args) throws InterruptedException {
         log.info("Starting application");
 
-        Thread reminderThread = new Thread(new ToDoReminderThread("Erledige dein Aufgaben!"));
+        Thread reminderThread = new Thread(new ToDoReminderThread("Erledige deine Aufgaben!"));
 
         reminderThread.start();
 

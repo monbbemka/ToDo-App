@@ -54,6 +54,10 @@ public class SingleToDoController {
             case LOW -> ciPriority.setFill(Color.rgb(188,247,121));
             case NEUTRAL -> ciPriority.setVisible(false);
         }
+
+        if(toDo.isCompleted()){
+            cbToDo.setSelected(true);
+        }
         try {
             lRemainingDays.setText("Tage übrig: " + Long.toString(toDo.getRemainingDays()));
         } catch (InvalidDueDateException e) {
@@ -97,11 +101,11 @@ public class SingleToDoController {
     public void clickToDoCheckBox(ActionEvent event){
        IToDo toDo = getToDo(event);
 
-        if(!cbToDo.isSelected()){
+        if(cbToDo.isSelected()){
             ToDoListManager.getInstance().completeTodo(toDo);
         }
 
-        if(cbToDo.isSelected()){
+        if(!cbToDo.isSelected()){
             ToDoListManager.getInstance().uncompleteTodo(toDo);
         }
 

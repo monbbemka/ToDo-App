@@ -21,6 +21,7 @@ class SimpleToDo implements IToDo{
     private int interval;
     private int repetitions;
     private LocalDate creationDate;
+    private int repeatedTimes;
 
     private static final Logger log = LogManager.getLogger(SimpleToDo.class);
 
@@ -40,6 +41,7 @@ class SimpleToDo implements IToDo{
         this.repetitions=1;
         this.interval=1;
         this.creationDate=LocalDate.now();
+        repeatedTimes=1;
     }
 
     /**
@@ -91,6 +93,20 @@ class SimpleToDo implements IToDo{
     @Override
     public LocalDate getCreationDate(){
         return creationDate;
+    }
+
+    @Override
+    public int getRepeatedTimes(){
+        return repeatedTimes;
+    }
+
+    @Override
+    public void setRepeatedTimes(int repeatedTimes){
+        if(repetitions == 1) {
+            this.repeatedTimes = 1;
+        } else {
+            this.repeatedTimes = repeatedTimes;
+        }
     }
 
     /**

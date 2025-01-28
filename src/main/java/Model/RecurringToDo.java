@@ -9,6 +9,7 @@ import java.time.temporal.ChronoUnit;
 
 class RecurringToDo extends SimpleToDo{
 
+
     private static final Logger log = LogManager.getLogger(RecurringToDo.class);
 
     /**

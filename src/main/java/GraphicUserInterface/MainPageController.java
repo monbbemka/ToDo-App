@@ -87,6 +87,7 @@ public class MainPageController {
         // Vor dem Hinzufügen neuer Elemente alle bisherigen entfernen
         vbToDoList.getChildren().clear();
 
+
         if(chobSort.getValue()!= null){
             sort(event);
             listToShow = sortedList;
@@ -108,8 +109,6 @@ public class MainPageController {
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
-
-
         }
     }
 
@@ -124,8 +123,4 @@ public class MainPageController {
         }
 
     }
-
-
-
-
 }

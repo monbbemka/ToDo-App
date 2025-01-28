@@ -74,7 +74,8 @@ public class ToDoListManager extends RuntimeException {
         recurringToDoGenerator.scheduleAtFixedRate(() -> {
             getRecurringToDos().stream()
                     .filter(recurringToDo -> {
-                        return recurringToDo.getCreationDate().plusDays(recurringToDo.getInterval()).isEqual(LocalDate.now());
+
+                        return recurringToDo.getCreationDate().plusDays((recurringToDo.getInterval())*recurringToDo.getRepeatedTimes()).isEqual(LocalDate.now());
                     })
                     .forEach(recurringToDo -> {
                         recurringToDo.uncomplete();
@@ -83,8 +84,9 @@ public class ToDoListManager extends RuntimeException {
                         } catch (InvalidRepetitionsException e) {
                             throw new RuntimeException(e);
                         }
+                        recurringToDo.setRepeatedTimes(recurringToDo.getRepeatedTimes()+1);
                         if (recurringToDo.getDueDate() != null) {
-                            recurringToDo.setDueDate(recurringToDo.getDueDate().plusDays(recurringToDo.getInterval()));
+                            recurringToDo.setDueDate(recurringToDo.getDueDate().plusDays((recurringToDo.getInterval())*recurringToDo.getRepeatedTimes()));
                         }
                     });
         }, 0, 1, TimeUnit.DAYS);

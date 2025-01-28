@@ -46,4 +46,8 @@ public interface IToDo {
     String getType();
 
     LocalDate getCreationDate();
+
+    int getRepeatedTimes();
+
+    void setRepeatedTimes(int repeatedTimes);
 }
