@@ -102,7 +102,7 @@ public class CreateToDoController {
                         // Vergangene Daten deaktivieren
                         if (item.isBefore(LocalDate.now())) {
                             setDisable(true); //nicht auswählbar
-                            setStyle("-fx-background-color: #FFDE4D;"); // Gelb eingefärbt
+                            setStyle("-fx-background-color: #d328a3;"); // Gelb eingefärbt
                         }
                     }
                 };

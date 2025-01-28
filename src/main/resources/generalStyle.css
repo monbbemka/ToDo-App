@@ -1,0 +1,77 @@
+.root{
+    -fx-background-color: #faf3e4;
+    -fx-font: 16px "Serif";
+}
+
+.choice-box ,.combo-box{
+    -fx-background-color: #f4c4e7;
+}
+
+.cell > .combo-box{
+    -fx-background-color: #f4c4e7;
+    -fx-border-color: #f19bda;
+}
+
+.scroll-pane > .viewport{
+    -fx-background-color: transparent;
+}
+.scroll-pane{
+    -fx-background-color: #faf3e4;
+}
+
+.scroll-bar{
+    -fx-background-color: #f633c0;
+}
+
+
+.button{
+    -fx-background-color: rgb(241, 159, 218);
+    -fx-background-radius: 50;
+    -fx-font: 16px "Serif" ;
+}
+.button:hover{
+    -fx-background-color: rgb(211, 40, 163);
+}
+
+.accordion{
+    -fx-background-color: rgb(244, 196, 231);
+
+}
+
+.text-field{
+    -fx-font: 16px "Serif" ;
+    -fx-background-color: rgba(244, 214, 239, 0.53);
+    -fx-border-color: rgba(230, 130, 207, 0.53);
+}
+
+#vbToDoList{
+    -fx-background-color: #fae8f5;
+}
+
+#hbsingle{
+    -fx-border-color: rgba(248, 201, 239, 0.53);
+}
+
+.toggle-button{
+    -fx-background-color: #f4c6e8;
+    -fx-border-color: rgba(230, 130, 207, 0.53);
+}
+
+.toggle-button:selected{
+    -fx-background-color: #f633c0;
+}
+
+.toggle-button:hover{
+    -fx-background-color: #f362ca;
+}
+
+.accordion{
+      -fx-background-color: #f4c6e8;
+      -fx-border-color: rgba(230, 130, 207, 0.53);
+  }
+
+.accordion > .viewport{
+    -fx-background-color: transparent;
+}
+
+

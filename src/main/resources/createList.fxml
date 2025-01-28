@@ -12,7 +12,7 @@
       fx:controller="GraphicUserInterface.CreateListController"
       prefHeight="400.0" prefWidth="600.0">
     <stylesheets>
-        <URL value="@createListStyle.css" />
+        <URL value="@generalStyle.css" />
     </stylesheets>
 
     <HBox>

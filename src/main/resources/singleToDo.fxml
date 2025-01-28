@@ -11,8 +11,11 @@
 <?import javafx.scene.shape.Circle?>
 
 <?import javafx.stage.Screen?>
-<HBox prefHeight="30.0" prefWidth="${screen.visualBounds.width}" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="GraphicUserInterface.SingleToDoController">
-      <children>
+<?import java.net.URL?>
+<HBox fx:id="hbsingle" prefHeight="30.0" prefWidth="${screen.visualBounds.width}" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="GraphicUserInterface.SingleToDoController">
+    <stylesheets>
+        <URL value="@generalStyle.css" />
+    </stylesheets><children>
          <GridPane prefHeight="30.0" prefWidth="${screen.visualBounds.width}">
            <columnConstraints>
              <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="200.0" />

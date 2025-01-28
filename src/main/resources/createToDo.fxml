@@ -17,7 +17,7 @@
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="GraphicUserInterface.CreateToDoController">
     <stylesheets>
-        <URL value="@createToDoStyle.css" />
+        <URL value="@generalStyle.css" />
     </stylesheets>
 
 
