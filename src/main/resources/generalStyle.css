@@ -29,7 +29,19 @@
     -fx-background-radius: 50;
     -fx-font: 16px "Serif" ;
 }
-.button:hover{
+
+#tbDone{
+    -fx-background-color: rgb(241, 159, 218);
+    -fx-background-radius: 50;
+    -fx-font: 16px "Serif" ;
+    -fx-border-color: transparent;
+}
+
+#tbDone:selected{
+    -fx-background-color: rgb(211, 40, 163);
+}
+
+.button:hover, #tbDone:hover{
     -fx-background-color: rgb(211, 40, 163);
 }
 

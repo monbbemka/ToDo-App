@@ -92,7 +92,9 @@ public class MainPageController {
             sort(event);
             listToShow = sortedList;
         } else {
+            //SD start
             listToShow = manager.getTodosByName(cbListen.getValue().toString());
+            //SD end
         }
         for(IToDo toDo : listToShow) {
             URL fxmlFileUrl = getClass().getClassLoader().getResource("singleToDo.fxml");

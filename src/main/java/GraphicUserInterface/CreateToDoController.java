@@ -67,7 +67,7 @@ public class CreateToDoController {
     private ToggleButton tbPrioH;
 
     @FXML
-    private Button bDone;
+    private ToggleButton tbDone;
 
     @FXML
     private TitledPane tpIndividualRepetitions;
@@ -220,6 +220,7 @@ public class CreateToDoController {
             }
             //Hinzufügen des ToDos
             manager.addToDoMap(toDoListName, toDo);
+            tbDone.setSelected(true);
             SceneSwitcher.getInstance().switchScene(SceneSwitcher.mainPage, "Startseite");
         } catch (IllegalArgumentException e) {
             log.warn("To-Do Creation aborted: Invalid Input. Try again.");

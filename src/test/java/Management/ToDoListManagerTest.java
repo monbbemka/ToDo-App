@@ -132,19 +132,19 @@ class ToDoListManagerTest {
     }
 
     @Test
-    void testCompleteTodo() {
+    void testCompleteToDo() {
         log.info("testCompleteTodo");
         manager.addToDoMap("Work", simpleTodo);
-        manager.completeTodo(simpleTodo);
+        manager.completeToDo(simpleTodo);
 
         assertTrue(simpleTodo.isCompleted());
     }
 
     @Test
-    void testUncompleteTodo() {
+    void testUncompleteToDo() {
         log.info("testUncompleteTodo");
         manager.addToDoMap("Work", simpleTodo);
-        manager.uncompleteTodo(simpleTodo);
+        manager.uncompleteToDo(simpleTodo);
 
         assertFalse(simpleTodo.isCompleted());
     }

@@ -10,7 +10,6 @@ import org.apache.logging.log4j.Logger;
 
 import java.time.LocalDate;
 import java.util.*;
-import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
@@ -72,10 +71,14 @@ public class ToDoListManager extends RuntimeException {
     private void uncheckRecurringToDos() {
         recurringToDoGenerator = Executors.newScheduledThreadPool(1);
         recurringToDoGenerator.scheduleAtFixedRate(() -> {
-            getRecurringToDos().stream()
+            log.info("Going through recurring ToDos");
+            getRecurringToDos().parallelStream()
                     .filter(recurringToDo -> {
-
-                        return recurringToDo.getCreationDate().plusDays((recurringToDo.getInterval())*recurringToDo.getRepeatedTimes()).isEqual(LocalDate.now());
+                        if(recurringToDo.getDueDate()!=null){
+                            return recurringToDo.getRemainingDays()==0;
+                        } else {
+                            return recurringToDo.getCreationDate().plusDays(recurringToDo.getInterval()*recurringToDo.getRepeatedTimes()).isEqual(LocalDate.now());
+                        }
                     })
                     .forEach(recurringToDo -> {
                         recurringToDo.uncomplete();
@@ -201,7 +204,7 @@ public class ToDoListManager extends RuntimeException {
      *
      * @param todo ToDo, dass erledigt wurde
      */
-    public void completeTodo(IToDo todo) {
+    public void completeToDo(IToDo todo) {
         todo.complete();
     }
 
@@ -210,7 +213,7 @@ public class ToDoListManager extends RuntimeException {
      *
      * @param todo ToDo, dass nicht erledigt wurde
      */
-    public void uncompleteTodo(IToDo todo) {
+    public void uncompleteToDo(IToDo todo) {
         todo.uncomplete();
     }
 

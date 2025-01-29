@@ -1,10 +1,8 @@
 package GraphicUserInterface;
 
 import Exceptions.InvalidDueDateException;
-import Exceptions.InvalidRepetitionsException;
 import Management.ToDoListManager;
 import Model.IToDo;
-import Model.ToDoFactory;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
@@ -43,6 +41,8 @@ public class SingleToDoController {
     private Button bEdit;
 
     private IToDo currentToDo;
+
+    private ToDoListManager manager = ToDoListManager.getInstance();
 
     private static final Logger log = LogManager.getLogger(SingleToDoController.class);
 
@@ -95,18 +95,18 @@ public class SingleToDoController {
 
     public void removeToDo(ActionEvent event){
         IToDo toDo = getToDo(event);
-        ToDoListManager.getInstance().removeToDo(toDo);
+        manager.removeToDo(toDo);
     }
 
     public void clickToDoCheckBox(ActionEvent event){
        IToDo toDo = getToDo(event);
 
         if(cbToDo.isSelected()){
-            ToDoListManager.getInstance().completeTodo(toDo);
-        }
-
-        if(!cbToDo.isSelected()){
-            ToDoListManager.getInstance().uncompleteTodo(toDo);
+            //SD start
+            manager.completeToDo(toDo);
+            //SD end
+        } else {
+            manager.uncompleteToDo(toDo);
         }
 
     }
@@ -126,7 +126,7 @@ public class SingleToDoController {
             stage.setTitle("ToDo bearbeiten");
             stage.setScene(new Scene(root, 800, 600));
             stage.show();
-            ToDoListManager.getInstance().removeToDo(toDo);
+           manager.removeToDo(toDo);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
