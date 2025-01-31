@@ -36,7 +36,7 @@
 
     <HBox>
         <ToggleButton fx:id="tbRep" text="Keine" onAction="#deselectAccordion"> </ToggleButton>
-        <Accordion >
+        <Accordion prefWidth="500">
             <panes>
                 <TitledPane animated="false" text="Individuell" onMouseClicked="#deselectButton" fx:id="tpIndividualRepetitions" >
 
@@ -52,7 +52,7 @@
                         </fx:define>
                         <ToggleButton fx:id="tbIntervalT" text="Täglich" toggleGroup="$interval" onAction="#deselectAccordion" > </ToggleButton>
                         <ToggleButton fx:id="tbIntervalW" text="Wöchentlich" toggleGroup="$interval" onAction="#deselectAccordion" > </ToggleButton>
-                        <Accordion >
+                        <Accordion prefWidth="300">
                             <panes>
                                 <TitledPane animated="false" text="Individuell" onMouseClicked="#deselectButton" fx:id="tpIndividualIntervall">
                                     <HBox fx:id="hbIntervalI">

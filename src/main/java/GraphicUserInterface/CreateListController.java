@@ -14,20 +14,26 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Diese Klasse enthält alle Methoden, die auf der CreateList-Seite ausgelöst werden.
+ */
 public class CreateListController {
 
     @FXML
     private TextField tfName;
 
-    @FXML
-    private Button bDone;
 
     @FXML
     private Label lError;
+
     private ToDoListManager manager = ToDoListManager.getInstance();
 
     private static final Logger log = LogManager.getLogger(CreateToDoController.class);
 
+    /**
+     * Diese Methode fügt eine neue Liste zur Map hinzu, mit dem Key der im Textfeld angegeben wird.
+     * @param event Das auslösende Event, hier der Klick auf den Fertig-Button.
+     */
     @FXML
     public void createList(ActionEvent event){
         String name = tfName.getText();
@@ -42,6 +48,10 @@ public class CreateListController {
         SceneSwitcher.getInstance().switchScene(SceneSwitcher.mainPage, "Startseite");
     }
 
+    /**
+     * Wechselt zurück auf die Startseite.
+     * @param event Das auslösende Event, hier der Klick auf den Zurück-Knopf.
+     */
     @FXML
     public void quit(ActionEvent event){
         SceneSwitcher.getInstance().switchScene(SceneSwitcher.mainPage, "Startseite");

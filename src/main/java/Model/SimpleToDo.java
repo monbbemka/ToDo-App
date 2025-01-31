@@ -26,7 +26,8 @@ class SimpleToDo implements IToDo{
     private static final Logger log = LogManager.getLogger(SimpleToDo.class);
 
     /**
-     * Konstruktor von SimpleToDo ohne DueDate. Repetitions und Interval werden auf 1 gesetzt.
+     * Konstruktor von SimpleToDo ohne DueDate. Repetitions, repeatedTimes und interval werden auf 1 gesetzt.
+     * CreationDate wird auf das heutige Datum gesetzt.
      * @param name Name des ToDos
      * @param priority Priorität des ToDos
      */
@@ -45,7 +46,8 @@ class SimpleToDo implements IToDo{
     }
 
     /**
-     * Konstruktor von SimpleToDo mit DueDate. Repetitions und Interval werden auf 1 gesetzt.
+     * Konstruktor von SimpleToDo mit DueDate. Repetitions, repeatedTimes und interval werden auf 1 gesetzt.
+     * CreationDate wird auf das heutige Datum gesetzt.
      * @param name Name des ToDos
      * @param priority Priorität des ToDos
      * @param dueDate Fälligkeitsdatum des ToDos
@@ -61,10 +63,12 @@ class SimpleToDo implements IToDo{
         this.repetitions=1;
         this.dueDate=dueDate;
         this.interval=1;
+        this.repeatedTimes=1;
+        this.creationDate=LocalDate.now();
     }
 
     /**
-     * Gibt den Name des ToDos zurück.
+     * Gibt den Namen des ToDos zurück.
      * @return name
      */
     @Override
@@ -83,28 +87,44 @@ class SimpleToDo implements IToDo{
 
     /**
      * Gibt zurück, ob ein ToDo schon erledigt wurde oder nicht.
-     * @return completed, wahr wenn es schon erledigt wurde, falsch wenn nicht
+     * @return completed, Wahr, wenn es schon erledigt wurde, falsch, wenn nicht
      */
     @Override
     public boolean isCompleted(){
         return completed;
     }
 
+    /**
+     * Gibt das Datum zurück, an dem das ToDo erstellt wurde.
+     * @return creationDate, das Erstellungsdatum
+     */
     @Override
     public LocalDate getCreationDate(){
         return creationDate;
     }
 
+    /**
+     * Gibt zurück, wie oft ein ToDo schon wiederholt wurde.
+     * @return repeatedTimes, die Anzahl an Wiederholungen.
+     */
     @Override
     public int getRepeatedTimes(){
         return repeatedTimes;
     }
 
+
+    /**
+     * Setzt die wie oft ein ToDo schon wiederholt wurde, wenn es ein SimpleToDo ist
+     * kann repeatedTimes nichts anderes als 1 sein.
+     * @param repeatedTimes Wie oft das ToDo schon wiederholt wurde.
+     */
     @Override
     public void setRepeatedTimes(int repeatedTimes){
         if(repetitions == 1) {
+            log.warn("RepeatedTimes stays 1, because SimpleToDo cannot be repeated.");
             this.repeatedTimes = 1;
         } else {
+            log.info("Update repeated times to " + repeatedTimes);
             this.repeatedTimes = repeatedTimes;
         }
     }
@@ -177,9 +197,9 @@ class SimpleToDo implements IToDo{
     }
 
     /**
-     * Legt den Intervall eines ToDos fest.
-     * Der Intervall muss größer als 1 sein.
-     * Wenn es sich um ein SimpleToDo handelt, wird der Intervall nicht verändert.
+     * Legt das Intervall eines ToDos fest.
+     * Das Intervall muss größer als 1 sein.
+     * Wenn es sich um ein SimpleToDo handelt, wird das Intervall nicht verändert.
      * @param interval Neues Intervall.
      * @throws IllegalArgumentException Wird geworfen, wenn interval < 1
      */
@@ -199,7 +219,7 @@ class SimpleToDo implements IToDo{
     }
 
     /**
-     * Gibt den Intervall eines ToDos zurück.
+     * Gibt das Intervall eines ToDos zurück.
      * @return interval
      */
     @Override
@@ -211,7 +231,7 @@ class SimpleToDo implements IToDo{
      * Legt die Wiederholungsanzahl eines ToDos fest.
      * Wird nur durch die updateRepetitions-Methode in ToDoListManager aufgerufen, damit die Logik von SimpleToDos
      * und RecurringToDos nicht verletzt wird und SimpleToDos zu RecurringToDos werden, wenn die Wiederholungen
-     * größer als 1 sind und anders herum. Die Methode sollte nicht außerhalb von der oben erwähnten Methode
+     * größer als 1 sind und andersherum. Die Methode sollte nicht außerhalb von der oben erwähnten Methode
      * genutzt werden.
      *
      * @param repetitions Neue Wiederholungsanzahl.
@@ -241,31 +261,35 @@ class SimpleToDo implements IToDo{
                 ", priority=" + priority +
                 ", interval=" + interval +
                 ", repetitions=" + repetitions +
+                ", repeatedTimes=" + repeatedTimes +
+                ", creationDate=" + creationDate +
                 '}';
     }
 
     /**
      * Überprüft, ob zwei ToDos gleich sind.
-     * Zwei ToDos sind gleich wenn sie die selbe Klasse haben und alle Attribute der beiden ToDos
+     * Zwei ToDos sind gleich, wenn sie dieselbe Klasse haben und alle Attribute der beiden ToDos
      * dieselben Werte haben.
      * @param toDo ToDo das mit dem anderen verglichen werden soll.
-     * @return true, wenn sie gleich sind und false, wenn nicht
+     * @return true, wenn sie gleich sind und false, wenn nicht.
      */
     @Override
     public boolean equals(IToDo toDo) {
         if (this == toDo) return true;
         if (toDo == null || getClass() != toDo.getClass()) return false;
         SimpleToDo that = (SimpleToDo) toDo;
-        return completed == that.completed && interval == that.interval && repetitions == that.repetitions && Objects.equals(name, that.name) && Objects.equals(dueDate, that.dueDate) && priority == that.priority;
+        return completed == that.completed && interval == that.interval && repetitions == that.repetitions &&
+                Objects.equals(name, that.name) && Objects.equals(dueDate, that.dueDate) &&
+                priority == that.priority && Objects.equals(creationDate, that.creationDate) && repeatedTimes == that.repeatedTimes;
     }
 
     /**
      * Gibt den HashCode eines ToDo-Objektes zurück, abhängig von dessen Attributwerten.
-     * @return den HashCode
+     * @return den HashCode.
      */
     @Override
     public int hashCode() {
-        return Objects.hash(name, dueDate, completed, priority, interval, repetitions);
+        return Objects.hash(name, dueDate, completed, priority, interval, repetitions, creationDate, repeatedTimes);
     }
 
     /**

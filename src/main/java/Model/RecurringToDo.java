@@ -43,24 +43,6 @@ class RecurringToDo extends SimpleToDo{
         this.setInterval(interval);
     }
 
-    //Noch kein Kommentar, da Methode wahrscheinlich wegfällt, sobald Logik in Main Klasse implementiert wurde.
-    @Override
-    public long getRemainingDays() throws InvalidDueDateException {
-        if (getDueDate() == null) {
-            log.error("No due date set");
-            throw new InvalidDueDateException("No due date set.");
-        }
-        LocalDate today = LocalDate.now(); // Heutiges Datum
-
-        for(int repetition=0; repetition<getRepetitions(); repetition++){
-            LocalDate nextDueDate = getDueDate().plusDays(getInterval()*repetition);
-            if(today.isBefore(nextDueDate)|| today.isEqual(nextDueDate)){
-                return ChronoUnit.DAYS.between(today, getDueDate().plusDays(getInterval()*repetition));
-            }
-        }
-        log.error("No future due dates available");
-        throw new InvalidDueDateException("No future due dates available.");
-    }
 
     /**
      * Gibt den Typ bzw. die Klasse eines ToDos als String zurück.
@@ -70,6 +52,7 @@ class RecurringToDo extends SimpleToDo{
     public String getType(){
         return "RecurringToDo";
     }
+
 
 
 }

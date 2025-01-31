@@ -20,9 +20,11 @@ import java.util.Objects;
 
 import static javafx.application.Application.launch;
 
+/**
+ * Die Klasse MainPageFxml ist die Hauptklasse und lädt die Startseite unserer Anwendung und startet einen
+ * ToDoReminderThread.
+ */
 public class MainPageFxml extends Application {
-
-
 
     private static final Logger log = LogManager.getLogger(GraphicUserInterface.MainPageFxml.class);
 
@@ -36,10 +38,13 @@ public class MainPageFxml extends Application {
     public static void main(String[] args) throws InterruptedException {
         log.info("Starting application");
 
+        //Neuer Thread
         Thread reminderThread = new Thread(new ToDoReminderThread("Erledige deine Aufgaben!"));
 
+        //Starten des Threads
         reminderThread.start();
 
+        //Starten der Anwendung
         launch(args);
 
 

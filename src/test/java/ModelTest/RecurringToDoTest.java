@@ -55,24 +55,10 @@ public class RecurringToDoTest {
         assertEquals(5, recurringToDoWithDueDate.getRemainingDays());
     }
 
-    /*
-    ToDo: Nachfragen da immer exception der Factory geworfen wird, nicht von getRemainingDays bzw entfernen wenn die Methode
-    durch scheduled Timer wegfällt
-     */
-    @Disabled
-    void testGetRemainingDaysWithAllDatesInPast() throws InvalidRepetitionsException, InvalidDueDateException {
-        log.info("testGetRemainingDaysWithAllDatesInPast");
-        LocalDate dueDate = LocalDate.now().minusDays(15);
-        IToDo recurringToDo = ToDoFactory.createToDoWithDueDate("Test Task",3, Priority.MEDIUM, dueDate, 5);
-
-        assertThrows(InvalidDueDateException.class, recurringToDo::getRemainingDays);
-    }
-
-    @Disabled
+    @Test
     void testGetRemainingDaysThrowsExceptionForNoDueDate() throws InvalidRepetitionsException, InvalidDueDateException {
         log.info("testGetRemainingDaysThrowsExceptionForNoDueDate");
-        IToDo recurringToDo = ToDoFactory.createToDoWithDueDate("Test Task",3, Priority.MEDIUM,null, 7);
-        assertThrows(InvalidDueDateException.class, recurringToDo::getRemainingDays);
+        assertThrows(InvalidDueDateException.class, recurringToDoWithoutDueDate::getRemainingDays);
     }
 
     @Test
@@ -109,6 +95,18 @@ public class RecurringToDoTest {
     void testConstructorWithNegativeInterval() {
         log.info("testConstructorWithNegativeIntervalException");
        assertThrows(IllegalArgumentException.class, () -> ToDoFactory.createToDo("Invalid Task",3, Priority.HIGH, -3));
+    }
+
+    @Test
+    void testSetRepeatedTimes(){
+        log.info("testSetRepeatedTimes");
+        recurringToDoWithoutDueDate.setRepeatedTimes(5);
+        assertEquals(5, recurringToDoWithoutDueDate.getRepeatedTimes());
+    }
+
+    @Test
+    void testEquals(){
+        assertFalse(recurringToDoWithDueDate.equals(recurringToDoWithoutDueDate));
     }
 
 }

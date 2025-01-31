@@ -1,6 +1,6 @@
 .root{
     -fx-background-color: #faf3e4;
-    -fx-font: 16px "Serif";
+    -fx-font: 14px "Serif";
 }
 
 .choice-box ,.combo-box{
@@ -27,13 +27,13 @@
 .button{
     -fx-background-color: rgb(241, 159, 218);
     -fx-background-radius: 50;
-    -fx-font: 16px "Serif" ;
+    -fx-font: 14px "Serif" ;
 }
 
 #tbDone{
     -fx-background-color: rgb(241, 159, 218);
     -fx-background-radius: 50;
-    -fx-font: 16px "Serif" ;
+    -fx-font: 14px "Serif" ;
     -fx-border-color: transparent;
 }
 
@@ -51,7 +51,7 @@
 }
 
 .text-field{
-    -fx-font: 16px "Serif" ;
+    -fx-font: 14px "Serif" ;
     -fx-background-color: rgba(244, 214, 239, 0.53);
     -fx-border-color: rgba(230, 130, 207, 0.53);
 }

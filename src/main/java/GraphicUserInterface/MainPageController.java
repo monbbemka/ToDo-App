@@ -3,7 +3,6 @@ package GraphicUserInterface;
 import Management.ToDoListManager;
 import Model.IToDo;
 import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -11,32 +10,20 @@ import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
-import javafx.event.EventType;
-import javafx.scene.Scene;
 
-
-import java.io.File;
 import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URL;
-import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 
-
+/**
+ * Diese Klasse enthält alle Methoden die auf der Mainpage (mainPage.fxml) ausgelöst werden.
+ */
 public class MainPageController {
 
     @FXML
     private ComboBox cbListen;
-
-    @FXML
-    private Button bAddToDo;
-
-    @FXML
-    private Button bAddList;
 
     @FXML
     private ChoiceBox chobSort;
@@ -53,7 +40,7 @@ public class MainPageController {
     private static final Logger log = LogManager.getLogger(MainPageController.class);
 
     public void initialize() {
-
+        log.info("Initialize MainPageController");
         currentMap = manager.getMap();
 
         // Daten an die ComboBox binden
@@ -62,10 +49,15 @@ public class MainPageController {
         // Standardwert setzen
         cbListen.setValue("Alle");
 
+        //Werte für die Sortiermöglichkeiten hinzufügen
         chobSort.getItems().addAll("Priorität", "Fälligkeit");
 
     }
 
+    /**
+     * Diese Methode leitet auf die CreateToDo-Seite weiter
+     * @param event Klick auf den Button "Neues ToDo" (id=bAddToDo).
+     */
     @FXML
     public void createToDo(ActionEvent event) {
         log.info("Creating ToDo");
@@ -73,12 +65,26 @@ public class MainPageController {
     }
 
 
+    /**
+     * Diese Methode leitet auf die CreateList-Seite weiter
+     * @param event Klick auf den Button "Neue Liste" (id=bAddList).
+     */
     @FXML
     public void createList(ActionEvent event) {
         log.info("Creating List");
         SceneSwitcher.getInstance().switchScene(SceneSwitcher.createListPage, "Liste erstellen");
     }
 
+    /**
+     * Lädt die ToDo-Elemente und zeigt sie in der Benutzeroberfläche an.
+     * Die Methode überprüft zunächst, ob eine Sortierung ausgewählt wurde. Falls ja,
+     * werden die ToDos entsprechend sortiert. Andernfalls wird die Liste basierend
+     * auf dem ausgewählten Namen in der ChoiceBox aus dem Manager geladen. Anschließend werden alle
+     * ToDos als GUI-Elemente (`singleToDo.fxml`) geladen und in die `vbToDoList`-VBox eingefügt.
+     *
+     * @param event Das auslösende ActionEvent (z.B. der Klick auf den Load-Button).
+     * @throws MalformedURLException Falls die FXML-Datei-URL ungültig ist.
+     */
     @FXML
     public void load(ActionEvent event) throws MalformedURLException {
         log.info("Loading");
@@ -87,14 +93,14 @@ public class MainPageController {
         // Vor dem Hinzufügen neuer Elemente alle bisherigen entfernen
         vbToDoList.getChildren().clear();
 
-
+        //Prüfen, ob eine Sortierung ausgewählt wurde
         if(chobSort.getValue()!= null){
             sort(event);
             listToShow = sortedList;
         } else {
-            //SD start
+            //Sequenzdiagramm Start
             listToShow = manager.getTodosByName(cbListen.getValue().toString());
-            //SD end
+            //Sequenzdiagramm Ende
         }
         for(IToDo toDo : listToShow) {
             URL fxmlFileUrl = getClass().getClassLoader().getResource("singleToDo.fxml");
@@ -106,6 +112,7 @@ public class MainPageController {
                 controller.setToDo(toDo);
                 vbToDoList.getChildren().add(root);
 
+                //ToDo an HBox binden
                 root.setUserData(toDo);
 
             } catch (IOException e) {
@@ -114,15 +121,24 @@ public class MainPageController {
         }
     }
 
+    /**
+     * Sortiert die angezeigten ToDos nach dem in der ChoiceBox ausgewählten Kriterium, entweder "Priorität" oder
+     * "Fälligkeit".
+     * @param event Das auslösende Event, hier eine Wahl in der Choicebox anklicken.
+     */
     @FXML
-    public void sort(ActionEvent event){
+    public void sort(ActionEvent event) throws MalformedURLException {
 
+        //nach Priorität sortieren
         if(chobSort.getValue().toString().equals("Priorität")){
+            log.info("Sorting by priority");
             sortedList = manager.sortPriority(manager.getTodosByName(cbListen.getValue().toString()));
         }
+
+        //nach Fälligkeit sortieren
         if(chobSort.getValue().toString().equals("Fälligkeit")){
+            log.info("Sorting by dueDate");
            sortedList = manager.sortDueDate(manager.getTodosByName(cbListen.getValue().toString()));
         }
-
     }
 }

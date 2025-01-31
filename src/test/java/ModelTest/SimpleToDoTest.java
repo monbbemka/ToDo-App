@@ -182,7 +182,7 @@ public class SimpleToDoTest {
     @Test
     void testToString() {
         log.info("testToString");
-        String expected = "SimpleToDo {name='Test Task', dueDate=null, completed=false, priority=HIGH, interval=1, repetitions=1}";
+        String expected = "SimpleToDo {name='Test Task', dueDate=null, completed=false, priority=HIGH, interval=1, repetitions=1, repeatedTimes=1, creationDate=" + LocalDate.now() + "}";
         assertEquals(expected, simpleToDo.toString());
     }
 
@@ -197,6 +197,25 @@ public class SimpleToDoTest {
         log.info("testDefaultPriorityWhenNullProvided");
         IToDo toDoWithDefaultPriority = ToDoFactory.createToDo("Task with Default Priority", 1, null, 1);
         assertEquals(Priority.NEUTRAL, toDoWithDefaultPriority.getPriority());
+    }
+
+    @Test
+    void testGetCreationDate(){
+        log.info("testGetCreationDate");
+        assertEquals(LocalDate.now(), simpleToDo.getCreationDate());
+    }
+
+    @Test
+    void testGetRepeatedTimes(){
+        log.info("testGetRepeatedTimes");
+        assertEquals(1, simpleToDo.getRepeatedTimes());
+    }
+
+    @Test
+    void testSetRepeatedTimes() {
+        log.info("testSetRepeatedTimes");
+        simpleToDo.setRepeatedTimes(2);
+        assertEquals(1, simpleToDo.getRepeatedTimes()); //Wert sollte eins bleiben bei SimpleToDo
     }
 }
 
