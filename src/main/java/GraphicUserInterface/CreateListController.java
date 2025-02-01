@@ -22,7 +22,6 @@ public class CreateListController {
     @FXML
     private TextField tfName;
 
-
     @FXML
     private Label lError;
 

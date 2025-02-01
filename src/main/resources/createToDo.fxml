@@ -54,7 +54,7 @@
                         <ToggleButton fx:id="tbIntervalW" text="Wöchentlich" toggleGroup="$interval" onAction="#deselectAccordion" > </ToggleButton>
                         <Accordion prefWidth="300">
                             <panes>
-                                <TitledPane animated="false" text="Individuell" onMouseClicked="#deselectButton" fx:id="tpIndividualIntervall">
+                                <TitledPane animated="false" text="Individuell" onMouseClicked="#deselectButton" fx:id="tpIndividualInterval">
                                     <HBox fx:id="hbIntervalI">
                                         <Label>Alle ... Tage</Label>
                                         <TextField fx:id="tfInterval"> </TextField>

@@ -73,7 +73,7 @@ public class CreateToDoController {
     private TitledPane tpIndividualRepetitions;
 
     @FXML
-    private TitledPane tpIndividualIntervall;
+    private TitledPane tpIndividualInterval;
 
     private ToDoListManager manager = ToDoListManager.getInstance();
 
@@ -281,7 +281,7 @@ public class CreateToDoController {
             tpIndividualRepetitions.setExpanded(false);
         }
         if (tbIntervalT.isSelected() || tbIntervalW.isSelected()) {
-            tpIndividualIntervall.setExpanded(false);
+            tpIndividualInterval.setExpanded(false);
         }
     }
 

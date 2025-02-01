@@ -144,7 +144,7 @@ public class ToDoListManager extends RuntimeException {
      * @return zugehörige ToDo-Liste
      * @throws NullPointerException wenn der Key nicht in der Map existiert
      */
-    public List<IToDo> getTodosByName(String category) {
+    public List<IToDo> getToDosByName(String category) {
         if (mapToDos.containsKey(category)) {
             return new ArrayList<IToDo>(mapToDos.get(category));
         } else {
@@ -227,61 +227,61 @@ public class ToDoListManager extends RuntimeException {
     /**
      * Setzt den Status eines ToDos auf completed.
      *
-     * @param todo ToDo, dass erledigt wurde
+     * @param toDo ToDo, dass erledigt wurde
      */
-    public void completeToDo(IToDo todo) {
-        todo.complete();
+    public void completeToDo(IToDo toDo) {
+        toDo.complete();
     }
 
     /**
      * Setzt den Status eines ToDos auf uncompleted.
      *
-     * @param todo ToDo, dass nicht erledigt wurde
+     * @param toDo ToDo, dass nicht erledigt wurde
      */
-    public void uncompleteToDo(IToDo todo) {
-        todo.uncomplete();
+    public void uncompleteToDo(IToDo toDo) {
+        toDo.uncomplete();
     }
 
 
     /**
      * Ändert den Namen eines ToDos.
      *
-     * @param todo ToDo, dass geändert wird
+     * @param toDo ToDo, dass geändert wird
      * @param name Neuer Name
      */
-    public void updateToDoName(IToDo todo, String name) {
-        todo.setName(name);
+    public void updateToDoName(IToDo toDo, String name) {
+        toDo.setName(name);
     }
 
     /**
      * Ändert die Priorität eines ToDos.
      *
-     * @param todo     ToDo, dass geändert wird
+     * @param toDo     ToDo, dass geändert wird
      * @param priority Neue Priorität
      */
-    public void updateToDoPriority(IToDo todo, Priority priority) {
-        todo.setPriority(priority);
+    public void updateToDoPriority(IToDo toDo, Priority priority) {
+        toDo.setPriority(priority);
     }
 
     /**
      * Ändert das DueDate eines ToDos oder fügt eins hinzu.
      *
-     * @param todo    ToDo, dass bearbeitet wird
+     * @param toDo    ToDo, dass bearbeitet wird
      * @param dueDate Neues Fälligkeitsdatum
      * @throws InvalidDueDateException wird geworfen, wenn DueDate in der Vergangenheit liegt
      */
-    public void updateToDoDueDate(IToDo todo, LocalDate dueDate) throws InvalidDueDateException {
-        todo.setDueDate(dueDate);
+    public void updateToDoDueDate(IToDo toDo, LocalDate dueDate) throws InvalidDueDateException {
+        toDo.setDueDate(dueDate);
     }
 
     /**
      * Ändert das Intervall eines ToDos, wenn es ein RecurringToDo ist.
      *
-     * @param todo     ToDo, dass bearbeitet wird.
+     * @param toDo     ToDo, dass bearbeitet wird.
      * @param interval Neues Intervall.
      */
-    public void updateToDoInterval(IToDo todo, int interval) {
-        todo.setInterval(interval);
+    public void updateToDoInterval(IToDo toDo, int interval) {
+        toDo.setInterval(interval);
     }
 
 

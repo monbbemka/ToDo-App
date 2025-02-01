@@ -99,7 +99,7 @@ public class MainPageController {
             listToShow = sortedList;
         } else {
             //Sequenzdiagramm Start
-            listToShow = manager.getTodosByName(cbListen.getValue().toString());
+            listToShow = manager.getToDosByName(cbListen.getValue().toString());
             //Sequenzdiagramm Ende
         }
         for(IToDo toDo : listToShow) {
@@ -132,13 +132,13 @@ public class MainPageController {
         //nach Priorität sortieren
         if(chobSort.getValue().toString().equals("Priorität")){
             log.info("Sorting by priority");
-            sortedList = manager.sortPriority(manager.getTodosByName(cbListen.getValue().toString()));
+            sortedList = manager.sortPriority(manager.getToDosByName(cbListen.getValue().toString()));
         }
 
         //nach Fälligkeit sortieren
         if(chobSort.getValue().toString().equals("Fälligkeit")){
             log.info("Sorting by dueDate");
-           sortedList = manager.sortDueDate(manager.getTodosByName(cbListen.getValue().toString()));
+           sortedList = manager.sortDueDate(manager.getToDosByName(cbListen.getValue().toString()));
         }
     }
 }

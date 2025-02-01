@@ -48,8 +48,8 @@ class ToDoListManagerTest {
 
         Map<String, List<IToDo>> mapToDos = manager.getMap();
         assertNotNull(mapToDos); // Map soll initialisiert sein
-        assertNotNull(manager.getTodosByName("All ToDos")); // Liste mit Name "All ToDos" soll in der Map sein
-        assertTrue(manager.getTodosByName("All ToDos").isEmpty()); // Map soll leer sein
+        assertNotNull(manager.getToDosByName("All ToDos")); // Liste mit Name "All ToDos" soll in der Map sein
+        assertTrue(manager.getToDosByName("All ToDos").isEmpty()); // Map soll leer sein
     }
 
 
@@ -66,7 +66,7 @@ class ToDoListManagerTest {
     void testAddToDoMap_NewCategory() {
         manager.addToDoMap("Work", simpleTodo);
 
-        List<IToDo> todos = manager.getTodosByName("Work");
+        List<IToDo> todos = manager.getToDosByName("Work");
         assertNotNull(todos); // Liste mit Key "Work" ist nicht null
         assertEquals(1, todos.size()); // Liste enthält ein Element
         assertEquals(simpleTodo, todos.get(0)); // Element an erster Stelle
@@ -77,7 +77,7 @@ class ToDoListManagerTest {
         manager.addToDoMap("Work", simpleTodo);
 
         manager.addToDoMap("Work", recurringTodo);
-        List<IToDo> todos = manager.getTodosByName("Work");
+        List<IToDo> todos = manager.getToDosByName("Work");
 
         assertEquals(2, todos.size());
         // Liste soll beide ToDos enthalten
@@ -86,9 +86,9 @@ class ToDoListManagerTest {
     }
 
     @Test
-    void testGetTodosByName() {
+    void testGetToDosByName() {
         manager.addToDoMap("Work", recurringTodo);
-        List<IToDo> todos = manager.getTodosByName("Work");
+        List<IToDo> todos = manager.getToDosByName("Work");
         //Liste existiert und enthält ToDo
         assertNotNull(todos);
         assertEquals(1, todos.size());
@@ -96,8 +96,8 @@ class ToDoListManagerTest {
     }
 
     @Test
-    void testGetTodosByName_NonExistingCategory() {
-        assertEquals(new ArrayList<>(), manager.getTodosByName("NonExistentCategory"));
+    void testGetToDosByName_NonExistingCategory() {
+        assertEquals(new ArrayList<>(), manager.getToDosByName("NonExistentCategory"));
     }
 
     @Test
@@ -106,18 +106,18 @@ class ToDoListManagerTest {
 
         manager.removeToDo(simpleTodo);
         assertFalse(manager.getAllTodos().contains(simpleTodo));
-        assertFalse(manager.getTodosByName("Personal").contains(simpleTodo));
+        assertFalse(manager.getToDosByName("Personal").contains(simpleTodo));
     }
 
 
     @Test
     void testRemoveKey(){
         manager.addToDoMap("Work", simpleTodo);
-        assertTrue(manager.getTodosByName("Work").contains(simpleTodo));
-        assertNotNull(manager.getTodosByName("Work"));
+        assertTrue(manager.getToDosByName("Work").contains(simpleTodo));
+        assertNotNull(manager.getToDosByName("Work"));
         manager.removeKey("Work");
         //Key soll nicht mehr existieren
-        assertEquals(new ArrayList<>(), manager.getTodosByName("Work"));
+        assertEquals(new ArrayList<>(), manager.getToDosByName("Work"));
     }
 
     @Test
@@ -216,7 +216,7 @@ class ToDoListManagerTest {
         manager.addToDoMap("Work", simpleTodo);
 
         manager.replaceToDo(simpleTodo, recurringTodo);
-        List<IToDo> todos = manager.getTodosByName("Work");
+        List<IToDo> todos = manager.getToDosByName("Work");
 
         assertEquals(1, todos.size());
         assertEquals(recurringTodo, todos.get(0));
@@ -286,7 +286,7 @@ class ToDoListManagerTest {
         manager.addToDoMap("Home", lowPrio);
         manager.addToDoMap("Home", noPrio);
 
-        List<IToDo> todoList = manager.getTodosByName("Alle");
+        List<IToDo> todoList = manager.getToDosByName("Alle");
         List<IToDo> sortedList = manager.sortPriority(todoList);
 
         assertEquals(highPrio,sortedList.get(0) );
@@ -307,7 +307,7 @@ class ToDoListManagerTest {
         manager.addToDoMap("Home", today);
         manager.addToDoMap("Home", inTwoDays);
 
-        List<IToDo> todoList = manager.getTodosByName("Alle");
+        List<IToDo> todoList = manager.getToDosByName("Alle");
         List<IToDo> sortedList = manager.sortDueDate(todoList);
 
         assertEquals(today,sortedList.get(0) );
@@ -323,7 +323,7 @@ class ToDoListManagerTest {
         manager.reset();
 
         assertTrue(manager.getAllTodos().isEmpty());
-        assertEquals(new ArrayList<>(), manager.getTodosByName("Work"));
+        assertEquals(new ArrayList<>(), manager.getToDosByName("Work"));
     }
 }
 
