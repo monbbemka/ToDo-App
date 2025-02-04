@@ -20,7 +20,7 @@
 }
 
 .scroll-bar{
-    -fx-background-color: #f633c0;
+    -fx-background-color: #f19fda;
 }
 
 
@@ -56,7 +56,7 @@
     -fx-border-color: rgba(230, 130, 207, 0.53);
 }
 
-#vbToDoList{
+#vbToDoList {
     -fx-background-color: #fae8f5;
 }
 

@@ -11,7 +11,7 @@
 
 <?import javafx.stage.Screen?>
 <?import java.net.URL?>
-<HBox fx:id="hbsingle" prefHeight="30.0" prefWidth="${screen.visualBounds.width}" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="GraphicUserInterface.SingleToDoController">
+<HBox fx:id="hbsingle" prefHeight="33.0" prefWidth="${screen.visualBounds.width}" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="GraphicUserInterface.SingleToDoController">
     <stylesheets>
         <URL value="@generalStyle.css" />
     </stylesheets><children>

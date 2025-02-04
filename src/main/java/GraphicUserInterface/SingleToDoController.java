@@ -50,9 +50,9 @@ public class SingleToDoController {
         log.info("Setting values for " + toDo);
         cbToDo.setText(toDo.getName());
         switch (toDo.getPriority()){
-            case HIGH -> ciPriority.setFill(Color.rgb(237,106,106));
-            case MEDIUM -> ciPriority.setFill(Color.rgb(244,232,115));
-            case LOW -> ciPriority.setFill(Color.rgb(188,247,121));
+            case HIGH -> ciPriority.setFill(Color.rgb(152,22,100));
+            case MEDIUM -> ciPriority.setFill(Color.rgb(207,67,168));
+            case LOW -> ciPriority.setFill(Color.rgb(237,143,200));
             case NEUTRAL -> ciPriority.setVisible(false);
         }
 
