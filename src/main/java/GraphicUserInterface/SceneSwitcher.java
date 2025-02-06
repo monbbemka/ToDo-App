@@ -43,7 +43,7 @@ public class SceneSwitcher {
             URL fxmlFileUrl = getClass().getClassLoader().getResource(scene);
             Parent root = FXMLLoader.load(Objects.requireNonNull(fxmlFileUrl));
             primaryStage.setTitle(title);
-            primaryStage.setScene(new Scene(root, 600, 300));
+            primaryStage.setScene(new Scene(root, 600, 400));
             primaryStage.show();
             log.info("Switched to " + scene);
         }catch (IOException e){
