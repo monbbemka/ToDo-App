@@ -132,7 +132,7 @@ public class CreateToDoController {
                 }
                 int repetitions = Integer.parseInt(tfRep.getText()); //Erst danach deklariert, damit leere Felder nicht geparsed werden
                 return repetitions;
-            } catch (InvalidRepetitionsException e) {
+            } catch (InvalidRepetitionsException | NumberFormatException e) {
                 lError.setText("Fehler: Wiederholungen müssen eine ganze Zahl sein und mindestens 1 betragen.");
                 tfRep.requestFocus();
                 throw new InvalidRepetitionsException("Invalid repetitions input.");
@@ -157,6 +157,7 @@ public class CreateToDoController {
         } else {
             try {
                 if (tfInterval.getText().isEmpty() || Integer.parseInt(tfInterval.getText()) < 1) {
+                    log.error("Interval must be at least one");
                     throw new IllegalArgumentException("Interval must be at least one.");
                 }
                 int interval = Integer.parseInt(tfInterval.getText()); // wie bei repetitions erst Prüfung, ob Textfeld leer ist, dann Deklaration
@@ -237,7 +238,7 @@ public class CreateToDoController {
             tbDone.setSelected(true);
             SceneSwitcher.getInstance().switchScene(SceneSwitcher.mainPage, "Startseite");
         } catch (IllegalArgumentException e) {
-            log.warn("To-Do Creation aborted: Invalid Input. Try again.");
+            log.error("To-Do Creation aborted: Invalid Input. Try again.");
         }
     }
 

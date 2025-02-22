@@ -103,7 +103,7 @@ public class ToDoListManager extends RuntimeException {
                             throw new RuntimeException(e);
                         }
                     });
-        }, 0, 1, TimeUnit.DAYS);
+        }, 0, 1, TimeUnit.HOURS);
     }
 
 
@@ -148,7 +148,7 @@ public class ToDoListManager extends RuntimeException {
         if (mapToDos.containsKey(category)) {
             return new ArrayList<IToDo>(mapToDos.get(category));
         } else {
-            log.error("Key " + category + " does not exist");
+            log.warn("Key " + category + " does not exist");
             return new ArrayList<>();
         }
 
@@ -334,6 +334,7 @@ public class ToDoListManager extends RuntimeException {
         } else if (todo.getRepetitions() == 1 && repetitions == 1 || (todo.getRepetitions() > 1 && repetitions > 2)) {
             todo.setRepetitions(repetitions);
         } else {
+            log.error("Repetitions are under one:" + repetitions);
             throw new InvalidRepetitionsException("Repetitions are under one: " + repetitions);
         }
     }
