@@ -1,7 +1,8 @@
-package Management;
+package ManagementTest;
 
 import Exceptions.InvalidDueDateException;
 import Exceptions.InvalidRepetitionsException;
+import Management.ToDoListManager;
 import Model.IToDo;
 import Model.Priority;
 import Model.ToDoFactory;
