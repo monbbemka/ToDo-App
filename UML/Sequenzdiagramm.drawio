@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:135.0) Gecko/20100101 Firefox/135.0" version="26.0.14">
+  <diagram name="Page-1" id="2YBvvXClWsGukQMizWep">
+    <mxGraphModel dx="1589" dy="806" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="J5nH9Hhbg9eNn5cHyx1C-16" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="220" y="390" width="510" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="J5nH9Hhbg9eNn5cHyx1C-6" value="manager: ToDoListManager" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};" parent="1" vertex="1">
+          <mxGeometry x="280" y="310" width="120" height="380" as="geometry" />
+        </mxCell>
+        <mxCell id="J5nH9Hhbg9eNn5cHyx1C-7" value="mapToDos: Map&amp;lt;String, List&amp;lt;IToDo&amp;gt;&amp;gt;" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};" parent="1" vertex="1">
+          <mxGeometry x="560" y="310" width="140" height="380" as="geometry" />
+        </mxCell>
+        <mxCell id="J5nH9Hhbg9eNn5cHyx1C-8" value="get(&quot;Haushalt&quot;&lt;span style=&quot;font-size: 12px; text-wrap-mode: wrap; background-color: rgb(251, 251, 251);&quot;&gt;)&lt;/span&gt;" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=horizontal;curved=0;rounded=0;" parent="1" target="J5nH9Hhbg9eNn5cHyx1C-13" edge="1">
+          <mxGeometry x="0.0017" relative="1" as="geometry">
+            <mxPoint x="345" y="450" as="sourcePoint" />
+            <Array as="points">
+              <mxPoint x="430" y="450" />
+            </Array>
+            <mxPoint as="offset" />
+            <mxPoint x="515" y="450" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="J5nH9Hhbg9eNn5cHyx1C-10" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};" parent="1" vertex="1">
+          <mxGeometry x="335" y="370" width="10" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="J5nH9Hhbg9eNn5cHyx1C-11" value="getToDosByName(&quot;Haushalt&quot;)" style="html=1;verticalAlign=bottom;startArrow=oval;endArrow=block;startSize=8;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;startFill=1;" parent="1" target="J5nH9Hhbg9eNn5cHyx1C-10" edge="1">
+          <mxGeometry x="-0.0052" relative="1" as="geometry">
+            <mxPoint x="60" y="380" as="sourcePoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="J5nH9Hhbg9eNn5cHyx1C-13" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};" parent="1" vertex="1">
+          <mxGeometry x="625" y="430" width="10" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="J5nH9Hhbg9eNn5cHyx1C-14" value="" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;" parent="1" edge="1">
+          <mxGeometry x="-0.0021" relative="1" as="geometry">
+            <mxPoint x="60" y="610" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="260" y="610" />
+            </Array>
+            <mxPoint x="335" y="610" as="sourcePoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="J5nH9Hhbg9eNn5cHyx1C-17" value="[mapToDos.containsKey(&lt;span style=&quot;font-size: 11px; text-wrap-mode: nowrap; background-color: rgb(255, 255, 255);&quot;&gt;&quot;Haushalt&quot;&lt;/span&gt;)]" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fillColor=default;strokeColor=#FF0000;" parent="1" vertex="1">
+          <mxGeometry x="240" y="400" width="210" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="J5nH9Hhbg9eNn5cHyx1C-18" value="[else]" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fillColor=default;strokeColor=#FF0000;" parent="1" vertex="1">
+          <mxGeometry x="315" y="550" width="50" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="J5nH9Hhbg9eNn5cHyx1C-19" value="" style="endArrow=none;dashed=1;html=1;dashPattern=8 8;strokeWidth=2;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="220" y="540" as="sourcePoint" />
+            <mxPoint x="730" y="540" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="J5nH9Hhbg9eNn5cHyx1C-20" value="return new ArrayList&amp;lt;&amp;gt;()" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="345" y="569" width="150" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="J5nH9Hhbg9eNn5cHyx1C-26" value="" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;" parent="1" target="J5nH9Hhbg9eNn5cHyx1C-10" edge="1">
+          <mxGeometry x="-0.0012" relative="1" as="geometry">
+            <mxPoint x="-60" y="510" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="550" y="510" />
+            </Array>
+            <mxPoint x="625" y="510" as="sourcePoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="J5nH9Hhbg9eNn5cHyx1C-27" value="return new ArrayList&amp;lt;IToDo&amp;gt;(&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;mapToDos.get(&quot;Haushalt&quot;&lt;/span&gt;&lt;span style=&quot;text-wrap-mode: wrap; background-color: rgb(251, 251, 251);&quot;&gt;)&lt;/span&gt;)" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="347" y="488" width="270" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="J5nH9Hhbg9eNn5cHyx1C-35" value="getToDosByName(cbListen.getValue().toString())" style="text;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="220" y="830" width="290" height="40" as="geometry" />
+        </mxCell>
+        <UserObject label="mapToDos.get(cbListen.getValue().toString())" link="mapToDos.get(cbListen.getValue().toString())" id="J5nH9Hhbg9eNn5cHyx1C-36">
+          <mxCell style="text;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+            <mxGeometry x="220" y="870" width="270" height="40" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="J5nH9Hhbg9eNn5cHyx1C-37" value="[mapToDos.containsKey(&lt;span style=&quot;font-size: 11px; text-wrap-mode: nowrap; background-color: rgb(255, 255, 255);&quot;&gt;cbListen.getValue().toString(&lt;/span&gt;))]" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="220" y="850" width="290" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="J5nH9Hhbg9eNn5cHyx1C-38" value="" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;" parent="1" edge="1">
+          <mxGeometry x="-0.0012" relative="1" as="geometry">
+            <mxPoint x="60" y="530" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="260" y="530" />
+            </Array>
+            <mxPoint x="335" y="530" as="sourcePoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="J5nH9Hhbg9eNn5cHyx1C-40" value="" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;" parent="1" target="J5nH9Hhbg9eNn5cHyx1C-10" edge="1">
+          <mxGeometry x="-0.0012" relative="1" as="geometry">
+            <mxPoint x="230" y="590" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="550" y="590" />
+            </Array>
+            <mxPoint x="625" y="590" as="sourcePoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="J5nH9Hhbg9eNn5cHyx1C-43" value="if-else Bedingung" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;strokeColor=#FF0000;" parent="1" vertex="1">
+          <mxGeometry x="220" y="720" width="125" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="J5nH9Hhbg9eNn5cHyx1C-44" value="Die Methodenaufrufe sehen folgendermaßen&amp;nbsp;&lt;div&gt;&lt;div style=&quot;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;aus und es werden Werte aus der GUI eingesetzt.&amp;nbsp;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;Zur Veranschaulichung haben wir hier den&lt;/div&gt;&lt;div&gt;&amp;nbsp;Wert auf &quot;Haushalt&quot; gesetzt.&lt;/div&gt;&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="220" y="760" width="290" height="70" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
